@@ -1,0 +1,5 @@
+小步 · 网页版
+version : xb22
+cache   : xiaobu-20261129-xb22
+built   : 2026-11-29
+note    : 进度页「本月完成」卡新增插画 walk-path.jpg；外观模式仅浅色/深色
