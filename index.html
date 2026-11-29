@@ -1211,7 +1211,14 @@ html[data-mode="dark"] .v2-hill{opacity:.22}
 .v2-empty{text-align:center;color:var(--ink3);font-size:13px;padding:26px 0}
 
 /* ── 进度页 v2 ── */
-.v2-month{padding:18px}
+.v2-month{padding:18px;position:relative;overflow:hidden}
+/* 进度页「本月完成」卡右侧插画：走路的人 + 弯向日落的路（xb22） */
+.v2-month-art{position:absolute;inset:0;pointer-events:none;background:url(walk-path.jpg) right center/cover no-repeat;opacity:.30;
+  -webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 34%,rgba(0,0,0,.55) 62%,#000 92%);
+  mask-image:linear-gradient(to right,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 34%,rgba(0,0,0,.55) 62%,#000 92%)}
+.v2-month>*:not(.v2-month-art){position:relative;z-index:1}
+html[data-mode="dark"] .v2-month-art{opacity:.24;filter:saturate(.85) brightness(.8)}
+html[data-perf="on"] .v2-month-art{opacity:.18}
 .v2-stats-4{grid-template-columns:repeat(4,1fr);margin-top:14px}
 .v2-stats-2{grid-template-columns:repeat(2,1fr);margin-top:10px}
 .v2-mini{background:var(--line2);border-radius:14px;padding:10px;text-align:center}
@@ -2338,6 +2345,8 @@ html[data-mode="dark"]:root .v2-ic{background-image:url(ic-set-dark.png)!importa
   html[data-mode="auto"]:root .v2-ic{background-image:url(ic-set-dark.png)!important}
 }
 html:root .v2-ic{background-size:300% 200%!important;background-repeat:no-repeat!important;box-shadow:none!important}
+
+
 
 
 
@@ -3690,6 +3699,7 @@ html[data-elder="on"] .demo-btns button{height:46px;font-size:15px}
     <section class="view" id="view-calendar">
       <div class="v2-prog" id="v2ProgPage">
         <div class="v2-card v2-month">
+          <div class="v2-month-art" aria-hidden="true"></div>
           <div class="v2-prog-head">
             <div>
               <div class="v2-prog-k" id="v2MonthK">本月完成</div>
@@ -3876,7 +3886,7 @@ html[data-elder="on"] .demo-btns button{height:46px;font-size:15px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261129-xb21</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261129-xb22</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -8025,7 +8035,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb)loadSbConf
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261129-xb21').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261129-xb22').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -8623,6 +8633,8 @@ try{
   };
 })();
 </script>
+
+
 
 
 
