@@ -320,7 +320,9 @@ html[data-mode="dark"] .phone{box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 0 10px #
 .confetti{position:absolute;width:8px;height:13px;border-radius:2px;opacity:0;animation:confettiFly var(--dur) var(--grav) var(--delay) forwards;will-change:transform,opacity}
 @keyframes sparkleFly{0%{transform:scale(.15) rotate(0);opacity:0}18%{opacity:1}100%{transform:translate3d(var(--fx),var(--fy),0) scale(var(--sc)) rotate(var(--rot));opacity:0}}
 .sparkle{position:absolute;background:currentColor;clip-path:polygon(50% 0,61% 34%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 34%);opacity:0;filter:drop-shadow(0 0 6px currentColor);animation:sparkleFly var(--dur) var(--ease) var(--delay) forwards;will-change:transform,opacity}
-100%{transform:scale(1);opacity:0}}
+/* 💡 这里原本有一行孤立的 `100%{transform:scale(1);opacity:0}}`（旧 @keyframes 的残留尾巴，
+   多出的一个 `}` 会让浏览器把下面的 @keyframes petalFloat 整块吞掉，导致花瓣特效永远不可见）。
+   2026-11-29 修复：删掉该残留，保留 petalFloat 定义。 */
 @keyframes petalFloat{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}12%{opacity:.95}100%{transform:translate3d(var(--fx),var(--fy),0) rotate(var(--rot));opacity:0}}
 .petal{position:absolute;width:11px;height:15px;border-radius:70% 0 70% 0;opacity:0;animation:petalFloat var(--dur) var(--grav) var(--delay) forwards;will-change:transform,opacity}
 .fx-seg{flex-wrap:wrap}
@@ -1191,9 +1193,14 @@ html[data-mode="dark"] .v2-hill{opacity:.22}
 .v2-group.closed .caret{transform:rotate(-90deg)}
 .v2-group.closed .v2-group-b{display:none}
 .v2-task{display:flex;align-items:flex-start;gap:11px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-item);padding:12px 13px;box-shadow:var(--shadow-soft);margin-bottom:8px}
-.v2-task .ring{width:22px;height:22px;border-radius:50%;border:1.8px solid var(--line);flex:0 0 auto;margin-top:1px;display:grid;place-items:center;color:transparent;font-size:11px}
+.v2-task .ring{cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent;transition:transform .12s var(--ease);width:22px;height:22px;border-radius:50%;border:1.8px solid var(--line);flex:0 0 auto;margin-top:1px;display:grid;place-items:center;color:transparent;font-size:11px}
 .v2-task .ring.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .v2-task .ring.doing{border-color:var(--amber)}
+/* 圆圈的可点范围扩到 44px（视觉仍是 22px），拇指也点得准 */
+.v2-task .ring::after{content:'';position:absolute;inset:-11px;border-radius:999px}
+.v2-task .ring:active{transform:scale(.86)}
+/* 分组列表里完成时也走同一套特效（彩纸/碎片/闪光/花瓣） */
+.v2-task.shattering{animation:shatterOut .28s var(--ease) forwards}
 .v2-task .main{flex:1;min-width:0}
 .v2-task .tt{font-size:14.5px;font-weight:650;line-height:1.35;word-break:break-word}
 .v2-task .mt{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:11.5px;color:var(--ink3)}
@@ -2331,6 +2338,14 @@ html[data-mode="dark"]:root .v2-ic{background-image:url(ic-set-dark.png)!importa
   html[data-mode="auto"]:root .v2-ic{background-image:url(ic-set-dark.png)!important}
 }
 html:root .v2-ic{background-size:300% 200%!important;background-repeat:no-repeat!important;box-shadow:none!important}
+
+
+
+
+
+
+
+
 
 
 
@@ -3778,9 +3793,9 @@ html[data-elder="on"] .demo-btns button{height:46px;font-size:15px}
           <div class="set-title">系统设置<svg class="chev" style="margin-left:auto" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
           <div class="set-detail">
             <div class="set-row">
-              <div><div class="lbl">外观模式</div><div class="sub">浅色 / 深色 / 跟随系统</div></div>
+              <div><div class="lbl">外观模式</div><div class="sub">浅色 / 深色</div></div>
               <div class="seg" id="modeSeg">
-                <button data-mode="light">浅色</button><button data-mode="dark">深色</button><button data-mode="auto" class="on">跟随</button>
+                <button data-mode="light" class="on">浅色</button><button data-mode="dark">深色</button>
               </div>
             </div>
             <div class="set-row" style="display:block">
@@ -3861,7 +3876,7 @@ html[data-elder="on"] .demo-btns button{height:46px;font-size:15px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261127-xb19</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261129-xb21</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4148,7 +4163,7 @@ const THEMES={
   clay:{name:'陶土',light:{brand:'#B85C3C',press:'#9A482D',soft:'#F6E7DF',ink:'#8F4129'},dark:{brand:'#E08C68',press:'#C0714F',soft:'#3D2A22',ink:'#F2D9CC'}},
   graphite:{name:'石墨',light:{brand:'#3E4A52',press:'#2C363C',soft:'#E6EAEC',ink:'#2C363C'},dark:{brand:'#A9B6BD',press:'#8797A0',soft:'#2A3136',ink:'#DCE4E8'}}
 };
-let themeKey='pine',modePref='auto';
+let themeKey='pine',modePref='light';
 let sb=null,sbConfig=null,sbUser=null,emailMode='login';
 const SB_KEY='qingji_supabase_v1';
 const AUTH_VISIBLE=true;
@@ -4848,7 +4863,14 @@ function v2GoTab(next,filter){
     const h=e.target.closest('[data-v2fold]');
     if(h){const g=h.closest('.v2-group');if(g)g.classList.toggle('closed');return}
     const row=e.target.closest('.v2-task');
-    if(row&&row.dataset.v2id){try{openEdit(row.dataset.v2id)}catch(err){}}
+    if(!row||!row.dataset.v2id)return;
+    // ① 点左边圆圈 → 完成 / 取消完成（带完成特效），不进编辑
+    if(e.target.closest('.ring')){
+      try{toggleDone(row.dataset.v2id)}catch(err){}
+      return;
+    }
+    // ② 点其余空白区域 → 编辑
+    try{openEdit(row.dataset.v2id)}catch(err){}
   };
 })();
 /* 备注被两行截断时，行内的「改」会被挤到块外 → 收起来，改用下面的「编辑」 */
@@ -5383,7 +5405,7 @@ function closeTaskEditors(id){
 }
 function toggleDone(id,skipFx){
   const t=tasks.find(x=>x.id===id);if(!t)return;
-  const card=document.querySelector('.card[data-id="'+id+'"]');
+  const card=document.querySelector('.card[data-id="'+id+'"]')||document.querySelector('.v2-task[data-v2id="'+id+'"]');
   const goingDone=!t.done;
   if(goingDone)closeTaskEditors(id);   // 一完成就收起编辑浮层
   const burst=()=>{
@@ -6334,9 +6356,7 @@ function initFxSound(){
 
 const THEME_KEY='qingji_theme_v1';
 function isDarkMode(){
-  if(modePref==='dark')return true;
-  if(modePref==='light')return false;
-  return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+  return modePref === 'dark';      /* 只有浅色 / 深色，不再跟随系统 */
 }
 function applyTheme(){
   try{
@@ -6357,7 +6377,7 @@ function applyTheme(){
   localStorage.setItem(THEME_KEY,JSON.stringify({theme:themeKey,mode:modePref}));
 }
 function initTheme(){
-  try{const v=JSON.parse(localStorage.getItem(THEME_KEY));if(v){if(THEMES[v.theme])themeKey=v.theme;if(['light','dark','auto'].indexOf(v.mode)>=0)modePref=v.mode}}catch(e){}
+  try{const v=JSON.parse(localStorage.getItem(THEME_KEY));if(v){if(THEMES[v.theme])themeKey=v.theme;if(v.mode==='dark')modePref='dark';else if(v.mode==='light')modePref='light';else modePref='light'}}catch(e){}
   const sw=$('swatches');
   if(sw){
     sw.innerHTML=Object.keys(THEMES).map(k=>{
@@ -6367,9 +6387,9 @@ function initTheme(){
     sw.onclick=e=>{const b=e.target.closest('.sw');if(!b)return;themeKey=b.dataset.theme;applyTheme();toast('主题色已换为 '+THEMES[themeKey].name)};
   }
   const seg=$('modeSeg');
-  if(seg)seg.onclick=e=>{const b=e.target.closest('button');if(!b)return;modePref=b.dataset.mode;applyTheme();toast('已切换为'+(modePref==='auto'?'跟随系统':modePref==='dark'?'深色':'浅色'))};
+  if(seg)seg.onclick=e=>{const b=e.target.closest('button');if(!b)return;modePref=b.dataset.mode;applyTheme();toast('已切换为'+(modePref==='dark'?'深色':'浅色'))};
   // 导入后会再 initTheme() 一次，监听只挂一次，避免重复回调
-  if(window.matchMedia&&!window.__xbThemeMM){window.__xbThemeMM=1;window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(modePref==='auto')applyTheme()})}
+  /* 「跟随系统」已下线：不再监听系统主题变化 */
   applyTheme();
 }
 
@@ -6651,15 +6671,15 @@ const GUIDE_KEY='qingji_guide_v1';
 /* 新手导览：预制演示（截图 + 缓慢推镜）
    不再实时取元素位置，所以不会出现高亮框错位 */
 const DEMO_STEPS=[
-  {img:'guide/01-today.jpg',focus:{x:0.0154,y:0.2263,w:0.9692,h:0.13},title:"① 一句话，就记下",body:"在底部输入「明天 9 点交作业」，按回车就记下了——时间会自己认出来。\n不用先选日期，也不用填表；记完想改，点卡片上的「编辑」。"},
-  {img:'guide/02-voice.jpg',focus:{x:0,y:0.2398,w:1,h:0.5197},title:"② 不想打字，就说",body:"点「说话」对着手机讲一句，它会转成文字再记下，长句子还会帮你缩成短标题。\n识别不准就再点一次，或者直接用输入框打字。"},
-  {img:'guide/03-xiaobu.jpg',focus:{x:0.0128,y:0.396,w:0.9744,h:0.2084},title:"③ 小步：会记，也会替你动手",body:"点「小步」可以问「我今天还有几件事」，也能让它改：「把吃药挪到明早」。\n一次说两件事时，它会先问「都记下 / 只记第一件」，不会偷偷猜。"},
-  {img:'guide/04-card.jpg',focus:{x:0.0154,y:0.295,w:0.9692,h:0.13},title:"④ 卡片上就能做完一件事",body:"点左边圆圈就完成，会有完成特效；右边能推迟、删除。\n卡片下面有「备注」和「编辑」，编辑里能加子任务、定重复；完成后的卡片会锁住，避免误删。"},
-  {img:'guide/05-habit.jpg',focus:{x:0.0256,y:0.1991,w:0.9487,h:0.2854},title:"⑤ 小步习惯：每天走一小步",body:"加一件想坚持的小事（喝水、吃坚果），每天点一下圆圈就是打卡。\n打卡会出现在「今日」里，用蓝色卡片区分；连续 3 / 7 / 21 天有徽章和金色庆祝。"},
-  {img:'guide/06-terminus.jpg',focus:{x:0.0256,y:0.1991,w:0.9487,h:0.2848},title:"⑥ 终焉时刻：留给很久以后",body:"写一句话丢到一万年后，它永远待在待办最上面，不参与今天的判断。\n建多条也行，最新的排最上；做完会变成实心金圈，一直留在那儿。"},
-  {img:'guide/07-calendar.jpg',focus:{x:0.02,y:0.14,w:0.96,h:0.58},title:"⑦ 日历：点哪天，就看哪天",body:"点日历上的某一天，今日 / 提醒 / 顶部环都会切到那天（顶部会写「不是今天」）。\n看完点一下旁边的「回到今天」就回来了。"},
-  {img:'guide/08-fx.jpg',focus:{x:0,y:0.3829,w:1,h:0.1682},title:"⑧ 完成效果随便挑",body:"彩纸（默认）/ 碎片 / 星光 / 花瓣，四种完成动画，点一下会当场演示。\n嫌花哨可以在同一页把「性能优先」打开，动画会自动减量。"},
-  {img:'guide/09-elder.jpg',focus:{x:0,y:0.387,w:1,h:0.154},title:"⑨ 字小？还有适老化",body:"这里能开适老化（字更大、按钮更好按）、深色模式，也能换主题色和深浅色。\n这几项都在「我的 → 系统设置」里。"}
+  {img:"guide/v2-01-today.jpg",focus:{x:0.0308,y:0.0047,w:0.4962,h:0.1036},title:"① 打开就是今天",body:"顶上写着问候、日期和「今天还剩几件事」，右边那个圆环就是今天的完成度。\n点右上角铃铛可以直接看提醒；想看历史就去底部「进度」。"},
+  {img:"guide/v2-02-stats.jpg",focus:{x:0.0308,y:0.2912,w:0.9385,h:0.1374},title:"② 今日完成 + 三个数字",body:"「今日完成」卡片显示今天的百分比，下面一句是鼓励语。再往下三张卡：已完成 / 进行中 / 待办。\n点任意一张卡，会直接跳到任务页并筛好对应状态。"},
+  {img:"guide/v2-03-groups.jpg",focus:{x:0.0308,y:0.02,w:0.9385,h:0.30},title:"③ 任务按轻重缓急分组",body:"任务页按「终焉时刻 / 重要 / 普通 / 轻提醒」分组，点分组标题能折叠。顶部四个胶囊（全部 / 待办 / 进行中 / 已完成）随时筛，「按时完成」和「习惯打卡」也都在这一页。"},
+  {img:"guide/v2-04-row.jpg",focus:{x:0.0205,y:0.1469,w:0.959,h:0.112},title:"④ 点圆圈 = 完成，点空白 = 编辑",body:"每行左边有个圆圈：点它就算完成，会放完成特效（再点一次可以撤销）。\n想改时间、加备注，点右边的白色空白处，才会打开编辑。这两个区域分得很清楚，不会误触。"},
+  {img:"guide/v2-05-input.jpg",focus:{x:0.0256,y:0.1303,w:0.9487,h:0.5213},title:"⑤ 一句话就记下",body:"底部输入框写「明天 15 点交课程设计文档」，按回车就记下了，时间会自己认出来，不用先选日期。\n旁边的「说话」是语音，「小步」是 AI 助手。"},
+  {img:"guide/v2-06-xiaobu.jpg",focus:{x:0.04,y:0.12,w:0.92,h:0.58},title:"⑥ 小步：会记，也会替你动手",body:"问它「我今天还有几件事」会按真实任务回答；直接说「把吃药挪到明早」它也能改。\n凡是会写入的动作用，都会先弹一张确认卡，你点确认才真的落库，不会偷偷改。"},
+  {img:"guide/v2-07-calendar.jpg",focus:{x:0.0256,y:0.3689,w:0.9487,h:0.4064},title:"⑦ 日历：点哪天看哪天",body:"在「进度」页点日历上的某一天，任务页和顶部数字都会切到那天，顶栏会写「不是今天」。\n看完点一下「回到今天」就回来了。"},
+  {img:"guide/v2-08-fx.jpg",focus:{x:0.0692,y:0.6764,w:0.8615,h:0.098},title:"⑧ 完成效果随便挑",body:"彩纸（默认）/ 碎片 / 星光 / 花瓣，四种完成动画，点一下会当场演示给你看。\n嫌花哨，同一页把「性能优先」打开，粒子会自动减量，低配机也顺。"},
+  {img:"guide/v2-09-settings.jpg",focus:{x:0.0692,y:0.2078,w:0.8615,h:0.3364},title:"⑨ 字小？还有适老化",body:"「我的 → 系统设置」里可以开适老化（字更大、按钮更高）、切深色模式、换主题色和震动强度。\n这些设置只对这台设备生效，不影响别人。"},
 ];
 let guideActive=false,demoStep=0,guideCheckTimer=null;
 function guideSeen(){try{return localStorage.getItem(GUIDE_KEY)==='2'}catch(e){return false}}
@@ -8005,7 +8025,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb)loadSbConf
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261127-xb19').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261129-xb21').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -8603,6 +8623,14 @@ try{
   };
 })();
 </script>
+
+
+
+
+
+
+
+
 
 
 

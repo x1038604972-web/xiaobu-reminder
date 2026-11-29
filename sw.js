@@ -4,7 +4,7 @@
    ─ 其他来源（CDN / Supabase）：直接透传，失败就是失败，不拿 index.html 冒充
 */
 const PREFIX = 'xiaobu-';
-const CACHE='xiaobu-20261127-xb19';
+const CACHE='xiaobu-20261129-xb21';
 const OFFLINE_HTML = './index.html';
 
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './ava-96.png',
@@ -12,9 +12,9 @@ const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', '.
 
 /* 新手导览演示资源：单独预缓存，单张失败不影响核心离线能力（首屏仍能离线启动） */
 const GUIDE_ASSETS = ['./guide/demo.json',
-  './guide/01-today.jpg', './guide/02-voice.jpg', './guide/03-xiaobu.jpg',
-  './guide/04-card.jpg', './guide/05-habit.jpg', './guide/06-terminus.jpg',
-  './guide/07-calendar.jpg', './guide/08-fx.jpg', './guide/09-elder.jpg'];
+  './guide/v2-01-today.jpg', './guide/v2-02-stats.jpg', './guide/v2-03-groups.jpg',
+  './guide/v2-04-row.jpg', './guide/v2-05-input.jpg', './guide/v2-06-xiaobu.jpg',
+  './guide/v2-07-calendar.jpg', './guide/v2-08-fx.jpg', './guide/v2-09-settings.jpg'];
 
 const STATIC_RE = /\.(?:css|js|mjs|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|json)$/i;
 const scopeUrl = new URL(self.registration.scope);
