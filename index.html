@@ -4047,7 +4047,7 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261130-xb34</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261130-xb35</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -8682,7 +8682,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261130-xb34').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261130-xb35').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -9499,8 +9499,6 @@ try{
         '<div class="xb-field"><label>API Key</label><input id="xbAiKey" type="password" placeholder="sk-..."></div>' +
         '<div class="xb-field"><label>模型</label><input id="xbAiModel" placeholder="deepseek-flash">' +
           '<div class="xb-models" id="xbModels"></div></div>' +
-        '<div class="xb-row2"><div><div class="lb">测试连接</div><div class="sb" id="xbAiState">还没测过</div></div>' +
-          '<button class="xb-ico" id="xbAiTest" style="width:auto;padding:0 12px;height:32px;font-size:12px">测一下</button></div>' +
         '<p>Key 只存在这台设备的 localStorage，不会上传到别处。DeepSeek / Kimi / 通义 都支持浏览器直连。<br>' +
           '想换模型点上面的胶囊；同一家的其它模型名也可以直接手打。<br>推理型（reasoner / r1）会慢 3~8 秒、也贵几倍，日常记事用 chat 就够。</p>' +
         '<details class="xb-trouble"><summary>连不上？看这里</summary><ul>' +
@@ -9511,6 +9509,8 @@ try{
           '<li><b>返回为空</b>：推理模型（reasoner）把 token 花在思考上，会自动重试一次</li>' +
           '<li><b>一直转圈</b>：12 秒自动超时，会回落到本地规则，不影响记事</li>' +
         '</ul></details></div>' +
+        '<div class="xb-row2"><div><div class="lb">测试连接</div><div class="sb" id="xbAiState" role="status">还没测过</div></div>' +
+          '<button class="xb-ico" id="xbAiTest" style="width:auto;padding:0 12px;height:32px;font-size:12px">测一下</button></div>' +
         '<div class="xb-field"><label>小步记得的事</label><div class="xb-mem" id="xbMem"></div></div>' +
         '<div class="xb-row2"><div><div class="lb">清空对话</div><div class="sb">不影响你的待办</div></div>' +
           '<button class="xb-ico" id="xbClear" style="width:auto;padding:0 12px;height:32px;font-size:12px">清空</button></div>' +
@@ -9590,14 +9590,17 @@ try{
 
     // 测试连接
     X$('xbAiTest').addEventListener('click', function () {
-      if (SB_OFFICIAL_SITE) return;
-      S.ai.base = (X$('xbAiBase').value || '').trim();
-      S.ai.key = (X$('xbAiKey').value || '').trim();
-      S.ai.model = (X$('xbAiModel').value || '').trim();
-      saveAI();
-      var _pb = String(S.ai.base || '');
-    if (!S.ai.key && !/\/v1\/chat(\?|$)/.test(_pb)) { setAiState('先填 API Key'); return; }
-      if (!/^https?:/.test(S.ai.base)) { setAiState('接口地址要以 https:// 开头'); return; }
+      if (!SB_OFFICIAL_SITE) {
+        S.ai.base = (X$('xbAiBase').value || '').trim();
+        S.ai.key = (X$('xbAiKey').value || '').trim();
+        S.ai.model = (X$('xbAiModel').value || '').trim();
+        saveAI();
+        if (!S.ai.key && !/\/v1\/chat(\?|$)/.test(S.ai.base)) { setAiState('先填 API Key'); return; }
+        if (!/^https?:/.test(S.ai.base)) { setAiState('接口地址要以 https:// 开头'); return; }
+      }
+      var testButton = X$('xbAiTest');
+      if (testButton.disabled) return;
+      testButton.disabled = true;
       setAiState('测试中…');
       testAI().then(function (r) {
         var tail = r.ms + 'ms' + (r.slow ? ' · 推理模型首字较慢' : '');
@@ -9605,7 +9608,7 @@ try{
           (r.onlyThink ? ' · 只回了思考内容，也能用' : ''));
       }).catch(function (err) {
         setAiState('失败：' + err.message);
-      });
+      }).finally(function () { testButton.disabled = false; });
     });
   }
 
@@ -9677,15 +9680,18 @@ try{
   function testAI() {
     var base = (S.ai.base || '').replace(/\/+$/, '');
     var t0 = Date.now();
+    var _proxy = /\/v1\/chat(\?|$)/.test(base);
     var body = {
       model: S.ai.model || 'deepseek-flash',
       messages: [{ role: 'user', content: '回一个字：好' }],
-      max_tokens: isReasoner() ? 256 : 8
+      max_tokens: _proxy || isReasoner() ? 256 : 8
     };
     if (!isReasoner()) body.temperature = 0;   // 推理模型不支持 temperature
-    var _proxy = /\/v1\/chat(\?|$)/.test(base);
+    var controller = new AbortController();
+    var timeout = setTimeout(function () { controller.abort(); }, 22000);
     return fetch(_proxy ? base : (base + '/chat/completions'), {
       method: 'POST',
+      signal: controller.signal,
       headers: _proxy ? { 'Content-Type': 'application/json' } : { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + S.ai.key },
       body: JSON.stringify(body)
     }).then(function (r) {
@@ -9709,11 +9715,12 @@ try{
         onlyThink: !txt && !!think
       };
     }).catch(function (e) {
+      if (e && e.name === 'AbortError') throw new Error('连接超时');
       if (e && e.message && e.message.indexOf('Failed to fetch') >= 0) {
         throw new Error('连不上（网络或接口不允许跨域）');
       }
       throw e;
-    });
+    }).finally(function () { clearTimeout(timeout); });
   }
 
   function fillSetForm() {
