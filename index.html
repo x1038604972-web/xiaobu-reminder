@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#173F35">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -3706,6 +3706,30 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
   box-shadow:inset 0 1px 0 rgba(255,255,255,.31),inset 0 -1px 0 rgba(0,0,0,.10);
 }
 
+
+/* 浏览器在刘海、灵动岛和手势区域返回安全区。背景可延伸，内容留在安全区内。 */
+:root{
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-right:env(safe-area-inset-right,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --safe-left:env(safe-area-inset-left,0px);
+}
+.phone{padding-inline:var(--safe-left) var(--safe-right)}
+.scroll{margin-top:var(--safe-top);min-height:0}
+.sheet,.voice-panel{max-height:min(92%,calc(100% - var(--safe-top) - 8px));overflow-y:auto}
+.voice-panel{padding-bottom:calc(30px + var(--safe-bottom))}
+.xb{max-height:calc(100% - var(--safe-top) - 8px)}
+.modal-wrap,.sum-wrap{padding-top:max(26px,var(--safe-top));padding-bottom:max(26px,var(--safe-bottom))}
+.welcome,.boot-splash{padding-top:max(32px,var(--safe-top));padding-bottom:max(32px,var(--safe-bottom))}
+.welcome{overflow-y:auto}
+.demo-stage{margin-top:var(--safe-top);margin-left:var(--safe-left);margin-right:var(--safe-right)}
+.demo-tip{padding-left:calc(18px + var(--safe-left));padding-right:calc(18px + var(--safe-right))}
+.profile-name-row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+#profileNameCount{font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+#profileNameCount[data-over]{color:var(--alert)}
+@media (orientation:landscape) and (pointer:coarse) and (max-height:520px){
+  .phone{width:100vw;height:100dvh;border-radius:0;box-shadow:none}
+}
 </style>
 </head>
 <body>
@@ -4022,7 +4046,7 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261130-xb32</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261130-xb33</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4175,7 +4199,10 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
           </div>
         </div>
       </div>
-      <div class="auth-field"><label for="profileName">昵称</label><input id="profileName" type="text" maxlength="30" autocomplete="nickname" placeholder="留空则使用默认昵称"></div>
+      <div class="auth-field">
+        <div class="profile-name-row"><label for="profileName">昵称</label><span id="profileNameCount">0 / 6</span></div>
+        <input id="profileName" type="text" autocomplete="nickname" aria-describedby="profileNameCount" placeholder="最多 6 个字，留空用默认昵称">
+      </div>
       <div class="auth-err" id="profileErr" role="status"></div>
       <div class="profile-actions">
         <button class="sheet-del" id="profileCancel" type="button">取消</button>
@@ -6070,6 +6097,24 @@ function cloudEntryAvailable(){
   return !!(sbConfig&&!sbSdkMissing());
 }
 let profileDraft=null;
+const PROFILE_NAME_LIMIT=6;
+const profileNameSegmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('zh',{granularity:'grapheme'}):null;
+function profileNameCharacters(value){
+  return profileNameSegmenter?Array.from(profileNameSegmenter.segment(value),item=>item.segment):Array.from(value);
+}
+function updateProfileNameCount(){
+  const count=profileNameCharacters($('profileName').value.trim()).length;
+  const label=$('profileNameCount');
+  label.textContent=count+' / '+PROFILE_NAME_LIMIT;
+  label.toggleAttribute('data-over',count>PROFILE_NAME_LIMIT);
+}
+function editProfileName(event){
+  if(event.isComposing)return;
+  const field=$('profileName');
+  const characters=profileNameCharacters(field.value);
+  if(characters.length>PROFILE_NAME_LIMIT)field.value=characters.slice(0,PROFILE_NAME_LIMIT).join('');
+  renderProfilePreview();
+}
 function defaultAccountName(accountKey){
   let hash=0;
   for(const character of accountKey){
@@ -6114,6 +6159,7 @@ function cancelProfile(){
   if(!profileDraft?.saving)closeProfile();
 }
 function renderProfilePreview(){
+  updateProfileNameCount();
   const {account,avatar}=profileDraft;
   const name=$('profileName').value.trim()||defaultAccountName(account.user);
   paintAccountAvatar($('profilePreview'),name,avatar);
@@ -6163,7 +6209,7 @@ async function saveProfile(event){
   if(!draft||draft.saving||$('profileSave').disabled||currentUser!==draft.account.user)return;
   const {account,client,avatar,avatarChanged}=draft;
   const nickname=$('profileName').value.trim();
-  if(nickname.length>30){$('profileErr').textContent='昵称最多 30 个字符。';return}
+  if(profileNameCharacters(nickname).length>PROFILE_NAME_LIMIT){$('profileErr').textContent='昵称最多 6 个字。';return}
   if(client){
     if(client!==sb||!sbUser||account.user!=='cloud:'+sbUser.id){
       $('profileErr').textContent='登录状态已变化，请重新登录后重试。';return;
@@ -8571,7 +8617,8 @@ $('calAdd').onclick=()=>{
 };
 $('profileMask').onclick=$('profileCancel').onclick=cancelProfile;
 $('profileForm').onsubmit=saveProfile;
-$('profileName').oninput=renderProfilePreview;
+$('profileName').oninput=editProfileName;
+$('profileName').addEventListener('compositionend',editProfileName);
 $('profileSheet').onkeydown=event=>{if(event.key==='Escape'){event.stopPropagation();cancelProfile()}};
 $('profileChoose').onclick=()=>$('profileFile').click();
 $('profileFile').onchange=chooseProfilePhoto;
@@ -8634,7 +8681,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261130-xb32').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261130-xb33').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
