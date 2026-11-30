@@ -3611,6 +3611,24 @@ html.demo-lock,html.demo-lock body{overflow:hidden}
 .demo-reply{display:flex;align-items:center;gap:9px}
 .demo-reply img{width:28px;height:28px;object-fit:contain}
 .demo-feedback{min-height:18px;color:var(--ink2);font-size:12px;line-height:1.45}
+.demo-player{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px;
+  color:var(--ink2);font-size:12px;font-weight:700;
+}
+.demo-player button{min-height:40px;padding:0 10px;border-radius:10px;background:var(--line2);color:var(--brand-ink);font-size:12px;font-weight:750}
+.demo-practice [data-guide-action]{position:relative}
+.demo-practice .demo-touch::after{
+  content:"";position:absolute;right:10px;bottom:8px;width:20px;height:20px;
+  border-radius:50%;border:2px solid var(--brand-ink);background:var(--surface);
+  box-shadow:0 0 0 5px var(--brand-soft);pointer-events:none;animation:demoTouch .48s ease both;
+}
+.demo-practice .demo-try.demo-touch::after{border-color:var(--surface);background:var(--brand)}
+.demo-typing .demo-example span{display:inline-block;animation:demoType .72s steps(15,end) both}
+.demo-result > *{animation:demoResult .26s ease both}
+@keyframes demoTouch{from{transform:translate(8px,12px) scale(.75);opacity:0}35%{opacity:1}75%{transform:translate(0,0) scale(1);opacity:1}to{transform:scale(1.22);opacity:.45}}
+@keyframes demoType{from{clip-path:inset(0 95% 0 0)}to{clip-path:inset(0)}}
+@keyframes demoResult{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.demo-practice *,.demo-practice *::after{animation:none!important}}
 .demo-note{margin-top:9px;color:var(--ink2);font-size:12px;line-height:1.45}
 .demo-actions{margin-top:17px}
 .demo-prev{background:var(--line2);color:var(--ink)}
@@ -4061,7 +4079,7 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
         </div>
         <button type="button" class="set-card clickable" id="guideCard">
           <span class="set-title">新手导览<svg class="chev" style="margin-left:auto" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span>
-          <span class="set-desc" id="guideCardDesc">4 步练习，随时可以重看</span>
+          <span class="set-desc" id="guideCardDesc">4 步动态演示，随时可以重看</span>
         </button>
         <div class="set-card" data-set>
           <div class="set-title">关于你的数据<svg class="chev" style="margin-left:auto" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
@@ -4069,7 +4087,7 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261130-xb38</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261130-xb39</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4341,7 +4359,8 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
     <p class="demo-step" id="demoStepNo"></p>
     <h2 class="demo-title" id="demoTitle" tabindex="-1"></h2>
     <p class="demo-body" id="demoBody"></p>
-    <section class="demo-practice" id="demoPractice" aria-label="上手练习" aria-live="polite"></section>
+    <div class="demo-player"><span>操作演示</span><button type="button" id="demoReplay">重播演示</button></div>
+    <section class="demo-practice" id="demoPractice" aria-label="操作演示" aria-live="polite"></section>
     <p class="demo-note">练习内容仅在导览中显示。</p>
     <footer class="demo-actions">
       <button type="button" class="demo-prev" id="demoPrev">上一步</button>
@@ -7329,17 +7348,17 @@ const GUIDE_TASK='整理书桌';
 const GUIDE_TIME='明天 19:00';
 const GUIDE_STEPS=[
   {
-    title:'一句话，记下提醒',
+    title:'一句话，记下提醒', action:'create',
     body:'在底部输入框写出时间和事情，小步会把它们分开。',
     practice(state){
       if(state.created)return '<div class="demo-task"><div><strong>'+GUIDE_TASK+'</strong><small>'+GUIDE_TIME+' · 轻提醒</small></div><span aria-hidden="true">✓</span></div>'+
         '<p class="demo-feedback">已记到练习里。去下一步试试完成任务。</p>';
-      return '<p class="demo-example">'+GUIDE_TIME+' 提醒我'+GUIDE_TASK+'</p>'+
+      return '<p class="demo-example"><span>'+GUIDE_TIME+' 提醒我'+GUIDE_TASK+'</span></p>'+
         '<button type="button" class="demo-try" data-guide-action="create">试着记下</button>';
     }
   },
   {
-    title:'点一下，完成任务',
+    title:'点一下，完成任务', action:'done',
     body:'点待办左边的圆圈就能完成。再点一次，可以撤销完成。',
     practice(state){
       return '<div class="demo-task"'+(state.done?' data-complete':'')+'>'+
@@ -7349,7 +7368,7 @@ const GUIDE_STEPS=[
     }
   },
   {
-    title:'看看明天的安排',
+    title:'看看明天的安排', action:'tomorrow',
     body:'打开底部「进度」，点日历上的日期，就能查看那天的任务。',
     practice(state){
       return '<div class="demo-days" aria-label="练习日期">'+
@@ -7361,7 +7380,7 @@ const GUIDE_STEPS=[
     }
   },
   {
-    title:'有事，也可以问小步',
+    title:'有事，也可以问小步', action:'ask',
     body:'点底部「小步」就能对话。查询待办可用本地规则，想闲聊也可以在设置里打开 AI 增强。',
     practice(state){
       return '<p class="demo-example">我明天有哪些安排？</p>'+
@@ -7371,18 +7390,56 @@ const GUIDE_STEPS=[
     }
   }
 ];
-let guideActive=false,demoStep=0,guideCheckTimer=null,guidePractice=null;
+let guideActive=false,demoStep=0,guideCheckTimer=null,guidePractice=null,demoTimer=null;
 function guideSeen(){
   try{return ['2','3'].includes(localStorage.getItem(GUIDE_KEY))}catch(e){return false}
 }
 function guideStepsSync(){
   $('guideCount').textContent=GUIDE_STEPS.length;
-  $('guideCardDesc').textContent=GUIDE_STEPS.length+' 步练习，随时可以重看';
+  $('guideCardDesc').textContent=GUIDE_STEPS.length+' 步动态演示，随时可以重看';
 }
 function demoPaintPractice(){
   $('demoPractice').innerHTML=GUIDE_STEPS[demoStep].practice(guidePractice);
 }
+function stopDemoPlayback(){
+  clearTimeout(demoTimer);
+  demoTimer=null;
+  $('demoPractice').classList.remove('demo-typing','demo-result');
+  $('demoPractice').querySelector('.demo-touch')?.classList.remove('demo-touch');
+}
+function applyDemoAction(action){
+  if(action==='create')guidePractice.created=true;
+  if(action==='done')guidePractice.done=!guidePractice.done;
+  if(action==='today'||action==='tomorrow')guidePractice.day=action;
+  if(action==='ask')guidePractice.asked=true;
+  demoPaintPractice();
+  $('demoPractice').classList.add('demo-result');
+}
+function playDemo(replay=false){
+  stopDemoPlayback();
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!guideActive||(reduced&&!replay))return;
+  const action=GUIDE_STEPS[demoStep].action;
+  if(action==='create')guidePractice.created=false;
+  if(action==='done')guidePractice.done=false;
+  if(action==='tomorrow')guidePractice.day='today';
+  if(action==='ask')guidePractice.asked=false;
+  demoPaintPractice();
+  if(reduced){applyDemoAction(action);return}
+  const stage=$('demoPractice');
+  if(action==='create')stage.classList.add('demo-typing');
+  demoTimer=setTimeout(()=>{
+    stage.querySelector('[data-guide-action="'+action+'"]')?.classList.add('demo-touch');
+    demoTimer=setTimeout(()=>{
+      const focused=document.activeElement?.dataset.guideAction;
+      if(focused){stopDemoPlayback();return}
+      stopDemoPlayback();
+      applyDemoAction(action);
+    },480);
+  },action==='create'?900:700);
+}
 function demoGoto(index){
+  stopDemoPlayback();
   demoStep=Math.max(0,Math.min(GUIDE_STEPS.length-1,index));
   const step=GUIDE_STEPS[demoStep];
   $('demoStepNo').textContent='第 '+(demoStep+1)+' 步，共 '+GUIDE_STEPS.length+' 步';
@@ -7395,6 +7452,7 @@ function demoGoto(index){
   if($('demoMask').open){
     $('demoMask').scrollTop=0;
     $('demoTitle').focus({preventScroll:true});
+    playDemo();
   }
 }
 function startGuide(force){
@@ -7406,9 +7464,11 @@ function startGuide(force){
   guideActive=true;
   document.documentElement.classList.add('demo-lock');
   $('demoTitle').focus({preventScroll:true});
+  playDemo();
 }
 function endGuide(){
   if(!guideActive)return;
+  stopDemoPlayback();
   guideActive=false;
   guidePractice=null;
   try{localStorage.setItem(GUIDE_KEY,'3')}catch(e){}
@@ -7436,15 +7496,13 @@ $('demoNext').onclick=()=>{
 };
 $('demoPrev').onclick=()=>demoGoto(demoStep-1);
 $('demoSkip').onclick=endGuide;
+$('demoReplay').onclick=()=>playDemo(true);
 $('demoMask').addEventListener('cancel',event=>{event.preventDefault();endGuide()});
 $('demoPractice').onclick=event=>{
   const action=event.target.closest('[data-guide-action]')?.dataset.guideAction;
   if(!guideActive||!action)return;
-  if(action==='create')guidePractice.created=true;
-  if(action==='done')guidePractice.done=!guidePractice.done;
-  if(action==='today'||action==='tomorrow')guidePractice.day=action;
-  if(action==='ask')guidePractice.asked=true;
-  demoPaintPractice();
+  stopDemoPlayback();
+  applyDemoAction(action);
   const focus=$('demoPractice').querySelector('[data-guide-action="'+action+'"]')||$('demoNext');
   focus.focus({preventScroll:true});
 };
@@ -8708,7 +8766,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261130-xb38').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261130-xb39').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
