@@ -4087,7 +4087,7 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261130-xb40</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261130-xb41</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -5951,7 +5951,7 @@ function validateImportData(obj){
   if(rawTasks.length>DLIMIT.tasks)out.warnings.push('任务 '+rawTasks.length+' 条超过上限，只导入前 '+DLIMIT.tasks+' 条');
   const st={dropped:0,repaired:0,truncated:0};
   out.tasks=sanitizeTasks(rawTasks,st);
-  if(!out.tasks.length)out.errors.push('没有一条任务通过校验');
+  if(rawTasks.length&&!out.tasks.length)out.errors.push('没有一条任务通过校验');
   if(st.dropped)out.warnings.push('丢弃无效任务 '+st.dropped+' 条（缺标题/结构不对）');
   if(st.repaired)out.warnings.push('修复重复或非法 ID '+st.repaired+' 个');
   const hs={dropped:0,repaired:0};
@@ -5959,7 +5959,7 @@ function validateImportData(obj){
   if(hs.dropped)out.warnings.push('丢弃无效习惯 '+hs.dropped+' 个');
   if(obj.meta&&typeof obj.meta==='object')out.meta=obj.meta;
   if(obj.settings&&typeof obj.settings==='object')out.settings=obj.settings;
-  out.ok=out.errors.length===0&&out.tasks.length>0;
+  out.ok=out.errors.length===0&&(out.tasks.length>0||out.habits.length>0);
   return out;
 }
 function importPreviewText(v){
@@ -5973,12 +5973,13 @@ function importPreviewText(v){
   lines.push('确定导入？');
   return lines.join('\n');
 }
-function importData(file){
+function importData(file,accountGuard){
   if(!file){toast('没有选择文件','warn');return}
   if(file.size>DLIMIT.backupBytes){toast('文件超过 '+(DLIMIT.backupBytes/1048576)+'MB，已取消导入','warn');return}
   const reader=new FileReader();
   reader.onerror=function(){toast('文件读取失败，原数据未改动','warn')};
   reader.onload=function(){
+    if(accountGuard&&!accountGuard())return;
     let obj;
     try{obj=JSON.parse(reader.result)}catch(e){toast('JSON 解析失败，原数据未改动','warn');return}
     const v=validateImportData(obj);
@@ -6143,7 +6144,7 @@ function switchUser(user){
 }
 function cloudEntryAvailable(){
   try{ if(sb) return true }catch(e){}
-  return !!(sbConfig&&!sbSdkMissing());
+  return SB_OFFICIAL_SITE||!!(sbConfig&&!sbSdkMissing());
 }
 let profileDraft=null;
 const PROFILE_NAME_LIMIT=6;
@@ -6291,6 +6292,38 @@ async function saveProfile(event){
   }
   closeProfile();toast('个人资料已保存','success');
 }
+async function transferCloudBackup(upload){
+  const client=sb, user=sbUser;
+  const sameAccount=()=>sb===client&&sbUser?.id===user?.id&&currentUser==='cloud:'+user?.id;
+  if(!client||!user||!sameAccount()){toast('请先用邮箱登录','warn');return}
+  const buttons=[$('accBackupUpload'),$('accBackupDownload')];
+  if(buttons.some(button=>button?.disabled))return;
+  buttons.forEach(button=>{if(button)button.disabled=true});
+  try{
+    const table=client.from('account_backups');
+    if(upload){
+      if(!confirm('上传当前设备的待办和习惯到这个邮箱账号？账号里已有的云端备份会被替换。'))return;
+      const backup=buildBackup();
+      delete backup.settings;
+      if(!backup.tasks.length&&!backup.habits.length){toast('这台设备没有待办或习惯可上传','warn');return}
+      if(new Blob([JSON.stringify(backup)]).size>DLIMIT.backupBytes){toast('备份太大，无法上传','warn');return}
+      const result=await table.upsert({user_id:user.id,payload:backup},{onConflict:'user_id'});
+      if(!sameAccount())return;
+      if(result.error)throw result.error;
+      toast('已上传。另一台设备登录同一邮箱后，点「恢复云端备份」','success');
+    }else{
+      const result=await table.select('payload').eq('user_id',user.id).maybeSingle();
+      if(!sameAccount())return;
+      if(result.error)throw result.error;
+      if(!result.data){toast('这个账号还没有云端备份，请先在电脑上传','warn');return}
+      importData(new Blob([JSON.stringify(result.data.payload)],{type:'application/json'}),sameAccount);
+    }
+  }catch(e){
+    if(sameAccount())toast(e?.code==='PGRST205'?'云端备份尚未开通，可先导出备份文件传到另一台设备':'云端备份操作失败，请检查网络后重试','warn');
+  }finally{
+    buttons.forEach(button=>{if(button)button.disabled=false});
+  }
+}
 function renderAccount(){
   const a=currentUser?accounts.find(x=>x.user===currentUser):null;
   const isCloud=a&&a.provider==='cloud';
@@ -6299,13 +6332,13 @@ function renderAccount(){
   paintAccountAvatar($('accAvatar'),a?name:'游',isCloud?a.cloudAvatar:a?.avatar);
   $('accName').textContent=name;
   $('accSub').textContent=isCloud
-    ? ('云端账号 · '+(a.email||'')+' · 数据仍在本地，多设备同步未启用')
+    ? ('云端账号 · '+(a.email||'')+' · 可用云端备份迁移待办和习惯')
     : (a?('本地账号 · '+tasks.length+' 条任务 · 数据只在这个浏览器'):'数据只存在这台设备');
 
   const cloudBtns=$('accCloudBtns'),cloudNote=$('accCloudNote'),cloudLabel=$('accCloudLabel'),localSec=$('accLocalSec');
   if(isCloud){
     if(cloudLabel)cloudLabel.textContent='云端账号 · 邮箱（Supabase）';
-    if(cloudBtns)cloudBtns.innerHTML='<button class="acc-primary" id="accEditProfile">编辑资料</button><button class="acc-ghost" id="accPass">修改密码</button><button class="acc-ghost" id="accLogout">退出云端账号</button>';
+    if(cloudBtns)cloudBtns.innerHTML='<button class="acc-primary" id="accEditProfile">编辑资料</button><button class="acc-ghost" id="accPass">修改密码</button><button class="acc-ghost" id="accLogout">退出云端账号</button><button class="acc-ghost" id="accBackupUpload">上传本机备份</button><button class="acc-ghost" id="accBackupDownload">恢复云端备份</button>';
     if(cloudNote){cloudNote.hidden=true;cloudNote.textContent=''}
     if(localSec)localSec.style.display='none';
     $('accBtns').innerHTML='';
@@ -6327,6 +6360,8 @@ function renderAccount(){
       :'<button class="acc-primary" id="accRegister">本地注册</button><button class="acc-ghost" id="accLogin">本地登录</button>';
   }
 
+  if($('accBackupUpload'))$('accBackupUpload').onclick=()=>transferCloudBackup(true);
+  if($('accBackupDownload'))$('accBackupDownload').onclick=()=>transferCloudBackup(false);
   $('accCloudRegister')&&($('accCloudRegister').onclick=()=>openEmail('register'));
   $('accCloudLogin')&&($('accCloudLogin').onclick=()=>openEmail('login'));
   $('accRegister')&&($('accRegister').onclick=()=>openAuth('register'));
@@ -7097,13 +7132,44 @@ function closeAd(){
 
 /* 【Step1-B】SDK 状态：区分「认证库没加载」/「没配置」/「连不上」三种情况 */
 let sbLoadState='unknown';
-function sbSdkMissing(){ return !!(window.__sbSdkFailed || !window.supabase) }
+function sbSdkMissing(){ return !window.supabase?.createClient }
+let sbSdkRetry=null;
+function retrySbSdk(){
+  if(!sbSdkMissing())return Promise.resolve();
+  if(sbSdkRetry)return sbSdkRetry;
+  sbSdkRetry=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    const timer=setTimeout(()=>finish(new Error('登录组件加载超时')),8000);
+    function finish(error){
+      clearTimeout(timer);script.remove();
+      if(error)reject(error);else resolve();
+    }
+    script.src='vendor/supabase-js-2.45.4.min.js?retry='+Date.now();
+    script.onload=()=>finish(sbSdkMissing()?new Error('登录组件无法运行'):null);
+    script.onerror=()=>finish(new Error('登录组件下载失败'));
+    document.head.appendChild(script);
+  }).finally(()=>{sbSdkRetry=null});
+  return sbSdkRetry;
+}
+async function readyEmailClient(){
+  if(sb)return true;
+  const error=$('emailErr');
+  error.textContent='正在连接账号服务…';
+  try{await retrySbSdk();loadSbConfig()}catch(e){}
+  if(sb)return true;
+  error.textContent=isWeChatUA()
+    ?'登录组件未能加载。请点微信右上角「…」，选「在浏览器打开」，再用同一个邮箱登录。'
+    :'登录组件未能加载。请检查网络后，再点一次登录重试。';
+  return false;
+}
 function sbErrText(e){
   var m=(e&&e.message)?String(e.message):String(e||'');
   var code=''; try{code=(e&&e.code)?String(e.code):''}catch(x){}
   var all=m+' '+code;
   if(/Failed to fetch|NetworkError|Load failed|ERR_NETWORK|ERR_CONNECTION|timed out|timeout/i.test(all))
-    return '网络连接失败：请检查网络，或确认 Project URL 是否正确（'+(sbConfig?sbConfig.url:'未配置')+'）。';
+    return SB_OFFICIAL_SITE
+      ?(isWeChatUA()?'手机连不上账号服务。请点微信右上角「…」→「在浏览器打开」后再试。':'连不上账号服务，请检查网络或换个网络后重试。')
+      :'网络连接失败：请检查网络，或确认 Project URL 是否正确（'+(sbConfig?sbConfig.url:'未配置')+'）。';
   if(/Email not confirmed/i.test(all))return '邮箱尚未验证：请先到邮箱点确认链接，再回来登录。';
   if(/Invalid login credentials/i.test(all))return '邮箱或密码不正确。';
   if(/User already registered|already been registered/i.test(all))return '这个邮箱已经注册过了，直接登录即可。';
@@ -7294,9 +7360,20 @@ function openEmail(mode){
   $('emailSwitch').textContent=emailMode==='register'?'已有账号，去登录':'没有账号，去注册';
   $('emailMask').classList.add('on');$('emailSheet').classList.add('on');
   $('emailErr').textContent=sbStatusText();
+  if(SB_OFFICIAL_SITE&&!sb)readyEmailClient().then(ready=>{
+    if(ready&&$('emailErr').textContent==='正在连接账号服务…')$('emailErr').textContent='';
+  });
 }
 function closeEmail(){$('emailMask').classList.remove('on');$('emailSheet').classList.remove('on')}
-function submitEmail(){
+async function submitEmail(){
+  const button=$('emailSubmit');
+  if(button.disabled)return;
+  if(SB_OFFICIAL_SITE&&!sb){
+    button.disabled=true;
+    const ready=await readyEmailClient();
+    button.disabled=false;
+    if(!ready||!$('emailSheet').classList.contains('on'))return;
+  }
   const status=sbStatusText();
   if(status){$('emailErr').textContent=status;return}
   const email=$('emailAddr').value.trim(),pass=$('emailPass').value;
@@ -8773,7 +8850,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261130-xb40').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261130-xb41').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
