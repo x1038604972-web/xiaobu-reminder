@@ -8,7 +8,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>小步 · 说出来，就有人替你记住</title>
 <link rel="manifest" href="manifest.webmanifest">
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<!-- 【Step1-B】supabase-js 2.45.4 自托管（MIT，见 vendor/LICENSE-supabase-js.txt），不再依赖 CDN -->
+<script defer src="vendor/supabase-js-2.45.4.min.js" onload="window.__sbSdkOk=1" onerror="window.__sbSdkFailed=1"></script>
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
@@ -345,6 +346,10 @@ html[data-mode="dark"] .phone{box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 0 10px #
 .acc-btns button{flex:1;min-width:88px;height:36px;border-radius:10px;font-size:12.5px;font-weight:700;transition:all .15s var(--ease)}
 .acc-btns button:active{transform:scale(.95)}
 .acc-primary{background:var(--brand);color:#FFFBF2}
+.acc-sec{margin-top:14px}
+.acc-sec-label{font-size:11px;font-weight:700;color:var(--ink3);letter-spacing:.02em}
+.acc-note{font-size:11.5px;line-height:1.6;color:var(--ink3);background:var(--line2);border-radius:10px;padding:8px 10px;margin-top:8px}
+.acc-note[hidden]{display:none}
 .acc-ghost{background:var(--line2);color:var(--ink2)}
 .auth-field{margin-top:14px}
 .auth-field label{display:block;font-size:11px;font-weight:700;color:var(--ink3);letter-spacing:.1em;margin-bottom:6px}
@@ -555,7 +560,12 @@ html[data-mode="dark"] .tag.lv1{background:#3A3420;color:#E6C96A}
 .welcome{position:absolute;inset:0;z-index:90;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;padding:32px 28px;text-align:center}
 .welcome.on{display:flex;animation:fade .4s var(--ease)}
 #authMask{z-index:100}
-#authSheet{z-index:101}
+#authSheet,#profileSheet{z-index:101}
+#profileMask{z-index:100}
+.profile-photo{display:flex;align-items:center;gap:12px;margin:12px 0}
+.profile-photo .acc-avatar{width:56px;height:56px}
+#profileFile{max-width:100%;font:inherit;color:inherit}
+#profileRemove{margin-top:4px}
 .welcome-mark{width:76px;height:76px;margin-bottom:20px;animation:pop .6s var(--spring)}
 .welcome h1{font-size:28px;font-weight:900;letter-spacing:.08em;margin-bottom:8px}
 .welcome .ws{font-size:14px;color:var(--ink2);line-height:1.6;margin-bottom:36px}
@@ -2382,6 +2392,10 @@ html:root .v2-ic{background-size:300% 200%!important;background-repeat:no-repeat
 
 
 
+
+
+
+
 /* ==== XIAOBU CSS START ==== */
 /* ═══════════════════════════════════════════════
    小步 · AI 助手
@@ -3787,7 +3801,15 @@ html[data-elder="on"] .demo-btns button{height:46px;font-size:15px}
             <div class="acc-avatar" id="accAvatar">游</div>
             <div style="flex:1"><div class="acc-name" id="accName">本地模式</div><div class="acc-sub" id="accSub">数据只存在这台设备</div></div>
           </div>
-          <div class="acc-btns" id="accBtns"></div>
+          <div class="acc-sec" id="accCloudSec">
+            <div class="acc-sec-label" id="accCloudLabel">云端账号 · 邮箱注册 / 登录（Supabase）</div>
+            <div class="acc-btns" id="accCloudBtns"></div>
+            <div class="acc-note" id="accCloudNote" hidden></div>
+          </div>
+          <div class="acc-sec" id="accLocalSec">
+            <div class="acc-sec-label">本地账号 · 只在这台设备</div>
+            <div class="acc-btns" id="accBtns"></div>
+          </div>
           <button class="wcfg" id="cfgEntry" style="padding:8px 0 0">配置真实登录（GitHub / 邮箱）→</button>
         </div>
         <div class="member-card" id="memberCard">
@@ -3885,7 +3907,7 @@ html[data-elder="on"] .demo-btns button{height:46px;font-size:15px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261129-xb23</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261130-xb27</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4022,6 +4044,26 @@ html[data-elder="on"] .demo-btns button{height:46px;font-size:15px}
     <button class="sheet-del" id="authSwitch">已有账号？去登录</button>
   </div>
 
+  <div class="sheet-mask" id="profileMask"></div>
+  <div class="sheet" id="profileSheet" role="dialog" aria-labelledby="profileTitle" inert>
+    <div class="grab"></div>
+    <h2 id="profileTitle">编辑个人资料</h2>
+    <form id="profileForm">
+      <div class="auth-field"><label for="profileName">昵称</label><input id="profileName" type="text" maxlength="30" autocomplete="nickname" placeholder="留空则使用默认昵称"></div>
+      <div class="profile-photo">
+        <div class="acc-avatar" id="profilePreview" aria-hidden="true"></div>
+        <div class="auth-field" style="min-width:0">
+          <label for="profileFile">头像</label>
+          <input id="profileFile" type="file" accept="image/jpeg,image/png,image/webp">
+          <button class="acc-ghost" id="profileRemove" type="button">移除头像</button>
+        </div>
+      </div>
+      <div class="auth-err" id="profileErr" role="status"></div>
+      <button class="save" id="profileSave" type="submit">保存</button>
+      <button class="sheet-del" id="profileCancel" type="button">取消</button>
+    </form>
+  </div>
+
   <div class="sheet-mask" id="emailMask"></div>
   <div class="sheet" id="emailSheet">
     <div class="grab"></div>
@@ -4030,16 +4072,30 @@ html[data-elder="on"] .demo-btns button{height:46px;font-size:15px}
     <div class="auth-field"><label>密码</label><input id="emailPass" type="password" placeholder="至少 6 位" autocomplete="current-password"></div>
     <div class="auth-err" id="emailErr"></div>
     <button class="save" id="emailSubmit">登录</button>
+    <button class="sheet-del" id="emailForgot">忘记密码？</button>
     <button class="sheet-del" id="emailSwitch">没有账号？去注册</button>
   </div>
 
+
+  <div class="sheet-mask" id="resetMask"></div>
+  <div class="sheet" id="resetSheet">
+    <div class="grab"></div>
+    <h2 id="resetTitle">设置新密码</h2>
+    <div class="auth-note" id="resetNote">设置好后用新密码登录。密码只发给 Supabase，不会存在本机。</div>
+    <div class="auth-field"><label>新密码</label><input id="resetPass" type="password" maxlength="64" placeholder="至少 6 位" autocomplete="new-password"></div>
+    <div class="auth-field"><label>再输一次</label><input id="resetPass2" type="password" maxlength="64" placeholder="再输一次" autocomplete="new-password"></div>
+    <div class="auth-err" id="resetErr"></div>
+    <button class="save" id="resetSubmit">保存新密码</button>
+    <button class="sheet-del" id="resetCancel">取消</button>
+  </div>
   <div class="sheet-mask" id="cfgMask"></div>
   <div class="sheet" id="cfgSheet">
     <div class="grab"></div>
     <h2>配置真实登录</h2>
     <div class="cfg-note">在 <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">supabase.com</a> 免费建一个项目，粘贴 Project URL 和 anon public key。然后在 Authentication → Providers 里启用 Email 和 GitHub，把本站地址填进 GitHub OAuth 的回调地址。<br>配置只保存在你的浏览器本地。</div>
     <div class="cfg-field"><label>Supabase Project URL</label><input id="cfgUrl" type="text" placeholder="https://xxxx.supabase.co"></div>
-    <div class="cfg-field"><label>anon public key</label><input id="cfgKey" type="text" placeholder="eyJhbGciOi..."></div>
+    <div class="cfg-field"><label>Publishable key / anon public key</label><input id="cfgKey" type="text" placeholder="sb_publishable_... 或 eyJhbGciOi...（旧版 anon）"></div>
+    <div class="cfg-warn" style="font-size:11.5px;line-height:1.5;color:#B95656;margin:2px 0 6px">只能填公开密钥（Publishable / anon public）。Secret key 与 service_role 会绕过所有数据隔离，绝对不要填进浏览器。</div>
     <div class="auth-err" id="cfgErr"></div>
     <button class="save" id="cfgSave">保存配置</button>
     <button class="sheet-del" id="cfgClear">清除配置</button>
@@ -4175,6 +4231,31 @@ const THEMES={
 let themeKey='pine',modePref='light';
 let sb=null,sbConfig=null,sbUser=null,emailMode='login';
 const SB_KEY='qingji_supabase_v1';
+const GUEST_KEY='qingji_guest_snapshot_v1';   /* 【Step1-C】游客快照：切换账号时保住游客数据 */
+/* 【Step1-A】密钥分类：只用它做「格式识别」，不是密码学校验，也不构成安全边界。
+   允许：sb_publishable_*（新版 Publishable key）、role=anon 的旧版 JWT。
+   拒绝：sb_secret_*、任何含 service_role 的内容、role 非 anon 的 JWT、无法识别的字符串。 */
+function classifySbKey(raw){
+  var k=String(raw||'').trim();
+  if(!k)return {kind:'empty'};
+  if(k.indexOf('sb_secret_')===0||/service_role/i.test(k))return {kind:'secret'};
+  if(k.indexOf('sb_publishable_')===0)return {kind:'publishable'};
+  var parts=k.split('.');
+  if(parts.length===3){
+    try{
+      var b64=parts[1].replace(/-/g,'+').replace(/_/g,'/');
+      while(b64.length%4)b64+='=';
+      var payload=JSON.parse(decodeURIComponent(escape(atob(b64))));
+      var role=payload&&payload.role?String(payload.role):'';
+      if(role==='service_role')return {kind:'secret',role:role};
+      if(role==='anon')return {kind:'anon',role:role};
+      return {kind:'jwt-other',role:role};
+    }catch(e){return {kind:'jwt-broken'}}
+  }
+  return {kind:'unknown'};
+}
+function replace_func_placeholder(){}
+
 const AUTH_VISIBLE=true;
 const FX_KEY='qingji_done_fx_v1';
 const DONE_FX={
@@ -5818,7 +5899,34 @@ function saveCurrent(){
   return true;
 }
 
+/* 【Step1-C】游客快照：离开游客态时先存一份，回到游客态时恢复；
+   目的：云端账号不再吞本地数据，同时游客原有数据也不能被覆盖。
+   注意：这不是"迁移"，只是同一个浏览器内的空间切换。 */
+function emptyMetaSeed(){return {firstUse:Date.now(),lastOpen:dayKey(Date.now()),streak:1,dnd:{on:false,from:22,to:8},history:[]}}
+function stashGuestSnapshot(){
+  if(currentUser)return false;                     // 只有"正在用游客空间"时才需要暂存
+  try{
+    if(tasks.length||(meta&&meta.history&&meta.history.length)){
+      localStorage.setItem(GUEST_KEY,snapshot());
+      return true;
+    }
+  }catch(e){}
+  return false;
+}
+function restoreGuestSnapshot(){
+  try{
+    const raw=localStorage.getItem(GUEST_KEY);
+    if(!raw)return false;
+    const v=JSON.parse(raw);
+    tasks=Array.isArray(v.tasks)?v.tasks:[];
+    meta=Object.assign(emptyMetaSeed(),v.meta||{});
+    meta.dnd=Object.assign({on:false,from:22,to:8},meta.dnd||{});
+    if(!Array.isArray(meta.history))meta.history=[];
+    return true;
+  }catch(e){return false}
+}
 function switchUser(user){
+  if(!currentUser)stashGuestSnapshot();     // 离开游客态前先备份游客数据
   persistSnapshot();
   currentUser=user||null;
   localStorage.setItem(CUR_KEY,currentUser||'');
@@ -5828,31 +5936,188 @@ function switchUser(user){
       meta=Object.assign({firstUse:0,lastOpen:0,streak:0,dnd:{on:false,from:22,to:8},history:[]},v.meta||{});
       meta.dnd=Object.assign({on:false,from:22,to:8},meta.dnd||{});if(!Array.isArray(meta.history))meta.history=[];
     }catch(e){tasks=[]}
-  }else{tasks=[];meta={firstUse:Date.now(),lastOpen:dayKey(Date.now()),streak:1,dnd:{on:false,from:22,to:8},history:[]}}
+  }else if(currentUser){
+    tasks=[];meta=emptyMetaSeed();
+  }else if(!restoreGuestSnapshot()){
+    tasks=[];meta=emptyMetaSeed();
+  }
   localStorage.setItem(KEY,snapshot());
   batchMode=false;selected.clear();render();renderAccount();initDnd();
+}
+function cloudEntryAvailable(){
+  try{ if(sb) return true }catch(e){}
+  return !!(sbConfig&&!sbSdkMissing());
+}
+let profileDraft=null;
+function paintAccountAvatar(container,name,url){
+  const fallback=()=>{container.textContent=(Array.from(name)[0]||'游').toUpperCase()};
+  fallback();
+  if(typeof url!=='string'||! /^(?:https?:\/\/|data:image\/jpeg;base64,)/i.test(url))return;
+  const image=document.createElement('img');
+  image.alt='';
+  image.onerror=()=>{if(image.parentNode===container)fallback()};
+  container.replaceChildren(image);
+  image.src=url;
+}
+function openProfile(account){
+  const cloud=account.provider==='cloud';
+  if(cloud&&(!sb||!sbUser||account.user!=='cloud:'+sbUser.id)){
+    toast('请重新登录云端账号后编辑资料','warn');return;
+  }
+  profileDraft={account,client:cloud?sb:null,avatar:(cloud?account.cloudAvatar:account.avatar)||'',avatarChanged:false};
+  $('profileName').value=(cloud?(sbUser.user_metadata||{}).xiaobu_nickname:account.nickname)||'';
+  $('profileFile').value='';$('profileErr').textContent='';$('profileSave').disabled=false;
+  $('profileForm').inert=false;
+  renderProfilePreview();
+  $('profileSheet').inert=false;
+  $('profileMask').classList.add('on');$('profileSheet').classList.add('on');
+  $('profileName').focus();
+}
+function closeProfile(){
+  profileDraft=null;
+  $('profileMask').classList.remove('on');$('profileSheet').classList.remove('on');
+  $('profileSheet').inert=true;
+  $('accountCard').querySelector('[id="accEditProfile"]')?.focus();
+}
+function cancelProfile(){
+  if(!profileDraft?.saving)closeProfile();
+}
+function renderProfilePreview(){
+  const {account,avatar}=profileDraft;
+  const name=$('profileName').value.trim()||account.email?.split('@')[0]||account.user;
+  paintAccountAvatar($('profilePreview'),name,avatar);
+}
+async function chooseProfilePhoto(){
+  const draft=profileDraft,file=$('profileFile').files[0];
+  if(!draft||!file)return;
+  $('profileFile').value='';
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>10*1024*1024){
+    $('profileErr').textContent='请选择 10 MB 以内的 JPG、PNG 或 WebP 图片。';return;
+  }
+  $('profileErr').textContent='正在处理图片…';$('profileSave').disabled=true;
+  const selection={};
+  draft.selection=selection;
+  const url=URL.createObjectURL(file);
+  try{
+    const image=new Image();
+    image.src=url;
+    await image.decode();
+    if(profileDraft!==draft||draft.selection!==selection)return;
+    const canvas=document.createElement('canvas');
+    const side=Math.min(image.naturalWidth,image.naturalHeight);
+    const ctx=canvas.getContext('2d');
+    let avatar='';
+    for(const size of [96,72,48,32]){
+      canvas.width=canvas.height=size;
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,size,size);
+      ctx.drawImage(image,(image.naturalWidth-side)/2,(image.naturalHeight-side)/2,side,side,0,0,size,size);
+      avatar=canvas.toDataURL('image/jpeg',0.68);
+      if(avatar.length<=3072)break;
+    }
+    if(!avatar.startsWith('data:image/jpeg;base64,')||avatar.length>3072)throw new Error('Avatar encoding failed');
+    draft.avatar=avatar;draft.avatarChanged=true;
+    $('profileErr').textContent='';renderProfilePreview();
+  }catch(e){
+    if(profileDraft===draft&&draft.selection===selection)$('profileErr').textContent='无法读取这张图片，请换一张重试。';
+  }finally{
+    URL.revokeObjectURL(url);
+    if(profileDraft===draft&&draft.selection===selection)$('profileSave').disabled=false;
+  }
+}
+async function saveProfile(event){
+  event.preventDefault();
+  const draft=profileDraft;
+  if(!draft||draft.saving||$('profileSave').disabled||currentUser!==draft.account.user)return;
+  const {account,client,avatar,avatarChanged}=draft;
+  const nickname=$('profileName').value.trim();
+  if(nickname.length>30){$('profileErr').textContent='昵称最多 30 个字符。';return}
+  if(client){
+    if(client!==sb||!sbUser||account.user!=='cloud:'+sbUser.id){
+      $('profileErr').textContent='登录状态已变化，请重新登录后重试。';return;
+    }
+    draft.saving=true;
+    $('profileForm').inert=true;
+    $('profileErr').textContent='正在保存…';
+    const data={xiaobu_nickname:nickname};
+    if(avatarChanged)data.xiaobu_avatar=avatar;
+    try{
+      const result=await client.auth.updateUser({data});
+      if(result.error)throw result.error;
+      if(!result.data?.user)throw new Error('未收到更新后的账号资料');
+      if(profileDraft!==draft||currentUser!==account.user||sb!==client||sbUser?.id!==result.data?.user?.id)return;
+      applySbUser(result.data.user);
+    }catch(e){
+      if(profileDraft===draft)$('profileErr').textContent=sbErrText(e);
+      return;
+    }finally{
+      if(profileDraft===draft){draft.saving=false;$('profileForm').inert=false}
+    }
+  }else{
+    const updated={...account,nickname,avatar};
+    if(!safeSetItem(ACC_KEY,JSON.stringify(accounts.map(entry=>entry===account?updated:entry)))){
+      $('profileErr').textContent='本地存储写入失败，请释放一些空间后再试。';return;
+    }
+    Object.assign(account,updated);
+    renderAccount();
+  }
+  closeProfile();toast('个人资料已保存','success');
 }
 function renderAccount(){
   const a=currentUser?accounts.find(x=>x.user===currentUser):null;
   const isCloud=a&&a.provider==='cloud';
-  const avatar=$('accAvatar');
-  if(isCloud&&a.cloudAvatar)avatar.innerHTML='<img src="'+esc(a.cloudAvatar)+'" alt="">';
-  else avatar.textContent=isCloud?(a.cloudName||'云').charAt(0).toUpperCase():(a?a.user.charAt(0).toUpperCase():'游');
-  $('accName').textContent=isCloud?(a.cloudName||'云端用户'):(a?a.user:'本地模式');
-  $('accSub').textContent=isCloud?('云端账号 · '+(a.email||'')+' · 仅登录，任务仍只在本机（云同步未启用）'):(a?('本地账号 · '+tasks.length+' 条事项 · 仅区分数据空间，不加密'):'数据只存在这台设备');
+  if(profileDraft&&(profileDraft.account!==a||(isCloud&&(!sbUser||profileDraft.client!==sb))))closeProfile();
+  const name=isCloud?(a.cloudName||'云端用户'):(a?(a.nickname||a.user):'本地模式');
+  paintAccountAvatar($('accAvatar'),a?name:'游',isCloud?a.cloudAvatar:a?.avatar);
+  $('accName').textContent=name;
+  $('accSub').textContent=isCloud
+    ? ('云端账号 · '+(a.email||'')+' · 数据仍在本地，多设备同步未启用')
+    : (a?('本地账号 · '+tasks.length+' 条任务 · 数据只在这个浏览器'):'数据只存在这台设备');
+
+  const cloudBtns=$('accCloudBtns'),cloudNote=$('accCloudNote'),cloudLabel=$('accCloudLabel'),localSec=$('accLocalSec');
   if(isCloud){
-    $('accBtns').innerHTML='<button class="acc-ghost" id="accLogout">退出云端账号</button>';
+    if(cloudLabel)cloudLabel.textContent='云端账号 · 邮箱（Supabase）';
+    if(cloudBtns)cloudBtns.innerHTML='<button class="acc-primary" id="accEditProfile">编辑资料</button><button class="acc-ghost" id="accPass">修改密码</button><button class="acc-ghost" id="accLogout">退出云端账号</button>';
+    if(cloudNote){cloudNote.hidden=true;cloudNote.textContent=''}
+    if(localSec)localSec.style.display='none';
+    $('accBtns').innerHTML='';
   }else{
+    if(localSec)localSec.style.display='';
+    if(cloudLabel)cloudLabel.textContent='云端账号 · 邮箱注册 / 登录（Supabase）';
+    if(cloudEntryAvailable()){
+      if(cloudBtns)cloudBtns.innerHTML='<button class="acc-primary" id="accCloudRegister">邮箱注册</button><button class="acc-ghost" id="accCloudLogin">邮箱登录</button>';
+      if(cloudNote){cloudNote.hidden=true;cloudNote.textContent=''}
+    }else{
+      if(cloudBtns)cloudBtns.innerHTML='';
+      if(cloudNote){
+        cloudNote.hidden=false;
+        cloudNote.textContent='云端账号还没连接：请先点下方「配置真实登录（GitHub / 邮箱）」填写 Project URL 与 Publishable key，配置完成后这里会出现「邮箱注册」「邮箱登录」。';
+      }
+    }
     $('accBtns').innerHTML=a
-      ?'<button class="acc-primary" id="accSwitch">切换账号</button><button class="acc-ghost" id="accLogout">退出登录</button>'
+      ?'<button class="acc-primary" id="accEditProfile">编辑资料</button><button class="acc-ghost" id="accSwitch">切换账号</button><button class="acc-ghost" id="accLogout">退出登录</button>'
       :'<button class="acc-primary" id="accRegister">本地注册</button><button class="acc-ghost" id="accLogin">本地登录</button>';
   }
+
+  $('accCloudRegister')&&($('accCloudRegister').onclick=()=>openEmail('register'));
+  $('accCloudLogin')&&($('accCloudLogin').onclick=()=>openEmail('login'));
   $('accRegister')&&($('accRegister').onclick=()=>openAuth('register'));
   $('accLogin')&&($('accLogin').onclick=()=>openAuth('login'));
   $('accSwitch')&&($('accSwitch').onclick=()=>openAuth('login'));
+  $('accEditProfile')&&($('accEditProfile').onclick=()=>openProfile(a));
+  $('accPass')&&($('accPass').onclick=()=>{
+    if(!sbUser){toast('请先登录云端账号','warn');return}
+    openResetSheet('change');
+  });
   $('accLogout')&&($('accLogout').onclick=()=>{
-    if(isCloud&&sb)sb.auth.signOut();
-    sbUser=null;switchUser(null);toast('已退出');
+    if(isCloud){
+      if(sb){try{sb.auth.signOut()}catch(e){}}
+      sbUser=null;
+      switchUser(null);
+      toast('已退出云端账号。数据仍在你的账号里，重新登录即可取回；本地游客数据也还在','success');
+      return;
+    }
+    switchUser(null);
+    toast('已退出本地账号，本机数据没有删除','success');
   });
 }
 function openAuth(mode){
@@ -6600,34 +6865,98 @@ function bootHooks(){
 function closeAd(){
   adResolved=true;scheduleGuide(false);
 }
+
+/* 【Step1-B】SDK 状态：区分「认证库没加载」/「没配置」/「连不上」三种情况 */
+let sbLoadState='unknown';
+function sbSdkMissing(){ return !!(window.__sbSdkFailed || !window.supabase) }
+function sbErrText(e){
+  var m=(e&&e.message)?String(e.message):String(e||'');
+  var code=''; try{code=(e&&e.code)?String(e.code):''}catch(x){}
+  var all=m+' '+code;
+  if(/Failed to fetch|NetworkError|Load failed|ERR_NETWORK|ERR_CONNECTION|timed out|timeout/i.test(all))
+    return '网络连接失败：请检查网络，或确认 Project URL 是否正确（'+(sbConfig?sbConfig.url:'未配置')+'）。';
+  if(/Email not confirmed/i.test(all))return '邮箱尚未验证：请先到邮箱点确认链接，再回来登录。';
+  if(/Invalid login credentials/i.test(all))return '邮箱或密码不正确。';
+  if(/User already registered|already been registered/i.test(all))return '这个邮箱已经注册过了，直接登录即可。';
+  if(/Unable to validate email|Invalid email|email address .* is invalid|invalid_format/i.test(all))return '邮箱格式不正确，例如 name@example.com。';
+  if(/Password should be at least|weak_password|Password is too short|password_too_short/i.test(all))return '密码太短：Supabase 要求至少 6 位。';
+  if(/Password should contain|password_strength/i.test(all))return '密码强度不够：请混合字母与数字后重试。';
+  if(/email rate limit|over_email_send_rate_limit|too many requests|rate_limit/i.test(all))
+    return '邮件发送过于频繁（免费版有速率限制）：请等几分钟再试，或先用旧密码登录。';
+  if(/Token has expired|otp_expired|expired/i.test(all))return '验证链接已过期：请重新发送一封，并在 1 小时内点开。';
+  if(/Invalid Refresh Token|refresh_token_not_found|Auth session missing|session_not_found/i.test(all))
+    return '登录态已失效：请重新登录，或重新申请一封重置邮件。';
+  if(/For security purposes|request this after/i.test(all))return '操作太快了：请等几十秒后再试。';
+  if(/User not found/i.test(all))return '这个邮箱还没有注册过。';
+  if(/Signups? not allowed/i.test(all))return '该项目当前关闭了注册，请在 Supabase 里开启 Email 注册。';
+  if(/\b50[0-9]\b|Project.*paused|service unavailable/i.test(all))return 'Supabase 项目暂时不可用（可能被暂停或维护中），请稍后再试。';
+  return m?('操作失败：'+m):'操作失败，请稍后重试。';
+}
+function sbStatusText(){
+  if(sbSdkMissing())return '认证库加载失败：vendor/supabase-js-2.45.4.min.js 未加载成功。请刷新后重试。';
+  if(sbLoadState==='bad-key')return '安全提示：本机保存的 Supabase 密钥不是公开密钥（Publishable / anon），已拒绝连接。请在设置里重新填写。';
+  if(!sbConfig)return '尚未配置 Supabase：请先填写 Project URL 与 Publishable key。';
+  if(!sb)return 'Supabase 配置无法初始化：请检查 Project URL 与密钥。';
+  return '';
+}
 function loadSbConfig(){
   if(sb)return;
   try{const v=JSON.parse(localStorage.getItem(SB_KEY));if(v&&v.url&&v.key)sbConfig=v}catch(e){sbConfig=null}
-  if(sbConfig&&window.supabase){
-    try{
-      sb=window.supabase.createClient(sbConfig.url,sbConfig.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-      sb.auth.getUser().then(({data})=>{if(data&&data.user)applySbUser(data.user)}).catch(()=>{});
-      sb.auth.onAuthStateChange((event,session)=>{
-        if(session&&session.user)applySbUser(session.user);
-        else if(event==='SIGNED_OUT'){sbUser=null;renderAccount()}
-      });
-    }catch(e){sb=null}
+  if(!sbConfig){sbLoadState=sbSdkMissing()?'sdk-missing':'no-config';return}
+  if(sbSdkMissing()){sbLoadState='sdk-missing';return}
+  /* 【Step2-A】读取后再次分类校验：localStorage 可能被其它脚本/扩展写入。
+     这只是防误操作的 UX 校验，真正的安全边界只有服务端 RLS。 */
+  const cls=classifySbKey(sbConfig.key);
+  if(cls.kind!=='publishable'&&cls.kind!=='anon'){
+    sb=null;sbLoadState='bad-key';
+    try{toast('安全提示：本机保存的密钥不是公开密钥（Publishable / anon），已拒绝连接 Supabase','warn')}catch(e){}
+    try{renderAccount()}catch(e){}
+    return;
   }
+  try{
+    sb=window.supabase.createClient(sbConfig.url,sbConfig.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    sbLoadState='ok';
+    sb.auth.getUser().then(({data})=>{if(data&&data.user)applySbUser(data.user)}).catch(()=>{});
+    sb.auth.onAuthStateChange((event,session)=>{
+      if(event==='PASSWORD_RECOVERY'){openResetSheet('recovery');return}
+      if(session&&session.user){
+        applySbUser(session.user);
+        if(event==='USER_UPDATED')try{toast('账号信息已更新','success')}catch(e){}
+      }else if(event==='SIGNED_OUT'){sbUser=null;renderAccount()}
+    });
+  }catch(e){sb=null;sbLoadState='bad-config'}
 }
 function sbReady(){return !!sb}
 function applySbUser(u){
   sbUser=u;
   const meta=u.user_metadata||{};
-  const name=meta.user_name||meta.name||meta.full_name||(u.email&&u.email.split('@')[0])||'用户';
+  const name=meta.xiaobu_nickname||meta.user_name||meta.name||meta.full_name||(u.email&&u.email.split('@')[0])||'用户';
   const email=u.email||'';
   const key='cloud:'+u.id;
   let a=accounts.find(x=>x.user===key);
-  if(!a){a={user:key,pass:'',provider:'cloud',cloudName:name,cloudAvatar:meta.avatar_url||meta.picture||'',data:snapshot(),created:Date.now()};accounts.push(a)}
-  a.cloudName=name;a.cloudAvatar=meta.avatar_url||meta.picture||'';a.email=email;
-  localStorage.setItem(ACC_KEY,JSON.stringify(accounts));
-  currentUser=key;localStorage.setItem(CUR_KEY,key);localStorage.setItem(KEY,snapshot());
-  finishWelcome();render();renderAccount();
+  if(!a){
+    /* 【Step1-C】不再用 data:snapshot() 把本地数据塞进云端账号。
+       新云端账号的本地空间一律从空开始；本地游客数据被 stashGuestSnapshot() 保住，
+       未来由「用户主动确认的迁移」把数据搬进云端（见 window.XiaoBuCloudAccount.requestMigration）。 */
+    a={user:key,pass:'',provider:'cloud',cloudName:name,cloudAvatar:'',email:email,
+       data:JSON.stringify({version:1,tasks:[],meta:emptyMetaSeed()}),
+       created:Date.now(),migration:'not-requested'};
+    accounts.push(a);
+  }
+  a.cloudName=name;a.cloudAvatar=meta.xiaobu_avatar??(meta.avatar_url||meta.picture||'');a.email=email;
+  safeSetItem(ACC_KEY,JSON.stringify(accounts));
+  if(currentUser!==key)switchUser(key);
+  else{render();renderAccount()}
+  finishWelcome();
 }
+/* 【Step1-C】迁移接口边界：本步骤只留空壳，不实现任何搬运。
+   Step 3 实现时必须满足：用户显式点击 → 幂等写入 → 回读校验 → 失败不删本地。 */
+window.XiaoBuCloudAccount={
+  currentUser:function(){return sbUser?{id:sbUser.id,email:sbUser.email}:null},
+  guestSnapshot:function(){try{return localStorage.getItem(GUEST_KEY)}catch(e){return null}},
+  migrationState:function(){var a=currentUser?accounts.find(x=>x.user===currentUser):null;return (a&&a.migration)||'none'},
+  requestMigration:function(){return {ok:false,reason:'not-implemented',step:'Step1 仅留接口，未实现迁移'}}
+};
 function openCfg(){
   $('cfgUrl').value=sbConfig?sbConfig.url:'';$('cfgKey').value=sbConfig?sbConfig.key:'';
   $('cfgErr').textContent='';$('cfgMask').classList.add('on');$('cfgSheet').classList.add('on');
@@ -6635,37 +6964,150 @@ function openCfg(){
 function closeCfg(){$('cfgMask').classList.remove('on');$('cfgSheet').classList.remove('on')}
 function saveCfg(){
   const url=$('cfgUrl').value.trim(),key=$('cfgKey').value.trim();
-  if(!/^https:\/\/.+\.supabase\.co$/.test(url)){$('cfgErr').textContent='URL 格式应为 https://xxx.supabase.co';return}
-  if(key.length<20){$('cfgErr').textContent='anon key 看起来不对';return}
+  if(!/^https:\/\/.+\.supabase\.co$/.test(url)){$('cfgErr').textContent='Project URL 格式应为 https://<项目ref>.supabase.co（不要带 /rest/v1，也不要结尾斜杠）';return}
+  const cls=classifySbKey(key);
+  if(cls.kind==='secret'){
+    $('cfgErr').textContent='这是 Secret / service_role 密钥，绝对不能放在浏览器里。请到 Supabase → Project Settings → API Keys 复制 Publishable key（或旧版 anon public key）。';
+    return;
+  }
+  if(cls.kind==='empty'){$('cfgErr').textContent='请填写 Publishable key（sb_publishable_ 开头）或旧版 anon public key（eyJ 开头的 JWT）。';return}
+  if(cls.kind==='jwt-other'){$('cfgErr').textContent='这个 JWT 的角色是「'+(cls.role||'未知')+'」，只能用 anon 角色的公开密钥。';return}
+  if(cls.kind==='jwt-broken'){$('cfgErr').textContent='这个 JWT 解析失败，请确认完整复制（应为三段、以 eyJ 开头）。';return}
+  if(cls.kind==='unknown'){$('cfgErr').textContent='无法识别的密钥格式：Publishable key 应以 sb_publishable_ 开头；旧版 anon key 应是 eyJ 开头的 JWT。';return}
+  if(key.length<20){$('cfgErr').textContent='密钥长度异常，请确认已完整复制。';return}
   localStorage.setItem(SB_KEY,JSON.stringify({url,key}));
-  closeCfg();loadSbConfig();toast(sbReady()?'真实登录已开启':'配置已保存，刷新后生效');
+  closeCfg();loadSbConfig();
+  try{renderAccount()}catch(e){}          /* 保存配置后立刻显示邮箱注册/登录入口 */
+  toast(sbReady()?'真实登录配置已生效':(sbLoadState==='sdk-missing'?'配置已保存，但认证库未加载':'配置已保存，刷新后生效'));
 }
 function clearCfg(){
   localStorage.removeItem(SB_KEY);sb=null;sbConfig=null;sbUser=null;
-  closeCfg();toast('已清除配置，回到本地模式');
+  closeCfg();try{renderAccount()}catch(e){}toast('已清除配置，回到本地模式');
 }
-function openEmail(){
-  emailMode='login';$('emailTitle').textContent='邮箱登录';$('emailSubmit').textContent='登录';
-  $('emailSwitch').textContent='没有账号？去注册';
-  $('emailErr').textContent='';$('emailMask').classList.add('on');$('emailSheet').classList.add('on');
-  if(!sbReady())$('emailErr').textContent='尚未配置 Supabase，请先配置真实登录';
+
+/* ═══ 【Step2】邮箱认证：回调白名单 / 密码策略 / 重置与改密 ═══ */
+const SB_REDIRECT_ALLOWED=['https://x1038604972-web.github.io/xiaobu-reminder/','http://localhost:8844/'];
+function sbRedirectUrl(){
+  /* 只允许两个正式回调地址，避免把 token 送去陌生域 */
+  var here=(location.origin+location.pathname).replace(/\/index\.html$/,'').replace(/\/$/,'')+'/';
+  for(var i=0;i<SB_REDIRECT_ALLOWED.length;i++){
+    if(here===SB_REDIRECT_ALLOWED[i])return SB_REDIRECT_ALLOWED[i];
+  }
+  return SB_REDIRECT_ALLOWED[0];
+}
+function isAllowedRedirect(u){
+  if(!u)return false;
+  var v=String(u);
+  return SB_REDIRECT_ALLOWED.some(function(a){return v===a||v.indexOf(a)===0});
+}
+function passwordPolicyError(p){
+  if(typeof p!=='string'||!p.length)return '请填写密码。';
+  if(p.length<6)return '密码至少 6 位。';
+  if(p.length>64)return '密码太长，最多 64 位。';
+  return '';
+}
+function emailFormatError(e){
+  var v=String(e||'').trim();
+  if(!v)return '请填写邮箱。';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return '邮箱格式不正确，例如 name@example.com。';
+  return '';
+}
+let resetMode='recovery';        /* recovery=邮件链接进入 | change=已登录修改 */
+function openResetSheet(mode){
+  resetMode=mode||'recovery';
+  $('resetTitle').textContent=resetMode==='change'?'修改密码':'设置新密码';
+  $('resetNote').textContent=resetMode==='change'
+    ? '改完立即生效，下次用新密码登录。密码只发给 Supabase，不会存在本机。'
+    : '设置好后用新密码登录。密码只发给 Supabase，不会存在本机。';
+  $('resetPass').value='';$('resetPass2').value='';$('resetErr').textContent='';
+  $('resetMask').classList.add('on');$('resetSheet').classList.add('on');
+  setTimeout(function(){try{$('resetPass').focus()}catch(e){}},260);
+}
+function closeResetSheet(){
+  $('resetMask').classList.remove('on');$('resetSheet').classList.remove('on');
+  $('resetPass').value='';$('resetPass2').value='';$('resetErr').textContent='';
+}
+function submitReset(){
+  const p1=$('resetPass').value,p2=$('resetPass2').value;
+  if(sbSdkMissing()){$('resetErr').textContent='认证库加载失败，请刷新后重试。';return}
+  if(!sb){$('resetErr').textContent=sbStatusText();return}
+  const pol=passwordPolicyError(p1);
+  if(pol){$('resetErr').textContent=pol;return}
+  if(p1!==p2){$('resetErr').textContent='两次输入的密码不一致，请重新输入。';return}
+  $('resetErr').textContent='处理中…';
+  sb.auth.updateUser({password:p1}).then(function(res){
+    if(res&&res.error){$('resetErr').textContent=sbErrText(res.error);return}
+    closeResetSheet();
+    toast(resetMode==='change'?'密码已更新，下次用新密码登录':'密码已重置，现在可以用新密码登录','success');
+  }).catch(function(e){$('resetErr').textContent=sbErrText(e)});
+}
+function forgotPassword(){
+  if(sbSdkMissing()){$('emailErr').textContent='认证库加载失败，请刷新后重试。';return}
+  if(!sb){$('emailErr').textContent=sbStatusText();return}
+  const email=$('emailAddr').value.trim();
+  const fmt=emailFormatError(email);
+  if(fmt){$('emailErr').textContent=fmt;return}
+  const redirectTo=sbRedirectUrl();
+  if(!isAllowedRedirect(redirectTo)){$('emailErr').textContent='回调地址不在白名单内，已阻止发送。';return}
+  $('emailErr').textContent='正在发送重置邮件…';
+  sb.auth.resetPasswordForEmail(email,{redirectTo:redirectTo}).then(function(res){
+    if(res&&res.error){$('emailErr').textContent=sbErrText(res.error);return}
+    $('emailErr').textContent='重置邮件已发送：请到邮箱点开链接（1 小时内有效），再来设置新密码。';
+  }).catch(function(e){$('emailErr').textContent=sbErrText(e)});
+}
+function openEmail(mode){
+  emailMode=(mode==='register')?'register':'login';
+  $('emailTitle').textContent=emailMode==='register'?'邮箱注册':'邮箱登录';
+  $('emailSubmit').textContent=emailMode==='register'?'注册':'登录';
+  $('emailSwitch').textContent=emailMode==='register'?'已有账号，去登录':'没有账号，去注册';
+  $('emailMask').classList.add('on');$('emailSheet').classList.add('on');
+  $('emailErr').textContent=sbStatusText();
 }
 function closeEmail(){$('emailMask').classList.remove('on');$('emailSheet').classList.remove('on')}
 function submitEmail(){
-  if(!sbReady()){$('emailErr').textContent='请先配置 Supabase';return}
+  const status=sbStatusText();
+  if(status){$('emailErr').textContent=status;return}
   const email=$('emailAddr').value.trim(),pass=$('emailPass').value;
-  if(!email||pass.length<6){$('emailErr').textContent='邮箱要填，密码至少 6 位';return}
+  const fmt=emailFormatError(email);
+  if(fmt){$('emailErr').textContent=fmt;return}
+  const pol=passwordPolicyError(pass);
+  if(pol){$('emailErr').textContent=pol;return}
+  const btn=$('emailSubmit');if(btn)btn.disabled=true;
   $('emailErr').textContent='处理中…';
   const done=(res)=>{
-    if(res.error){$('emailErr').textContent=res.error.message||'操作失败';return}
-    if(emailMode==='register'&&res.data&&res.data.user&&!res.data.session){
-      $('emailErr').textContent='注册成功，请去邮箱点确认链接后再登录';return;
+    if(btn)btn.disabled=false;
+    if(res&&res.error){$('emailErr').textContent=sbErrText(res.error);return}
+    const u=res&&res.data?res.data.user:null;
+    const session=res&&res.data?res.data.session:null;
+    if(emailMode==='register'){
+      if(!u){$('emailErr').textContent='注册失败：服务端没有返回用户信息，请稍后再试。';return}
+      /* 需要邮箱验证时，Supabase 不返回 session；已确认过的邮箱才会直接给 session */
+      if(!session){
+        closeEmail();
+        toast('注册成功：确认邮件已发送到 '+email+'，请点邮件里的链接完成验证，再回来登录','success');
+        return;
+      }
+      if(u.email_confirmed_at||u.confirmed_at){
+        closeEmail();applySbUser(u);toast('注册并登录成功','success');
+      }else{
+        $('emailErr').textContent='账号已创建，但邮箱尚未验证：请先到邮箱点确认链接，再回来登录。';
+      }
+      return;
     }
-    if(res.data&&res.data.user){closeEmail();applySbUser(res.data.user);toast('登录成功')}
-    else $('emailErr').textContent='请检查邮箱和密码';
+    /* 登录 */
+    if(!u||!session){$('emailErr').textContent='登录失败：请检查邮箱和密码。';return}
+    if(!(u.email_confirmed_at||u.confirmed_at)){
+      $('emailErr').textContent='邮箱尚未验证：请先到邮箱点确认链接，再回来登录。';
+      return;
+    }
+    closeEmail();applySbUser(u);toast('登录成功','success');
   };
-  if(emailMode==='register')sb.auth.signUp({email,password:pass}).then(done).catch(e=>{$('emailErr').textContent=e.message});
-  else sb.auth.signInWithPassword({email,password:pass}).then(done).catch(e=>{$('emailErr').textContent=e.message});
+  const fail=(e)=>{if(btn)btn.disabled=false;$('emailErr').textContent=sbErrText(e)};
+  if(emailMode==='register'){
+    sb.auth.signUp({email:email,password:pass,options:{emailRedirectTo:sbRedirectUrl()}}).then(done).catch(fail);
+  }else{
+    sb.auth.signInWithPassword({email:email,password:pass}).then(done).catch(fail);
+  }
 }
 function showWelcome(){
   let welcomed=false;try{welcomed=localStorage.getItem(WELCOME_KEY)==='1'}catch(e){}
@@ -7895,6 +8337,10 @@ $('loginSkip').onclick=()=>{finishWelcome();toast('已以本地模式开始')};
 $('cfgEntry').onclick=openCfg;
 $('cfgMask').onclick=closeCfg;$('cfgSave').onclick=saveCfg;$('cfgClear').onclick=clearCfg;
 $('emailMask').onclick=closeEmail;$('emailSubmit').onclick=submitEmail;
+$('emailForgot')&&($('emailForgot').onclick=forgotPassword);
+$('resetMask')&&($('resetMask').onclick=closeResetSheet);
+$('resetSubmit')&&($('resetSubmit').onclick=submitReset);
+$('resetCancel')&&($('resetCancel').onclick=closeResetSheet);
 $('emailSwitch').onclick=()=>{
   emailMode=emailMode==='login'?'register':'login';
   $('emailTitle').textContent=emailMode==='login'?'邮箱登录':'邮箱注册';
@@ -7985,6 +8431,18 @@ $('calAdd').onclick=()=>{
   $('customTime').style.display='block';$('customInput').value=key+'T09:00';
   openSheet();updateSheetSummary();
 };
+$('profileMask').onclick=$('profileCancel').onclick=cancelProfile;
+$('profileForm').onsubmit=saveProfile;
+$('profileName').oninput=renderProfilePreview;
+$('profileSheet').onkeydown=event=>{if(event.key==='Escape'){event.stopPropagation();cancelProfile()}};
+$('profileFile').onchange=chooseProfilePhoto;
+$('profileRemove').onclick=()=>{
+  if(!profileDraft)return;
+  profileDraft.selection=null;
+  profileDraft.avatar='';profileDraft.avatarChanged=true;
+  $('profileErr').textContent='';$('profileSave').disabled=false;
+  renderProfilePreview();
+};
 $('authMask').onclick=closeAuth;
 $('authSubmit').onclick=submitAuth;
 $('authSwitch').onclick=()=>openAuth(authMode==='register'?'login':'register');
@@ -8030,11 +8488,14 @@ if(AUTH_VISIBLE){showWelcome()}
 else{try{localStorage.setItem(WELCOME_KEY,'1')}catch(e){}}
 bootHooks();setTimeout(()=>{closeBoot();setTimeout(closeAd,260)},1900);
 setInterval(()=>{renderTop();checkReminders()},60000);
-window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb)loadSbConfig()});
+window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb)loadSbConfig();
+  /* 【Step2】密码重置链接回跳：隐式流 token 在 hash 里，先给用户一个明确落点 */
+  try{if(/type=recovery|type%3Drecovery/.test(location.hash+location.search))setTimeout(function(){openResetSheet('recovery')},600)}catch(e){}
+});
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261129-xb23').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261130-xb27').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -8632,6 +9093,10 @@ try{
   };
 })();
 </script>
+
+
+
+
 
 
 

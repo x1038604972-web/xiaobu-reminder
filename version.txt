@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb23
-cache   : xiaobu-20261129-xb23
-built   : 2026-11-29
-note    : 进度页在本月卡与日历之间新增一张插画 walk-path.jpg（独立图片，非背景）；外观模式仅浅色/深色
+version : xb27
+cache   : xiaobu-20261130-xb27
+built   : 2026-11-30
+note    : 本地和云端账号支持修改昵称与头像
