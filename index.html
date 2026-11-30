@@ -4087,7 +4087,7 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261130-xb43</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261130-xb44</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -8053,6 +8053,7 @@ function openVoice(){
 }
 
 function closeVoice(){
+  window.XBVoice?.cancel();
   stopVoice(false);
   $('voicePanel').classList.remove('on');
   $('voiceMask').classList.remove('on');
@@ -8747,6 +8748,7 @@ $('voiceMic').onclick=()=>{
     },function(msg){
       voiceSay('语音没识别成功',msg);
     },function(info){
+      $('voicePanel').classList.toggle('rec',XBVoice.recording());
       voiceSay(info,'识别完会在这里显示结果');
     });
     return;
@@ -8869,7 +8871,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261130-xb43').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261130-xb44').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -9197,7 +9199,7 @@ try{
   var rec = null, chunks = [], stream = null, recording = false, cbOk = null, cbErr = null, cbInfo = null;
   var xferBusy = false;                 // 一次只允许一个识别请求（防重复上传）
   var maxSeconds = 60;                  // 可用 _setMaxSeconds 在测试里调小
-  var fileInput = null;
+  var fileInput = null, preferPicker = false, micPending = false, micRequest = 0;
 
   function aiBase(){
     if(SB_OFFICIAL_SITE)return MANAGED_AI_BASE;
@@ -9366,7 +9368,7 @@ try{
       inp.value = '';
       if (!f) { if (cbErr) cbErr('没有拿到录音'); return; }
       if (xferBusy) return;                    // 上一段还在识别，忽略这次重复选择
-      if (cbErr) cbErr('__pending__');
+      if (cbInfo) cbInfo('正在转成文字…');
       transcribe(f).then(function(t){ if (cbOk) cbOk(t); })
         .catch(function(e){ if (cbErr) cbErr(e.message || '识别失败'); });
     };
@@ -9376,6 +9378,7 @@ try{
   }
   function recordViaInput(){
     var inp = ensureInput();
+    if (cbInfo) cbInfo('请选择录音或音频文件；如果没有弹窗，请在浏览器打开小步。');
     try { inp.click(); } catch(e){ if (cbErr) cbErr('这个浏览器不允许调起录音'); }
   }
 
@@ -9383,8 +9386,20 @@ try{
   function startRecorder(){
     // 某些 WebView 根本没有 mediaDevices：直接走系统录音，避免同步抛错
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { recordViaInput(); return; }
-    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } })
-      .then(function(st){
+    micPending=true;
+    var request=++micRequest;
+    if(cbInfo)cbInfo('正在等待麦克风授权…');
+    var timer=setTimeout(function(){usePickerNext('等待麦克风授权超时');},8000);
+    function usePickerNext(message){
+      if(request!==micRequest)return;
+      clearTimeout(timer);micRequest++;micPending=false;preferPicker=true;
+      if(cbErr)cbErr(message+'。请再点一次麦克风，选择录音或音频文件。');
+    }
+    Promise.resolve().then(function(){
+      return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+    }).then(function(st){
+        if(request!==micRequest){st.getTracks().forEach(function(t){t.stop()});return}
+        clearTimeout(timer);micPending=false;
         stream = st; chunks = [];
         var mime = '';
         ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].some(function(m){
@@ -9396,25 +9411,28 @@ try{
         } catch (e) {
           // 某些 X5 / 旧内核不支持该 MIME：先关麦，再退回系统录音
           stopTracks();
-          recordViaInput();
+          usePickerNext('当前浏览器无法直接录音');
           return;
         }
         rec.ondataavailable = function(e){ if (e.data && e.data.size) chunks.push(e.data); };
         rec.onstop = function(){
+          if(request!==micRequest)return;
           var blob = new Blob(chunks, { type: (rec && rec.mimeType) || 'audio/webm' });
           stopTracks();
           if (!blob.size) { if (cbErr) cbErr('没录到声音'); return; }
-          transcribe(blob).then(function(t){ if (cbOk) cbOk(t); })
-            .catch(function(e){ if (cbErr) cbErr(e.message || '识别失败'); });
+          if(cbInfo)cbInfo('正在转成文字…');
+          transcribe(blob).then(function(t){ if (request===micRequest&&cbOk) cbOk(t); })
+            .catch(function(e){ if (request===micRequest&&cbErr) cbErr(e.message || '识别失败'); });
         };
       try {
         rec.start();
       } catch (e) {
         stopTracks();
-        recordViaInput();
+        usePickerNext('当前浏览器无法开始录音');
         return;
       }
       recording = true;
+      if(cbInfo)cbInfo('正在录音，说完再点一下');
         try {
           clearTimeout(rec.__capTimer);
           rec.__capTimer = setTimeout(function () {
@@ -9425,8 +9443,9 @@ try{
         } catch (e) {}
       })
       .catch(function(){
-        /* 微信里常见：拿不到麦克风 → 退回系统录音 */
-        recordViaInput();
+        if(request!==micRequest)return;
+        stopTracks();
+        usePickerNext('未能启用麦克风');
       });
   }
   function stopTracks(){
@@ -9451,9 +9470,15 @@ try{
       cbErr = onError || function(){};
       cbInfo = onInfo || null;
       if (recording) { stopRecorder(); return 'stopping'; }
-      if (hasRec) { startRecorder(); return 'recording'; }
+      if(micPending||xferBusy)return 'busy';
+      if (hasRec&&!preferPicker) { startRecorder(); return 'starting'; }
       recordViaInput();
       return 'picker';
+    },
+    cancel: function(){
+      micRequest++;micPending=false;cbOk=cbErr=cbInfo=null;
+      if(rec)clearTimeout(rec.__capTimer);
+      stopRecorder();stopTracks();
     },
     /* 直接录一段（测试用） */
     _transcribeBlob: transcribe,
