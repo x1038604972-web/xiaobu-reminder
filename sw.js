@@ -4,17 +4,11 @@
    ─ 其他来源（CDN / Supabase）：直接透传，失败就是失败，不拿 index.html 冒充
 */
 const PREFIX = 'xiaobu-';
-const CACHE='xiaobu-20261130-xb37';
+const CACHE='xiaobu-20261130-xb38';
 const OFFLINE_HTML = './index.html';
 
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './ava-96.png',
   './body-320.png', './hero-hills.png', './ic-set.png', './ic-set-dark.png', './hero-1.png', './hero-2.png', './hero-3.png', './hero-4.png', './hero-5.png', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './walk-path.jpg', './vendor/supabase-js-2.45.4.min.js'];
-
-/* 新手导览演示资源：单独预缓存，单张失败不影响核心离线能力（首屏仍能离线启动） */
-const GUIDE_ASSETS = ['./guide/demo.json',
-  './guide/v2-01-today.jpg', './guide/v2-02-stats.jpg', './guide/v2-03-groups.jpg',
-  './guide/v2-04-row.jpg', './guide/v2-05-input.jpg', './guide/v2-06-xiaobu.jpg',
-  './guide/v2-07-calendar.jpg', './guide/v2-08-fx.jpg', './guide/v2-09-settings.jpg'];
 
 const STATIC_RE = /\.(?:css|js|mjs|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|json)$/i;
 const scopeUrl = new URL(self.registration.scope);
@@ -29,10 +23,7 @@ function isOurCache(name) {
 self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(CACHE)
-      .then(async c => {
-        await c.addAll(ASSETS);
-        await Promise.allSettled(GUIDE_ASSETS.map(u => c.add(u)));
-      })
+      .then(c => c.addAll(ASSETS))
       .then(() => self.skipWaiting())
   );
 });

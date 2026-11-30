@@ -3566,61 +3566,78 @@ html[data-elder="on"] .vibe-slider{margin-top:10px}
 .hfx-layer.hfx-gold-layer .hfx-ripple{border-color:#E9C87A!important}
 .hfx-layer.hfx-gold-layer .hfx-plus{color:#B58B22!important;text-shadow:0 1px 8px rgba(201,162,78,.5)}
 
-/* ══════════════════════════════════════════════════════════
-   新手导览 · 预制演示播放器
-   截图 + 缓慢推镜，不依赖实时元素位置，天然不会错位
-   ══════════════════════════════════════════════════════════ */
+/* 新手导览 */
 html.demo-lock,html.demo-lock body{overflow:hidden}
-.demo-mask{position:fixed;inset:0;z-index:140;display:none;background:#0E1512;flex-direction:column}
-.demo-mask.on{display:flex}
-.demo-stage{position:relative;flex:1;overflow:hidden;background:#0E1512}
-.demo-frame{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;will-change:transform}
-.demo-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.demo-ring{
-  position:absolute;border-radius:16px;pointer-events:none;
-  border:2px solid rgba(95,174,134,.95);
-  box-shadow:0 0 0 9999px rgba(6,12,10,.55),0 0 26px rgba(95,174,134,.55);
-  animation:demoRingPulse 2.2s ease-in-out infinite;
+.demo-mask{
+  position:fixed;inset:0;margin:auto;width:min(100% - 32px,488px);
+  max-width:none;max-height:calc(100% - 32px);overflow:auto;overscroll-behavior:contain;
+  padding:clamp(20px,5vw,30px);border:1px solid var(--liquid-edge);border-radius:26px;
+  background:var(--surface);color:var(--ink);box-shadow:0 18px 64px rgba(12,30,23,.28);
 }
-@keyframes demoRingPulse{
-  0%,100%{border-color:rgba(95,174,134,.95);border-width:2px}
-  50%{border-color:rgba(140,220,180,1);border-width:3px}
+.demo-mask::backdrop{background:rgba(10,22,17,.55);backdrop-filter:blur(5px)}
+.demo-top,.demo-actions,.demo-task,.demo-days{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.demo-top{margin-bottom:12px}
+.demo-top strong{font-size:14px;color:var(--ink)}
+.demo-skip,.demo-prev,#demoNext,.demo-practice button{
+  min-height:44px;padding:0 13px;border-radius:12px;font:inherit;font-size:13px;font-weight:700;
 }
-.demo-shade{
-  position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(8,14,11,.5) 0%,rgba(8,14,11,0) 16%,rgba(8,14,11,0) 60%,rgba(8,14,11,.8) 100%)
+.demo-skip{background:transparent;color:var(--ink2)}
+.demo-progress{display:flex;gap:5px;margin-bottom:19px}
+.demo-progress i{height:4px;flex:1;border-radius:9px;background:var(--line)}
+.demo-progress i.on{background:var(--brand)}
+.demo-step{font-size:12px;font-weight:750;color:var(--brand-ink);margin:0 0 7px}
+.demo-title{font-size:clamp(24px,6vw,32px);font-weight:800;line-height:1.2;margin:0 0 9px}
+.demo-body{font-size:14px;line-height:1.55;color:var(--ink2);margin:0 0 17px}
+.demo-practice{
+  min-height:155px;display:grid;align-content:center;gap:10px;
+  padding:14px;border:1px solid var(--line);border-radius:19px;
+  background:linear-gradient(145deg,var(--liquid-glint),transparent 65%),var(--brand-soft);
 }
-.demo-progress{position:absolute;left:0;right:0;top:0;height:2px;background:rgba(255,255,255,.12)}
-.demo-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5FAE86,#9FE0BE)}
-.demo-tip{
-  position:relative;z-index:2;padding:16px 18px calc(16px + env(safe-area-inset-bottom));
-  background:rgba(20,28,24,.94);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-top:1px solid rgba(255,255,255,.08);color:#EAF3EE;
+.demo-example,.demo-task,.demo-reply{
+  background:var(--surface);border:1px solid var(--line);border-radius:13px;
+  padding:11px 12px;font-size:14px;line-height:1.45;overflow-wrap:anywhere;
 }
-.demo-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.demo-step{font-size:11.5px;font-weight:800;color:#8FD3AF;letter-spacing:.04em}
-.demo-skip{border:0;background:rgba(255,255,255,.10);color:#DCE9E2;font-family:inherit;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;cursor:pointer}
-.demo-title{font-size:17.5px;font-weight:900;letter-spacing:.01em;margin-bottom:6px}
-.demo-body{font-size:13.5px;line-height:1.62;color:#C8D7CF;white-space:pre-line}
-.demo-actions{display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:12px}
-.demo-dots{display:flex;gap:5px;flex-wrap:wrap;flex:1}
-.demo-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.24)}
-.demo-dots i.on{background:#7FD3A6;width:16px;border-radius:3px}
-.demo-btns{display:flex;gap:8px;flex:none}
-.demo-btns button{
-  font-family:inherit;font-size:13.5px;font-weight:800;height:40px;padding:0 18px;
-  border-radius:12px;border:1px solid rgba(255,255,255,.16);
-  background:rgba(255,255,255,.08);color:#E7F1EC;cursor:pointer;
+.demo-task strong{display:block;font-size:15px}
+.demo-task small{color:var(--ink2);font-size:12px}
+.demo-task[data-complete] strong{text-decoration:line-through;color:var(--ink2)}
+.demo-practice button{color:var(--brand-ink);background:var(--surface);border:1px solid var(--line)}
+.demo-practice button[aria-pressed="true"]{border-color:var(--brand);color:var(--brand-ink)}
+.demo-practice button.demo-try,#demoNext{background:var(--brand-press);color:#fff;border:1px solid transparent}
+.demo-task button{flex:none}
+.demo-task:has(.demo-check){justify-content:flex-start}
+.demo-practice .demo-check{width:44px;padding:0;font-size:20px;border-radius:50%}
+.demo-practice .demo-check[aria-pressed="true"]{background:var(--brand-press);color:#fff}
+.demo-days button{flex:1}
+.demo-reply{display:flex;align-items:center;gap:9px}
+.demo-reply img{width:28px;height:28px;object-fit:contain}
+.demo-feedback{min-height:18px;color:var(--ink2);font-size:12px;line-height:1.45}
+.demo-note{margin-top:9px;color:var(--ink2);font-size:12px;line-height:1.45}
+.demo-actions{margin-top:17px}
+.demo-prev{background:var(--line2);color:var(--ink)}
+.demo-prev:disabled{opacity:.5}
+#demoNext{min-width:118px}
+.demo-mask button:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+button.guide-entry{width:calc(100% - 40px);text-align:left}
+button#guideCard{width:100%;text-align:left}
+html[data-elder="on"] .demo-body,html[data-elder="on"] .demo-example,
+html[data-elder="on"] .demo-task,html[data-elder="on"] .demo-reply{font-size:16px}
+html[data-elder="on"] .demo-mask button{font-size:15px;min-height:48px}
+@media(max-width:520px){
+  .demo-mask{
+    width:100%;height:100%;max-height:none;border:0;border-radius:0;
+    padding:calc(14px + var(--safe-top)) calc(20px + var(--safe-right))
+      calc(20px + var(--safe-bottom)) calc(20px + var(--safe-left));
+    background:radial-gradient(ellipse at 15% 2%,var(--brand-soft),transparent 46%),var(--surface);
+  }
+  .demo-mask[open]{display:flex;flex-direction:column}
+  .demo-practice{min-height:clamp(155px,27dvh,225px);padding:18px}
+  .demo-actions{margin-top:auto;padding-top:22px}
 }
-.demo-btns .demo-next{background:#2F7B58;border-color:#2F7B58;color:#FFFBF2}
-.demo-btns button:active{transform:scale(.97)}
-html[data-elder="on"] .demo-title{font-size:19px}
-html[data-elder="on"] .demo-body{font-size:15px}
-html[data-elder="on"] .demo-btns button{height:46px;font-size:15px}
-@media (prefers-reduced-motion: reduce){
-  .demo-frame{transition:none!important}
-  .demo-ring{animation:none}
+@media(max-height:560px){
+  .demo-top{margin-bottom:9px}
+  .demo-progress{margin-bottom:10px}
+  .demo-body{margin-bottom:10px}
+  .demo-practice{min-height:0}
 }
 
 /* ==== XIAOBU CSS END ==== */
@@ -3729,8 +3746,6 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
 .modal-wrap,.sum-wrap{padding-top:max(26px,var(--safe-top));padding-bottom:max(26px,var(--safe-bottom))}
 .welcome,.boot-splash{padding-top:max(32px,var(--safe-top));padding-bottom:max(32px,var(--safe-bottom))}
 .welcome{overflow-y:auto}
-.demo-stage{margin-top:var(--safe-top);margin-left:var(--safe-left);margin-right:var(--safe-right)}
-.demo-tip{padding-left:calc(18px + var(--safe-left));padding-right:calc(18px + var(--safe-right))}
 .profile-name-row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 #profileNameCount{font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
 #profileNameCount[data-over]{color:var(--alert)}
@@ -3843,7 +3858,7 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
         <div class="sec-head"><span class="sec-title">已 过 时 间</span><button class="mini-btn" id="postponeAll">全部推迟到今天 20:00</button></div>
         <div id="overdueList"></div>
       </div>
-      <div class="guide-entry" id="guideEntry"><span>?</span> 第一次用？点这里看 <em id="guideCount" style="font-style:normal">7</em> 步新手导览 <b>→</b></div>
+      <button type="button" class="guide-entry" id="guideEntry"><span>?</span> 跟着练习 <em id="guideCount" style="font-style:normal">4</em> 步，开始用小步 <b aria-hidden="true">→</b></button>
       <div class="sec">
         <div class="sec-head"><span class="sec-title">待 办</span><button class="mini-btn" id="batchToggle">批量</button></div>
         <div class="day-jump" id="dayJump"></div>
@@ -4044,17 +4059,17 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
           <div class="set-desc dnd-desc"><label><input type="checkbox" id="dndOn"> 开启后，时段内只静默记录，不弹窗</label></div>
           <div class="set-detail dnd-desc"><select id="dndFrom"></select> 至 <select id="dndTo"></select><div id="dndState" style="margin-top:6px;color:var(--ink3);font-size:11.5px"></div></div>
         </div>
-        <div class="set-card clickable" id="guideCard">
-          <div class="set-title">新手导览<svg class="chev" style="margin-left:auto" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
-          <div class="set-desc" id="guideCardDesc">再看一遍上手导览</div>
-        </div>
+        <button type="button" class="set-card clickable" id="guideCard">
+          <span class="set-title">新手导览<svg class="chev" style="margin-left:auto" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span>
+          <span class="set-desc" id="guideCardDesc">4 步练习，随时可以重看</span>
+        </button>
         <div class="set-card" data-set>
           <div class="set-title">关于你的数据<svg class="chev" style="margin-left:auto" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
           <div class="set-desc">所有事项只保存在这台设备上，不会上传。</div>
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261130-xb37</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261130-xb38</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4320,28 +4335,19 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
     <div class="member-note">会员购买功能暂未开通，当前仅展示方案。后续接入支付与账号体系后，会在这里开放购买和管理。</div>
   </div></div>
 
-  <div class="demo-mask" id="demoMask">
-    <div class="demo-stage" id="demoStage">
-      <div class="demo-frame" id="demoFrame">
-        <img class="demo-img" id="demoImg" alt="">
-        <span class="demo-ring" id="demoRing"></span>
-      </div>
-      <div class="demo-shade"></div>
-      <div class="demo-progress"><i id="demoBar"></i></div>
-    </div>
-    <div class="demo-tip">
-      <div class="demo-top"><span class="demo-step" id="demoStepNo">1 / 9</span><button class="demo-skip" id="demoSkip">跳过</button></div>
-      <div class="demo-title" id="demoTitle"></div>
-      <div class="demo-body" id="demoBody"></div>
-      <div class="demo-actions">
-        <div class="demo-dots" id="demoDots"></div>
-        <div class="demo-btns">
-          <button class="demo-prev" id="demoPrev">上一步</button>
-          <button class="demo-next" id="demoNext">下一步</button>
-        </div>
-      </div>
-    </div>
-  </div>
+  <dialog class="demo-mask" id="demoMask" aria-labelledby="demoTitle" aria-describedby="demoBody">
+    <header class="demo-top"><strong>新手导览</strong><button type="button" class="demo-skip" id="demoSkip">跳过</button></header>
+    <div class="demo-progress" id="demoProgress" aria-hidden="true"></div>
+    <p class="demo-step" id="demoStepNo"></p>
+    <h2 class="demo-title" id="demoTitle" tabindex="-1"></h2>
+    <p class="demo-body" id="demoBody"></p>
+    <section class="demo-practice" id="demoPractice" aria-label="上手练习" aria-live="polite"></section>
+    <p class="demo-note">练习内容仅在导览中显示。</p>
+    <footer class="demo-actions">
+      <button type="button" class="demo-prev" id="demoPrev">上一步</button>
+      <button type="button" id="demoNext">下一步</button>
+    </footer>
+  </dialog>
 
   <div class="toast" id="toast"><span id="toastMsg"></span><button id="toastUndo" style="display:none">撤销</button><button id="toastEdit" style="display:none">改时间</button></div>
 </div>
@@ -7319,125 +7325,130 @@ function finishWelcome(){
   scheduleGuide(false);
 }
 const GUIDE_KEY='qingji_guide_v1';
-/* 新手导览：预制演示（截图 + 缓慢推镜）
-   不再实时取元素位置，所以不会出现高亮框错位 */
-const DEMO_STEPS=[
-  {img:"guide/v2-01-today.jpg",focus:{x:0.0308,y:0.0047,w:0.4962,h:0.1036},title:"① 打开就是今天",body:"顶上写着问候、日期和「今天还剩几件事」，右边那个圆环就是今天的完成度。\n点右上角铃铛可以直接看提醒；想看历史就去底部「进度」。"},
-  {img:"guide/v2-02-stats.jpg",focus:{x:0.0308,y:0.2912,w:0.9385,h:0.1374},title:"② 今日完成 + 三个数字",body:"「今日完成」卡片显示今天的百分比，下面一句是鼓励语。再往下三张卡：已完成 / 进行中 / 待办。\n点任意一张卡，会直接跳到任务页并筛好对应状态。"},
-  {img:"guide/v2-03-groups.jpg",focus:{x:0.0308,y:0.02,w:0.9385,h:0.30},title:"③ 任务按轻重缓急分组",body:"任务页按「终焉时刻 / 重要 / 普通 / 轻提醒」分组，点分组标题能折叠。顶部四个胶囊（全部 / 待办 / 进行中 / 已完成）随时筛，「按时完成」和「习惯打卡」也都在这一页。"},
-  {img:"guide/v2-04-row.jpg",focus:{x:0.0205,y:0.1469,w:0.959,h:0.112},title:"④ 点圆圈 = 完成，点空白 = 编辑",body:"每行左边有个圆圈：点它就算完成，会放完成特效（再点一次可以撤销）。\n想改时间、加备注，点右边的白色空白处，才会打开编辑。这两个区域分得很清楚，不会误触。"},
-  {img:"guide/v2-05-input.jpg",focus:{x:0.0256,y:0.1303,w:0.9487,h:0.5213},title:"⑤ 一句话就记下",body:"底部输入框写「明天 15 点交课程设计文档」，按回车就记下了，时间会自己认出来，不用先选日期。\n旁边的「说话」是语音，「小步」是 AI 助手。"},
-  {img:"guide/v2-06-xiaobu.jpg",focus:{x:0.04,y:0.12,w:0.92,h:0.58},title:"⑥ 小步：会记，也会替你动手",body:"问它「我今天还有几件事」会按真实任务回答；直接说「把吃药挪到明早」它也能改。\n凡是会写入的动作用，都会先弹一张确认卡，你点确认才真的落库，不会偷偷改。"},
-  {img:"guide/v2-07-calendar.jpg",focus:{x:0.0256,y:0.3689,w:0.9487,h:0.4064},title:"⑦ 日历：点哪天看哪天",body:"在「进度」页点日历上的某一天，任务页和顶部数字都会切到那天，顶栏会写「不是今天」。\n看完点一下「回到今天」就回来了。"},
-  {img:"guide/v2-08-fx.jpg",focus:{x:0.0692,y:0.6764,w:0.8615,h:0.098},title:"⑧ 完成效果随便挑",body:"彩纸（默认）/ 碎片 / 星光 / 花瓣，四种完成动画，点一下会当场演示给你看。\n嫌花哨，同一页把「性能优先」打开，粒子会自动减量，低配机也顺。"},
-  {img:"guide/v2-09-settings.jpg",focus:{x:0.0692,y:0.2078,w:0.8615,h:0.3364},title:"⑨ 字小？还有适老化",body:"「我的 → 系统设置」里可以开适老化（字更大、按钮更高）、切深色模式、换主题色和震动强度。\n这些设置只对这台设备生效，不影响别人。"},
+const GUIDE_TASK='整理书桌';
+const GUIDE_TIME='明天 19:00';
+const GUIDE_STEPS=[
+  {
+    title:'一句话，记下提醒',
+    body:'在底部输入框写出时间和事情，小步会把它们分开。',
+    practice(state){
+      if(state.created)return '<div class="demo-task"><div><strong>'+GUIDE_TASK+'</strong><small>'+GUIDE_TIME+' · 轻提醒</small></div><span aria-hidden="true">✓</span></div>'+
+        '<p class="demo-feedback">已记到练习里。去下一步试试完成任务。</p>';
+      return '<p class="demo-example">'+GUIDE_TIME+' 提醒我'+GUIDE_TASK+'</p>'+
+        '<button type="button" class="demo-try" data-guide-action="create">试着记下</button>';
+    }
+  },
+  {
+    title:'点一下，完成任务',
+    body:'点待办左边的圆圈就能完成。再点一次，可以撤销完成。',
+    practice(state){
+      return '<div class="demo-task"'+(state.done?' data-complete':'')+'>'+
+        '<button type="button" class="demo-check" data-guide-action="done" aria-label="完成练习任务" aria-pressed="'+state.done+'">'+(state.done?'✓':'○')+'</button>'+
+        '<div><strong>'+GUIDE_TASK+'</strong><small>'+GUIDE_TIME+'</small></div></div>'+
+        '<p class="demo-feedback">'+(state.done?'已完成。再点一次可以撤销。':'点左边的圆圈试试看。')+'</p>';
+    }
+  },
+  {
+    title:'看看明天的安排',
+    body:'打开底部「进度」，点日历上的日期，就能查看那天的任务。',
+    practice(state){
+      return '<div class="demo-days" aria-label="练习日期">'+
+        '<button type="button" data-guide-action="today" aria-pressed="'+(state.day==='today')+'">今天</button>'+
+        '<button type="button" data-guide-action="tomorrow" aria-pressed="'+(state.day==='tomorrow')+'">明天</button></div>'+
+        (state.day==='tomorrow'
+          ? '<div class="demo-task"'+(state.done?' data-complete':'')+'><div><strong>'+GUIDE_TASK+'</strong><small>19:00 · '+(state.done?'已完成':'待办')+'</small></div></div>'
+          : '<p class="demo-example">今天没有练习任务</p>');
+    }
+  },
+  {
+    title:'有事，也可以问小步',
+    body:'点底部「小步」就能对话。查询待办可用本地规则，想闲聊也可以在设置里打开 AI 增强。',
+    practice(state){
+      return '<p class="demo-example">我明天有哪些安排？</p>'+
+        (state.asked
+          ? '<p class="demo-reply"><img src="body-320.png" alt="">明天 19:00 '+GUIDE_TASK+'，这条练习任务'+(state.done?'已经完成了。':'还没完成。')+'</p>'
+          : '<button type="button" class="demo-try" data-guide-action="ask">试问小步</button>');
+    }
+  }
 ];
-let guideActive=false,demoStep=0,guideCheckTimer=null;
-function guideSeen(){try{return localStorage.getItem(GUIDE_KEY)==='2'}catch(e){return false}}
+let guideActive=false,demoStep=0,guideCheckTimer=null,guidePractice=null;
+function guideSeen(){
+  try{return ['2','3'].includes(localStorage.getItem(GUIDE_KEY))}catch(e){return false}
+}
 function guideStepsSync(){
-  const c=document.getElementById('guideCount');
-  if(c)c.textContent=DEMO_STEPS.length;
-  const d=document.getElementById('guideCardDesc');
-  if(d)d.textContent='再看一遍这 '+DEMO_STEPS.length+' 步上手指引';
+  $('guideCount').textContent=GUIDE_STEPS.length;
+  $('guideCardDesc').textContent=GUIDE_STEPS.length+' 步练习，随时可以重看';
 }
-function syncGuideCount(){guideStepsSync()}
-function demoPaint(){
-  const s=DEMO_STEPS[demoStep],frame=document.getElementById('demoFrame'),stage=document.getElementById('demoStage');
-  const ring=document.getElementById('demoRing');
-  if(!s||!frame||!stage)return;
-  const sw=stage.clientWidth||390,sh=stage.clientHeight||844;
-  const IW=390,IH=844;
-  const cover=Math.max(sw/IW,sh/IH);
-  const f=s.focus||{x:0,y:0,w:1,h:1};
-  const zFit=Math.min((sw*0.86)/(f.w*IW),(sh*0.66)/(f.h*IH));
-  const z=Math.max(cover,zFit);
-  const cx=(f.x+f.w/2)*IW,cy=(f.y+f.h/2)*IH;
-  const tx=sw/2-cx*z,ty=sh/2-cy*z;
-  if(ring){
-    ring.style.left=(f.x*IW)+'px';ring.style.top=(f.y*IH)+'px';
-    ring.style.width=(f.w*IW)+'px';ring.style.height=(f.h*IH)+'px';
+function demoPaintPractice(){
+  $('demoPractice').innerHTML=GUIDE_STEPS[demoStep].practice(guidePractice);
+}
+function demoGoto(index){
+  demoStep=Math.max(0,Math.min(GUIDE_STEPS.length-1,index));
+  const step=GUIDE_STEPS[demoStep];
+  $('demoStepNo').textContent='第 '+(demoStep+1)+' 步，共 '+GUIDE_STEPS.length+' 步';
+  $('demoTitle').textContent=step.title;
+  $('demoBody').textContent=step.body;
+  $('demoProgress').innerHTML=GUIDE_STEPS.map((_,i)=>i<=demoStep?'<i class="on"></i>':'<i></i>').join('');
+  $('demoPrev').disabled=demoStep===0;
+  $('demoNext').textContent=demoStep===GUIDE_STEPS.length-1?'开始使用':'下一步';
+  demoPaintPractice();
+  if($('demoMask').open){
+    $('demoMask').scrollTop=0;
+    $('demoTitle').focus({preventScroll:true});
   }
-  const z0=Math.max(cover,z*0.84);
-  const tx0=sw/2-cx*z0,ty0=sh/2-cy*z0;
-  frame.style.transition='none';
-  frame.style.transform='translate('+tx0+'px,'+ty0+'px) scale('+z0+')';
-  void frame.offsetWidth;
-  requestAnimationFrame(function(){
-    frame.style.transition='transform 4.4s cubic-bezier(.22,.68,.24,1)';
-    frame.style.transform='translate('+tx+'px,'+ty+'px) scale('+z+')';
-  });
-  const bar=document.getElementById('demoBar');
-  if(bar){
-    bar.style.transition='none';bar.style.width='0%';
-    void bar.offsetWidth;
-    bar.style.transition='width 6s linear';bar.style.width='100%';
-  }
-}
-function demoFill(){
-  const s=DEMO_STEPS[demoStep];if(!s)return;
-  const img=document.getElementById('demoImg');
-  if(img&&img.getAttribute('src')!==s.img)img.setAttribute('src',s.img);
-  const no=document.getElementById('demoStepNo');if(no)no.textContent=(demoStep+1)+' / '+DEMO_STEPS.length;
-  const ti=document.getElementById('demoTitle');if(ti)ti.textContent=s.title;
-  const bo=document.getElementById('demoBody');if(bo)bo.textContent=s.body;
-  const nx=document.getElementById('demoNext');if(nx)nx.textContent=demoStep===DEMO_STEPS.length-1?'开始使用':'下一步';
-  const pv=document.getElementById('demoPrev');if(pv)pv.style.visibility=demoStep===0?'hidden':'visible';
-  const dt=document.getElementById('demoDots');
-  if(dt)dt.innerHTML=DEMO_STEPS.map(function(_,i){return '<i class="'+(i===demoStep?'on':'')+'"></i>'}).join('');
-  demoPaint();
-}
-function demoGoto(i){
-  demoStep=Math.max(0,Math.min(DEMO_STEPS.length-1,i));
-  demoFill();
 }
 function startGuide(force){
-  if(guideActive)return;
-  if(!force&&guideSeen())return;
-  const mask=document.getElementById('demoMask');if(!mask)return;
-  guideActive=true;demoStep=0;
-  mask.classList.add('on');
+  if(guideActive||(!force&&guideSeen()))return;
+  const dialog=$('demoMask');
+  guidePractice={created:false,done:false,day:'today',asked:false};
+  demoGoto(0);
+  dialog.showModal();
+  guideActive=true;
   document.documentElement.classList.add('demo-lock');
-  DEMO_STEPS.forEach(function(s){var im=new Image();im.src=s.img});
-  demoFill();
+  $('demoTitle').focus({preventScroll:true});
 }
-function endGuide(markSeen){
+function endGuide(){
+  if(!guideActive)return;
   guideActive=false;
-  const mask=document.getElementById('demoMask');if(mask)mask.classList.remove('on');
+  guidePractice=null;
+  try{localStorage.setItem(GUIDE_KEY,'3')}catch(e){}
+  $('demoMask').close();
   document.documentElement.classList.remove('demo-lock');
-  if(markSeen!==false){try{localStorage.setItem(GUIDE_KEY,'2')}catch(e){}}
+  syncGuideEntry();
 }
 function scheduleGuide(force){
   guideStepsSync();
-  clearTimeout(guideCheckTimer);let n=0;
-  const check=function(){
+  clearTimeout(guideCheckTimer);
+  if(!force&&guideSeen())return;
+  let checks=0;
+  function check(){
     if(guideActive)return;
-    var boot=document.getElementById('bootSplash');
-    var wel=document.getElementById('welcome');
-    const ready=(!boot||boot.classList.contains('off'))&&(typeof adResolved==='undefined'||adResolved)&&(!wel||!wel.classList.contains('on'));
+    const ready=$('bootSplash').classList.contains('off')&&
+      (typeof adResolved==='undefined'||adResolved)&&!$('welcome').classList.contains('on');
     if(ready){startGuide(force);return}
-    if(++n<40)guideCheckTimer=setTimeout(check,250);
-  };
+    if(++checks<40)guideCheckTimer=setTimeout(check,250);
+  }
   check();
 }
-(function bindDemo(){
-  const next=document.getElementById('demoNext'),prev=document.getElementById('demoPrev'),skip=document.getElementById('demoSkip');
-  if(next)next.onclick=function(){ if(demoStep>=DEMO_STEPS.length-1){endGuide();return} demoGoto(demoStep+1); };
-  if(prev)prev.onclick=function(){demoGoto(demoStep-1)};
-  if(skip)skip.onclick=function(){endGuide()};
-  const entry=document.getElementById('guideEntry');if(entry)entry.onclick=function(){startGuide(true)};
-  const card=document.getElementById('guideCard');if(card)card.onclick=function(){startGuide(true)};
-  const mask=document.getElementById('demoMask');
-  if(mask){
-    let sx=0;
-    mask.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
-    mask.addEventListener('touchend',function(e){
-      const dx=e.changedTouches[0].clientX-sx;
-      if(Math.abs(dx)<40)return;
-      if(dx<0){ if(demoStep<DEMO_STEPS.length-1)demoGoto(demoStep+1); else endGuide(); }
-      else demoGoto(demoStep-1);
-    },{passive:true});
-  }
-})();
+$('demoNext').onclick=()=>{
+  if(demoStep===GUIDE_STEPS.length-1)endGuide();
+  else demoGoto(demoStep+1);
+};
+$('demoPrev').onclick=()=>demoGoto(demoStep-1);
+$('demoSkip').onclick=endGuide;
+$('demoMask').addEventListener('cancel',event=>{event.preventDefault();endGuide()});
+$('demoPractice').onclick=event=>{
+  const action=event.target.closest('[data-guide-action]')?.dataset.guideAction;
+  if(!guideActive||!action)return;
+  if(action==='create')guidePractice.created=true;
+  if(action==='done')guidePractice.done=!guidePractice.done;
+  if(action==='today'||action==='tomorrow')guidePractice.day=action;
+  if(action==='ask')guidePractice.asked=true;
+  demoPaintPractice();
+  const focus=$('demoPractice').querySelector('[data-guide-action="'+action+'"]')||$('demoNext');
+  focus.focus({preventScroll:true});
+};
+
 function buildWave(){
   const w=$('voiceWave');let h='';for(let i=0;i<28;i++)h+='<i></i>';w.innerHTML=h;
 }
@@ -8654,8 +8665,7 @@ $('guideCard').onclick=()=>startGuide(true);
 $('guideEntry').onclick=()=>startGuide(true);
 function syncGuideEntry(){const el=$('guideEntry');if(!el)return;el.style.display=guideSeen()?'none':''}
 syncGuideEntry();
-window.addEventListener('resize',()=>{if(guideActive)guideLayout()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(guideActive){endGuide();return}closeModal();closeSummary();closeSheet();closeAuth();closeVoice();closeEmail();closeCfg();closeLate()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(guideActive){e.preventDefault();endGuide();return}closeModal();closeSummary();closeSheet();closeAuth();closeVoice();closeEmail();closeCfg();closeLate()}});
 
 function initDnd(){
   const opts=[];for(let h=0;h<24;h++)opts.push('<option value="'+h+'">'+pad(h)+':00</option>');
@@ -8698,7 +8708,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261130-xb37').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261130-xb38').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
