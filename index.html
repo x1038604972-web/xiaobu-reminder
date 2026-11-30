@@ -562,10 +562,37 @@ html[data-mode="dark"] .tag.lv1{background:#3A3420;color:#E6C96A}
 #authMask{z-index:100}
 #authSheet,#profileSheet{z-index:101}
 #profileMask{z-index:100}
-.profile-photo{display:flex;align-items:center;gap:12px;margin:12px 0}
-.profile-photo .acc-avatar{width:56px;height:56px}
-#profileFile{max-width:100%;font:inherit;color:inherit}
-#profileRemove{margin-top:4px}
+#profileSheet{
+  top:auto;bottom:0;padding:12px 22px calc(20px + env(safe-area-inset-bottom));
+  border-radius:26px 26px 0 0;box-shadow:0 -12px 42px rgba(25,35,30,.13);
+}
+#profileSheet .grab{margin-bottom:14px}
+#profileTitle{font-size:21px;margin:0 0 16px;color:var(--ink)}
+#profileTitle:focus{outline:none}
+.profile-photo{
+  display:flex;align-items:center;gap:16px;padding:15px;
+  background:var(--brand-soft);border:1px solid var(--line);border-radius:18px;
+}
+#profilePreview{
+  width:68px;height:68px;border-radius:50%;border:3px solid var(--surface);
+  box-shadow:0 2px 10px rgba(25,35,30,.12);background:var(--surface);font-size:26px;
+}
+#profilePreview img{border-radius:50%}
+.profile-photo-controls{min-width:0}
+.profile-photo-label{font-size:14px;font-weight:750;color:var(--ink);margin-bottom:6px}
+.profile-photo-actions{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap}
+#profileChoose,#profileRemove{min-height:38px;font-size:13px;font-weight:700;padding:5px 9px;color:var(--brand-ink)}
+#profileChoose{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+#profileRemove{background:transparent;color:var(--ink2)}
+#profileForm .auth-field{margin-top:17px}
+#profileForm .auth-field label{font-size:13px;letter-spacing:0;color:var(--ink);margin-bottom:7px}
+#profileName{color:var(--ink);font-size:16px}
+#profileErr:empty{display:none}
+.profile-actions{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:18px}
+.profile-actions button{margin:0;height:46px;border-radius:12px}
+#profileCancel{background:var(--surface);border:1px solid var(--line);color:var(--ink2)}
+#profileSave:disabled{opacity:.55}
+#profileForm button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .welcome-mark{width:76px;height:76px;margin-bottom:20px;animation:pop .6s var(--spring)}
 .welcome h1{font-size:28px;font-weight:900;letter-spacing:.08em;margin-bottom:8px}
 .welcome .ws{font-size:14px;color:var(--ink2);line-height:1.6;margin-bottom:36px}
@@ -3907,7 +3934,7 @@ html[data-elder="on"] .demo-btns button{height:46px;font-size:15px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261130-xb27</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261130-xb28</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4047,20 +4074,25 @@ html[data-elder="on"] .demo-btns button{height:46px;font-size:15px}
   <div class="sheet-mask" id="profileMask"></div>
   <div class="sheet" id="profileSheet" role="dialog" aria-labelledby="profileTitle" inert>
     <div class="grab"></div>
-    <h2 id="profileTitle">编辑个人资料</h2>
+    <h2 id="profileTitle" tabindex="-1">编辑个人资料</h2>
     <form id="profileForm">
-      <div class="auth-field"><label for="profileName">昵称</label><input id="profileName" type="text" maxlength="30" autocomplete="nickname" placeholder="留空则使用默认昵称"></div>
       <div class="profile-photo">
         <div class="acc-avatar" id="profilePreview" aria-hidden="true"></div>
-        <div class="auth-field" style="min-width:0">
-          <label for="profileFile">头像</label>
-          <input id="profileFile" type="file" accept="image/jpeg,image/png,image/webp">
-          <button class="acc-ghost" id="profileRemove" type="button">移除头像</button>
+        <div class="profile-photo-controls">
+          <div class="profile-photo-label">头像</div>
+          <div class="profile-photo-actions">
+            <input id="profileFile" type="file" accept="image/jpeg,image/png,image/webp" aria-label="选择头像图片" hidden>
+            <button id="profileChoose" type="button">上传头像</button>
+            <button id="profileRemove" type="button" hidden>移除</button>
+          </div>
         </div>
       </div>
+      <div class="auth-field"><label for="profileName">昵称</label><input id="profileName" type="text" maxlength="30" autocomplete="nickname" placeholder="留空则使用默认昵称"></div>
       <div class="auth-err" id="profileErr" role="status"></div>
-      <button class="save" id="profileSave" type="submit">保存</button>
-      <button class="sheet-del" id="profileCancel" type="button">取消</button>
+      <div class="profile-actions">
+        <button class="sheet-del" id="profileCancel" type="button">取消</button>
+        <button class="save" id="profileSave" type="submit">保存修改</button>
+      </div>
     </form>
   </div>
 
@@ -5971,7 +6003,7 @@ function openProfile(account){
   renderProfilePreview();
   $('profileSheet').inert=false;
   $('profileMask').classList.add('on');$('profileSheet').classList.add('on');
-  $('profileName').focus();
+  $('profileTitle').focus({preventScroll:true});
 }
 function closeProfile(){
   profileDraft=null;
@@ -5986,6 +6018,8 @@ function renderProfilePreview(){
   const {account,avatar}=profileDraft;
   const name=$('profileName').value.trim()||account.email?.split('@')[0]||account.user;
   paintAccountAvatar($('profilePreview'),name,avatar);
+  $('profileChoose').textContent=avatar?'更换头像':'上传头像';
+  $('profileRemove').hidden=!avatar;
 }
 async function chooseProfilePhoto(){
   const draft=profileDraft,file=$('profileFile').files[0];
@@ -8435,6 +8469,7 @@ $('profileMask').onclick=$('profileCancel').onclick=cancelProfile;
 $('profileForm').onsubmit=saveProfile;
 $('profileName').oninput=renderProfilePreview;
 $('profileSheet').onkeydown=event=>{if(event.key==='Escape'){event.stopPropagation();cancelProfile()}};
+$('profileChoose').onclick=()=>$('profileFile').click();
 $('profileFile').onchange=chooseProfilePhoto;
 $('profileRemove').onclick=()=>{
   if(!profileDraft)return;
@@ -8495,7 +8530,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb)loadSbConf
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261130-xb27').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261130-xb28').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
