@@ -3730,6 +3730,7 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
 @media (orientation:landscape) and (pointer:coarse) and (max-height:520px){
   .phone{width:100vw;height:100dvh;border-radius:0;box-shadow:none}
 }
+#xbManualAi{display:contents}#xbManualAi[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -4046,7 +4047,7 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261130-xb33</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261130-xb34</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -8681,7 +8682,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261130-xb33').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261130-xb34').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -9336,6 +9337,9 @@ try{
 
   var KEY = 'qingji_xiaobu_v1';
   var AIKEY = 'qingji_xiaobu_ai_v1';
+  var MANAGED_AI_PREFERENCE = 'qingji_managed_ai_enabled_v1';
+  var MANAGED_AI_BASE = 'https://xiaobu-ai-proxy.x1038604972.workers.dev/v1/chat';
+  var DEFAULT_DEEPSEEK_MODEL = 'deepseek-flash';
   var MEMKEY = 'qingji_xiaobu_mem_v1';
   var MAXMSG = 40;
 
@@ -9408,7 +9412,7 @@ try{
     mem: { name: '', notes: [] },
     chatStreak: 0,
     aiWarned: false,
-    ai: { on: false, base: 'https://api.deepseek.com/v1', key: '', model: 'deepseek-chat' },
+    ai: { on: false, base: 'https://api.deepseek.com/v1', key: '', model: 'deepseek-flash' },
     rec: null
   };
 
@@ -9419,6 +9423,12 @@ try{
       // 聊天记录每天刷新：跨天就丢掉昨天的对话，只保留记忆（mem）
       if (v && Array.isArray(v.msgs) && v.day === todayStamp()) S.msgs = v.msgs.slice(-MAXMSG);
     } catch (e) {}
+    if (SB_OFFICIAL_SITE) {
+      var enabled = false;
+      try { enabled = localStorage.getItem(MANAGED_AI_PREFERENCE) === '1'; } catch (e) {}
+      S.ai = { on: enabled, base: MANAGED_AI_BASE, key: '', model: DEFAULT_DEEPSEEK_MODEL };
+      return;
+    }
     try {
       var a = JSON.parse(localStorage.getItem(AIKEY) || 'null');
       if (a && typeof a === 'object') S.ai = Object.assign(S.ai, a);
@@ -9431,7 +9441,12 @@ try{
   function saveState() {
     try { localStorage.setItem(KEY, JSON.stringify({ msgs: S.msgs.slice(-MAXMSG), at: Date.now(), day: todayStamp() })); } catch (e) {}
   }
-  function saveAI() { try { localStorage.setItem(AIKEY, JSON.stringify(S.ai)); } catch (e) {} }
+  function saveAI() {
+    try {
+      if (SB_OFFICIAL_SITE) localStorage.setItem(MANAGED_AI_PREFERENCE, S.ai.on ? '1' : '0');
+      else localStorage.setItem(AIKEY, JSON.stringify(S.ai));
+    } catch (e) {}
+  }
 
   /* ── 界面 ─────────────────────────────────────────────── */
   var ICON_ROBOT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 4v4M9 14h.01M15 14h.01M9.5 17h5"/></svg>';
@@ -9467,9 +9482,12 @@ try{
       '</div>' +
       '<div class="xb-set" id="xbSet">' +
         '<h4>小步设置</h4>' +
-        '<p>默认用本地规则理解你的话，离线也能用。填了大模型 Key 后，先问模型、再执行同样的动作。</p>' +
-        '<div class="xb-row2"><div><div class="lb">AI 增强</div><div class="sb">OpenAI 兼容接口</div></div>' +
+        (SB_OFFICIAL_SITE
+          ? '<p>开启后，小步会把需要模型处理的对话和相关待办发送给 DeepSeek。关闭时仍可离线记事。</p>'
+          : '<p>默认用本地规则理解你的话，离线也能用。填了大模型 Key 后，先问模型、再执行同样的动作。</p>') +
+        '<div class="xb-row2"><div><div class="lb">AI 增强</div><div class="sb">' + (SB_OFFICIAL_SITE ? 'DeepSeek' : 'OpenAI 兼容接口') + '</div></div>' +
           '<div class="xb-seg" id="xbAiSeg"><button data-ai="off" class="on">关闭</button><button data-ai="on">开启</button></div></div>' +
+        '<div id="xbManualAi"' + (SB_OFFICIAL_SITE ? ' hidden' : '') + '>' +
         '<div class="xb-field"><label>模型预设</label>' +
           '<div class="xb-seg" id="xbPreset">' +
             '<button data-p="deepseek" class="on">DeepSeek</button>' +
@@ -9479,7 +9497,7 @@ try{
           '</div></div>' +
         '<div class="xb-field"><label>接口地址</label><input id="xbAiBase" placeholder="https://api.deepseek.com/v1"></div>' +
         '<div class="xb-field"><label>API Key</label><input id="xbAiKey" type="password" placeholder="sk-..."></div>' +
-        '<div class="xb-field"><label>模型</label><input id="xbAiModel" placeholder="deepseek-chat">' +
+        '<div class="xb-field"><label>模型</label><input id="xbAiModel" placeholder="deepseek-flash">' +
           '<div class="xb-models" id="xbModels"></div></div>' +
         '<div class="xb-row2"><div><div class="lb">测试连接</div><div class="sb" id="xbAiState">还没测过</div></div>' +
           '<button class="xb-ico" id="xbAiTest" style="width:auto;padding:0 12px;height:32px;font-size:12px">测一下</button></div>' +
@@ -9492,7 +9510,7 @@ try{
           '<li><b>连不上 / 跨域 / 超时</b>：换网络（校园网、公司网常拦），或开热点试试</li>' +
           '<li><b>返回为空</b>：推理模型（reasoner）把 token 花在思考上，会自动重试一次</li>' +
           '<li><b>一直转圈</b>：12 秒自动超时，会回落到本地规则，不影响记事</li>' +
-        '</ul></details>' +
+        '</ul></details></div>' +
         '<div class="xb-field"><label>小步记得的事</label><div class="xb-mem" id="xbMem"></div></div>' +
         '<div class="xb-row2"><div><div class="lb">清空对话</div><div class="sb">不影响你的待办</div></div>' +
           '<button class="xb-ico" id="xbClear" style="width:auto;padding:0 12px;height:32px;font-size:12px">清空</button></div>' +
@@ -9532,9 +9550,10 @@ try{
       greet(true);
     });
     X$('xbSetSave').addEventListener('click', function () {
+      if (SB_OFFICIAL_SITE) { X$('xbSet').classList.remove('on'); return; }
       S.ai.base = (X$('xbAiBase').value || '').trim() || 'https://api.deepseek.com/v1';
       S.ai.key = (X$('xbAiKey').value || '').trim();
-      S.ai.model = (X$('xbAiModel').value || '').trim() || 'deepseek-chat';
+      S.ai.model = (X$('xbAiModel').value || '').trim() || 'deepseek-flash';
       saveAI(); updateSub(); X$('xbSet').classList.remove('on');
       say('设置已保存。' + (S.ai.on ? (S.ai.key ? 'AI 增强已开启。' : '不过 Key 还是空的，先走本地规则。') : '继续用本地规则。'));
     });
@@ -9543,12 +9562,12 @@ try{
       S.ai.on = b.dataset.ai === 'on';
       [].forEach.call(X$('xbAiSeg').children, function (x) { x.classList.toggle('on', x === b); });
       saveAI(); updateSub();
-      if (S.ai.on && !S.ai.key) setAiState('还差一个 Key，填完点「测一下」');
+      if (S.ai.on && !aiReady()) setAiState('还差一个 Key，填完点「测一下」');
     });
 
     // 模型预设
     var PRESETS = {
-      deepseek: { base: 'https://api.deepseek.com/v1', model: 'deepseek-chat' },
+      deepseek: { base: 'https://api.deepseek.com/v1', model: 'deepseek-flash' },
       moonshot: { base: 'https://api.moonshot.cn/v1', model: 'moonshot-v1-8k' },
       qwen: { base: 'https://dashscope.aliyuncs.com/compatible-mode/v1', model: 'qwen-plus' }
     };
@@ -9571,6 +9590,7 @@ try{
 
     // 测试连接
     X$('xbAiTest').addEventListener('click', function () {
+      if (SB_OFFICIAL_SITE) return;
       S.ai.base = (X$('xbAiBase').value || '').trim();
       S.ai.key = (X$('xbAiKey').value || '').trim();
       S.ai.model = (X$('xbAiModel').value || '').trim();
@@ -9591,8 +9611,8 @@ try{
 
   var MODEL_MENU = {
     deepseek: [
-      ['deepseek-chat', '对话·便宜'],
-      ['deepseek-reasoner', '推理·更强']
+      ['deepseek-flash', '对话·便宜'],
+      ['deepseek-v4-pro', '推理·更强']
     ],
     moonshot: [
       ['moonshot-v1-8k', '8k·够用'],
@@ -9658,7 +9678,7 @@ try{
     var base = (S.ai.base || '').replace(/\/+$/, '');
     var t0 = Date.now();
     var body = {
-      model: S.ai.model || 'deepseek-chat',
+      model: S.ai.model || 'deepseek-flash',
       messages: [{ role: 'user', content: '回一个字：好' }],
       max_tokens: isReasoner() ? 256 : 8
     };
@@ -9678,7 +9698,7 @@ try{
       return r.json();
     }).then(function (j) {
       var msg = (j && j.choices && j.choices[0] && j.choices[0].message) || {};
-      var txt = msg.content || '';
+      var txt = (_proxy && j && j.ok && j.text) || msg.content || '';
       var think = msg.reasoning_content || '';
       // 推理模型可能把 token 全花在思考上，正文为空——这不算失败
       if (!txt && !think) throw new Error('返回里没有内容');
@@ -9714,7 +9734,7 @@ try{
   function updateSub() {
     var sub = X$('xbSub'); if (!sub) return;
     sub.textContent = (S.ai.on && (S.ai.key || /\/v1\/chat(\?|$)/.test(String(S.ai.base || ''))))
-      ? 'AI 模式 · ' + (S.ai.model || 'deepseek-chat')
+      ? 'AI 模式 · ' + (S.ai.model || 'deepseek-flash')
       : '本地模式 · 会记事，也会替你动手';
   }
 
@@ -9851,7 +9871,7 @@ try{
         typing(false);
         say('我刚才卡了一下，再说一次？');
       }
-      if (S.busy && !(S.ai.on && S.ai.key)) S.busy = false;
+      if (S.busy && !aiReady()) S.busy = false;
     }, 240);
   }
 
@@ -10919,7 +10939,7 @@ try{
     var learned = { name: '', note: '' };
     try { learned = learnFrom(text) || learned; } catch (e) {}
     S.chatStreak = (S.chatStreak || 0) + 1;
-    if (S.ai.on && S.ai.key) { askLLM(text); return; }
+    if (aiReady()) { askLLM(text); return; }
 
     // 刚知道名字，先正经回一句
     if (learned.name) {
@@ -11622,7 +11642,7 @@ function applyAIResult(obj, text) {
 function askLLMStream(text, hist, url, hdr, ctrl, timer) {
   var st = null, acc = '';
   var body = {
-    model: S.ai.model || 'deepseek-chat',
+    model: S.ai.model || 'deepseek-flash',
     temperature: 0.2,
     stream: true,
     messages: [{ role: 'system', content: sysPrompt() }].concat(hist)
@@ -11700,7 +11720,8 @@ function askLLMStream(text, hist, url, hdr, ctrl, timer) {
     var hist = S.msgs.filter(function (m) { return m.t; }).slice(-8).map(function (m) {
       return { role: m.r === 'u' ? 'user' : 'assistant', content: m.t };
     });
-    hist.push({ role: 'user', content: text });
+    var last = hist[hist.length - 1];
+    if (!last || last.role !== 'user' || last.content !== text) hist.push({ role: 'user', content: text });
 
     var ctrl = null, timer = null;
     try { ctrl = new AbortController(); timer = setTimeout(function () { ctrl.abort(); }, aiTimeout()); } catch (e) {}
@@ -11714,7 +11735,7 @@ function askLLMStream(text, hist, url, hdr, ctrl, timer) {
       headers: hdr,
       body: JSON.stringify(isReasoner()
         ? { model: S.ai.model, messages: [{ role: 'system', content: sysPrompt() }].concat(hist), max_tokens: 1200 }
-        : { model: S.ai.model || 'deepseek-chat', temperature: 0.2, messages: [{ role: 'system', content: sysPrompt() }].concat(hist) })
+        : { model: S.ai.model || 'deepseek-flash', temperature: 0.2, messages: [{ role: 'system', content: sysPrompt() }].concat(hist) })
     }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
@@ -11770,7 +11791,7 @@ function askLLMStream(text, hist, url, hdr, ctrl, timer) {
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + S.ai.key },
       body: JSON.stringify(isReasoner()
         ? { model: S.ai.model, messages: msgs, max_tokens: 1200 }
-        : { model: S.ai.model || 'deepseek-chat', temperature: 0, messages: msgs })
+        : { model: S.ai.model || 'deepseek-flash', temperature: 0, messages: msgs })
     }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (j) {
         if (timer) { clearTimeout(timer); timer = null; }
