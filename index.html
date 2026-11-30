@@ -4047,7 +4047,7 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261130-xb35</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261130-xb36</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4474,7 +4474,7 @@ function toastMsgFor(ts,special){return special==='terminus'?('已刻下 · 终�
 function terminusTs(){const d=new Date();d.setFullYear(d.getFullYear()+10000);return d.getTime()}
 function terminusYear(ts){return new Date(ts).getFullYear()}
 function presetTime(i){if(i===0)return Date.now();if(i===1)return atTime(18,0);if(i===2){const d=new Date();d.setDate(d.getDate()+1);d.setHours(9,0,0,0);return d.getTime()}const d=new Date();d.setDate(d.getDate()+1);d.setHours(20,0,0,0);return d.getTime()}
-function dayStr(ts){const d=new Date(ts),n=new Date();const a=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime(),b=today0();if(a===b)return'今天';if(a===b+86400000)return'明天';if(a===b+172800000)return'后天';return(d.getMonth()+1)+'月'+d.getDate()+'日'}
+function dayStr(ts){const d=new Date(ts),n=new Date();const a=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime(),b=today0();if(a===b)return'今天';if(a===b+86400000)return'明天';if(a===b+172800000)return'后天';return(d.getFullYear()!==n.getFullYear()?d.getFullYear()+'年':'')+(d.getMonth()+1)+'月'+d.getDate()+'日'}
 function timeStr(ts){const d=new Date(ts);return pad(d.getHours())+':'+pad(d.getMinutes())}
 function fullTime(ts){return dayStr(ts)+' '+timeStr(ts)}
 function parseLocalDT(v){
@@ -4724,9 +4724,14 @@ function resolveMonthDay(now,mo1,da){
   }
   return null;
 }
+const RELATIVE_YEAR=/(?:(\d+|[一二两三四五六七八九十]+)\s*年\s*(?:以后|之后|后)(?:\s*的?\s*(?:今天|今日))?|明年\s*的?\s*(?:今天|今日))/;
 function parseWhen(text){
   if(!text)return null;
-  const s=String(text).replace(/\s+/g,''),now=new Date();
+  const now=new Date(),raw=String(text).replace(/\s+/g,'');
+  const yearMatch=raw.match(RELATIVE_YEAR);
+  const years=yearMatch?(yearMatch[1]?cnNumToInt(yearMatch[1]):1):0;
+  if(yearMatch&&(!Number.isInteger(years)||years<1||years>200))return null;
+  const s=raw.replace(RELATIVE_YEAR,'');
   // 先整体拦掉非法时刻：25:00 / 9:75 / 26点 这类一律判为「无法识别」，
   // 免得被后面的兜底逻辑当成「只说了日期」，悄悄记到 09:00。
   const badColon=s.match(/(\d{1,2})[:：](\d{2})/);
@@ -4739,7 +4744,7 @@ function parseWhen(text){
     t0.setSeconds(0,0);
     return t0.getTime();
   }
-  let dayOffset=0,daySet=false,morningDefault=false,h=null,m=0,hasTime=false,hourOff=0,minOff=0,fixedHour=false,dayShift=0;
+  let dayOffset=0,daySet=years>0,morningDefault=false,h=null,m=0,hasTime=false,hourOff=0,minOff=0,fixedHour=false,dayShift=0;
   const cnNum=v=>cnNumToInt(v);
   const dm={'今天':0,'明天':1,'后天':2,'大后天':3};
   for(const k in dm){if(s.indexOf(k)>=0){dayOffset=dm[k];daySet=true;break}}
@@ -4807,7 +4812,9 @@ function parseWhen(text){
   }
   if(fixedHour&&/点半|时半/.test(s))m=30;
   if(!daySet&&!hasTime&&hourOff===0&&minOff===0)return null;
-  let d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+dayOffset+dayShift);
+  const year=now.getFullYear()+years,month=now.getMonth();
+  const day=years?Math.min(now.getDate(),new Date(year,month+1,0).getDate()):now.getDate();
+  let d=new Date(year,month,day+dayOffset+dayShift);
   if(hasTime&&h!=null)d.setHours(h,m||0,0,0);
   else if(daySet&&morningDefault)d.setHours(9,0,0,0);
   else if(daySet)d.setHours(9,0,0,0);
@@ -4824,7 +4831,8 @@ function parseWhen(text){
 function parseSmart(text){
   const raw=String(text||'').trim();
   const ts=parseWhen(raw);
-  let title=raw;
+  const relativeYear=RELATIVE_YEAR.test(raw);
+  let title=relativeYear?raw.replace(RELATIVE_YEAR,''):raw;
   const cn='零一二两三四五六七八九十';
   title=title.replace(new RegExp('^(给我|帮我|请|麻烦你|麻烦|帮个忙)?(记一下|记下|设置|设定|添加|新建|创建|加一个|加一条|来个|安排)?(一个|一条|个)?(提醒|提示|闹钟|备忘|任务|事项)?'),'');
   title=title.replace(/(一(个)?半(小时|钟头))(后|以后)/g,'');
@@ -4838,6 +4846,7 @@ function parseSmart(text){
   title=title.replace(/(的)?(提醒|提示|闹钟|备忘|任务|事项)$/,'');
   title=title.replace(/^(我|你|一下|一下下)/,'');
   title=title.replace(/[的了吧呢啊嘛呀，,。.！!？?\s]/g,'');
+  if(relativeYear)title=title.replace(/^(?:提醒我|提示我)/,'');
   if(!title)title=raw;
   let lv=1;
   if(/(重要|一定要|必须|千万|别忘了|别忘|紧急|急事|high|优先)/i.test(raw))lv=3;
@@ -7451,7 +7460,7 @@ function distillTimeFix(text,ts){
   return ts;
 }
 function distillCleanTitle(text){
-  let s=String(text||'');
+  let s=String(text||'').replace(RELATIVE_YEAR,'');
   s=s.replace(DISTILL_FILLER,' ').replace(DISTILL_TALK,' ');
   // 时间词
   s=s.replace(/(今天|明天|后天|大后天|今晚|明早|明晚|明儿|这周末|周末|月底|月初|年底|年初|上午|中午|下午|晚上|早上|早晨|凌晨|刚刚|刚才|一会儿|待会儿)/g,'');
@@ -8682,7 +8691,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261130-xb35').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261130-xb36').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -10190,7 +10199,7 @@ try{
   }
 
   function cleanTitle(text) {
-    var s = String(text || '');
+    var s = String(text || '').replace(RELATIVE_YEAR, '');
     s = s.replace(/(别忘了|别忘记|别忘|要记得|记得)/g, '');
     s = s.replace(/^(请|麻烦你?|帮我|给我|帮个忙|我要|我想|要|得)/, '');
     // 「设置两天后下午一点的买菜」→「买菜」：句首的设置类动词不该进标题
