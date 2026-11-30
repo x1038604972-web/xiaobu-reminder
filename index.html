@@ -4087,7 +4087,7 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261130-xb41</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261130-xb42</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -6293,13 +6293,29 @@ async function saveProfile(event){
   closeProfile();toast('个人资料已保存','success');
 }
 async function transferCloudBackup(upload){
-  const client=sb, user=sbUser;
+  const accountKey=currentUser;
+  const currentAccount=accounts.find(a=>a.user===accountKey&&a.provider==='cloud');
+  if(!currentAccount)return;
+  let client=sb,user=sbUser;
   const sameAccount=()=>sb===client&&sbUser?.id===user?.id&&currentUser==='cloud:'+user?.id;
-  if(!client||!user||!sameAccount()){toast('请先用邮箱登录','warn');return}
+  const reauthenticate=()=>{
+    openEmail('login');
+    $('emailAddr').value=currentAccount.email||'';
+    if(sb)$('emailErr').textContent='登录会话已失效。请重新登录同一个邮箱，再点备份按钮。';
+  };
   const buttons=[$('accBackupUpload'),$('accBackupDownload')];
   if(buttons.some(button=>button?.disabled))return;
   buttons.forEach(button=>{if(button)button.disabled=true});
   try{
+    if(!client){reauthenticate();return}
+    if(!user||!sameAccount()){
+      const result=await client.auth.getUser();
+      if(currentUser!==accountKey||sb!==client)return;
+      if(result.error&&/Failed to fetch|Load failed|NetworkError|timeout/i.test(result.error.message||''))throw result.error;
+      user=result.data?.user;
+      if(!user||'cloud:'+user.id!==accountKey){reauthenticate();return}
+      sbUser=user;
+    }
     const table=client.from('account_backups');
     if(upload){
       if(!confirm('上传当前设备的待办和习惯到这个邮箱账号？账号里已有的云端备份会被替换。'))return;
@@ -6319,7 +6335,9 @@ async function transferCloudBackup(upload){
       importData(new Blob([JSON.stringify(result.data.payload)],{type:'application/json'}),sameAccount);
     }
   }catch(e){
-    if(sameAccount())toast(e?.code==='PGRST205'?'云端备份尚未开通，可先导出备份文件传到另一台设备':'云端备份操作失败，请检查网络后重试','warn');
+    if(currentUser!==accountKey)return;
+    if(e?.status===401||e?.code==='PGRST301'){reauthenticate();return}
+    toast(e?.code==='PGRST205'?'云端备份尚未开通，可先导出备份文件传到另一台设备':'云端备份操作失败，请检查网络后重试','warn');
   }finally{
     buttons.forEach(button=>{if(button)button.disabled=false});
   }
@@ -8850,7 +8868,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261130-xb41').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261130-xb42').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
