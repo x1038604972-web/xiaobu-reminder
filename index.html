@@ -562,6 +562,7 @@ html[data-mode="dark"] .tag.lv1{background:#3A3420;color:#E6C96A}
 #authMask{z-index:100}
 #authSheet,#profileSheet{z-index:101}
 #profileMask{z-index:100}
+#cfgEntry[hidden]{display:none}
 #profileSheet{
   top:auto;bottom:0;padding:12px 22px calc(20px + env(safe-area-inset-bottom));
   border-radius:26px 26px 0 0;box-shadow:0 -12px 42px rgba(25,35,30,.13);
@@ -3934,7 +3935,7 @@ html[data-elder="on"] .demo-btns button{height:46px;font-size:15px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261130-xb28</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261130-xb29</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4263,6 +4264,11 @@ const THEMES={
 let themeKey='pine',modePref='light';
 let sb=null,sbConfig=null,sbUser=null,emailMode='login';
 const SB_KEY='qingji_supabase_v1';
+const SB_OFFICIAL_SITE=location.origin==='https://x1038604972-web.github.io'&&location.pathname.startsWith('/xiaobu-reminder/');
+const SB_OFFICIAL_CONFIG=Object.freeze({
+  url:'https://xpsonjazstnyupmfkeeg.supabase.co',
+  key:'sb_publishable_x7-cjKDq8S1S-ZU6qPdolw_ajVNeVTS'
+});
 const GUEST_KEY='qingji_guest_snapshot_v1';   /* 【Step1-C】游客快照：切换账号时保住游客数据 */
 /* 【Step1-A】密钥分类：只用它做「格式识别」，不是密码学校验，也不构成安全边界。
    允许：sb_publishable_*（新版 Publishable key）、role=anon 的旧版 JWT。
@@ -6124,7 +6130,7 @@ function renderAccount(){
       if(cloudBtns)cloudBtns.innerHTML='';
       if(cloudNote){
         cloudNote.hidden=false;
-        cloudNote.textContent='云端账号还没连接：请先点下方「配置真实登录（GitHub / 邮箱）」填写 Project URL 与 Publishable key，配置完成后这里会出现「邮箱注册」「邮箱登录」。';
+        cloudNote.textContent=SB_OFFICIAL_SITE?'暂时无法连接账号服务，请刷新页面后重试。':'云端账号还没连接：请先点下方「配置真实登录（GitHub / 邮箱）」填写 Project URL 与 Publishable key，配置完成后这里会出现「邮箱注册」「邮箱登录」。';
       }
     }
     $('accBtns').innerHTML=a
@@ -6935,7 +6941,10 @@ function sbStatusText(){
 }
 function loadSbConfig(){
   if(sb)return;
-  try{const v=JSON.parse(localStorage.getItem(SB_KEY));if(v&&v.url&&v.key)sbConfig=v}catch(e){sbConfig=null}
+  sbConfig=SB_OFFICIAL_SITE?SB_OFFICIAL_CONFIG:null;
+  if(!SB_OFFICIAL_SITE){
+    try{const v=JSON.parse(localStorage.getItem(SB_KEY));if(v&&v.url&&v.key)sbConfig=v}catch(e){}
+  }
   if(!sbConfig){sbLoadState=sbSdkMissing()?'sdk-missing':'no-config';return}
   if(sbSdkMissing()){sbLoadState='sdk-missing';return}
   /* 【Step2-A】读取后再次分类校验：localStorage 可能被其它脚本/扩展写入。
@@ -8368,6 +8377,7 @@ $('importFile').onchange=e=>{const f=e.target.files[0];if(f)importData(f);e.targ
 $('clearBtn').onclick=clearAll;
 $('loginEmail').onclick=()=>openAuth('register');
 $('loginSkip').onclick=()=>{finishWelcome();toast('已以本地模式开始')};
+$('cfgEntry').hidden=SB_OFFICIAL_SITE;
 $('cfgEntry').onclick=openCfg;
 $('cfgMask').onclick=closeCfg;$('cfgSave').onclick=saveCfg;$('cfgClear').onclick=clearCfg;
 $('emailMask').onclick=closeEmail;$('emailSubmit').onclick=submitEmail;
@@ -8523,14 +8533,14 @@ if(AUTH_VISIBLE){showWelcome()}
 else{try{localStorage.setItem(WELCOME_KEY,'1')}catch(e){}}
 bootHooks();setTimeout(()=>{closeBoot();setTimeout(closeAd,260)},1900);
 setInterval(()=>{renderTop();checkReminders()},60000);
-window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb)loadSbConfig();
+window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbConfig();renderAccount()}
   /* 【Step2】密码重置链接回跳：隐式流 token 在 hash 里，先给用户一个明确落点 */
   try{if(/type=recovery|type%3Drecovery/.test(location.hash+location.search))setTimeout(function(){openResetSheet('recovery')},600)}catch(e){}
 });
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261130-xb28').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261130-xb29').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
