@@ -4087,7 +4087,7 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261130-xb42</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261130-xb43</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4391,8 +4391,8 @@ function preferRecVoice(){
 /* 微信里没配 AI 地址：既不进 Web Speech，也不假装能录音，直接给下一步 */
 function wxNeedsSetup(){ return isWeChatUA() && !canUseRecVoice(); }
 function wxSetupSay(sayFn){
-  var title = '微信里要先接上语音识别';
-  var hint = '请先在「设置 → AI 增强」里填写 AI 接口地址（服务端代理）；<br>没配之前可以直接用下面的输入框打字。';
+  var title = SB_OFFICIAL_SITE ? '微信里暂时无法录音识别' : '微信里要先接上语音识别';
+  var hint = SB_OFFICIAL_SITE ? '可以在微信右上角「…」选择「在浏览器打开」，或直接打字。' : '请先在「设置 → AI 增强」里填写 AI 接口地址（服务端代理）；<br>没配之前可以直接用下面的输入框打字。';
   if (typeof sayFn === 'function') sayFn(title, hint); else if (typeof voiceSay === 'function') voiceSay(title, hint);
   try { toast(title); } catch (e) {}
 }
@@ -4412,6 +4412,7 @@ let themeKey='pine',modePref='light';
 let sb=null,sbConfig=null,sbUser=null,emailMode='login';
 const SB_KEY='qingji_supabase_v1';
 const SB_OFFICIAL_SITE=location.origin==='https://x1038604972-web.github.io'&&location.pathname.startsWith('/xiaobu-reminder/');
+const MANAGED_AI_BASE='https://xiaobu-ai-proxy.x1038604972.workers.dev/v1/chat';
 const SB_OFFICIAL_CONFIG=Object.freeze({
   url:'https://xpsonjazstnyupmfkeeg.supabase.co',
   key:'sb_publishable_x7-cjKDq8S1S-ZU6qPdolw_ajVNeVTS'
@@ -8020,7 +8021,7 @@ function openVoice(){
   voiceRender();
   if(isWeChatUA()){
     if(canUseRecVoice()){
-      voiceSay('点麦克风开始录音','微信里不能直接用浏览器语音，改成录音识别。点一下开始，说完再点一次，我转成文字。');
+      voiceSay('点麦克风开始录音','点一下开始，说完再点一次。录音会发送给 DeepSeek 转成文字。');
       $('voiceMic').style.opacity='1';
     }else{
       wxSetupSay(voiceSay);
@@ -8868,7 +8869,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261130-xb42').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261130-xb43').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -9199,6 +9200,7 @@ try{
   var fileInput = null;
 
   function aiBase(){
+    if(SB_OFFICIAL_SITE)return MANAGED_AI_BASE;
     try {
       var raw = localStorage.getItem('qingji_xiaobu_ai_v1');
       var cfg = raw ? JSON.parse(raw) : null;
@@ -9524,7 +9526,6 @@ try{
   var KEY = 'qingji_xiaobu_v1';
   var AIKEY = 'qingji_xiaobu_ai_v1';
   var MANAGED_AI_PREFERENCE = 'qingji_managed_ai_enabled_v1';
-  var MANAGED_AI_BASE = 'https://xiaobu-ai-proxy.x1038604972.workers.dev/v1/chat';
   var DEFAULT_DEEPSEEK_MODEL = 'deepseek-flash';
   var MEMKEY = 'qingji_xiaobu_mem_v1';
   var MAXMSG = 40;
