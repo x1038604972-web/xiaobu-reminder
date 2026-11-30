@@ -3619,6 +3619,94 @@ html[data-elder="on"] .demo-btns button{height:46px;font-size:15px}
 }
 
 /* ==== XIAOBU CSS END ==== */
+
+/* 液态玻璃材质。保留各组件已有的圆角、布局和状态色。 */
+:root{
+  --liquid-front:rgba(255,255,255,.66);
+  --liquid-back:rgba(248,253,250,.34);
+  --liquid-glint:rgba(255,255,255,.86);
+  --liquid-edge:rgba(255,255,255,.78);
+  --liquid-shadow:rgba(32,59,47,.13);
+  --liquid-tint:transparent;
+  --liquid-surface:linear-gradient(145deg,var(--liquid-front),var(--liquid-back) 67%,var(--liquid-front));
+  --liquid-reflection:radial-gradient(ellipse at 9% 0%,var(--liquid-glint),transparent 58%);
+  --liquid-rim:inset 0 1px 1px var(--liquid-glint),inset 0 -1px 1px var(--liquid-edge);
+  --liquid-card-filter:blur(14px) saturate(155%);
+  --liquid-panel-filter:blur(25px) saturate(165%);
+}
+html[data-mode="dark"]{
+  --liquid-front:rgba(28,40,36,.86);
+  --liquid-back:rgba(19,28,25,.65);
+  --liquid-glint:rgba(194,234,218,.13);
+  --liquid-edge:rgba(212,245,232,.17);
+  --liquid-shadow:rgba(0,0,0,.34);
+}
+html[data-perf="on"]{
+  --liquid-card-filter:none;
+  --liquid-panel-filter:none;
+  --liquid-front:color-mix(in srgb,var(--surface) 94%,transparent);
+  --liquid-back:color-mix(in srgb,var(--surface) 83%,transparent);
+}
+.app{
+  background:
+    radial-gradient(ellipse at 5% 16%,color-mix(in srgb,var(--brand) 19%,transparent),transparent 58%),
+    radial-gradient(ellipse at 100% 62%,color-mix(in srgb,var(--brand) 13%,transparent),transparent 54%),
+    radial-gradient(ellipse at 24% 100%,rgba(221,173,94,.13),transparent 51%),var(--bg);
+}
+html:root :is(.card,.v2-card,.v2-task,.set-card,.member-card,.habit,.cal-grid,.xb-card,.sum-card,.voice-room),
+html:root #view-alerts .set-card{
+  background:var(--liquid-reflection),linear-gradient(var(--liquid-tint),var(--liquid-tint)),var(--liquid-surface);
+  border-color:var(--liquid-edge);
+  box-shadow:var(--liquid-rim),0 5px 18px var(--liquid-shadow);
+  -webkit-backdrop-filter:var(--liquid-card-filter);
+  backdrop-filter:var(--liquid-card-filter);
+}
+html:root .member-card{--liquid-tint:color-mix(in srgb,var(--brand) 12%,transparent)}
+html:root .v2-progress{
+  background-image:radial-gradient(ellipse at 8% 0%,var(--liquid-glint),transparent 52%),var(--hero-art,url(hero-1.png))!important;
+  box-shadow:var(--liquid-rim),0 5px 18px var(--liquid-shadow)!important;
+}
+html[data-mode="dark"]:root .v2-progress{
+  box-shadow:var(--liquid-rim),inset 0 0 0 999px rgba(6,14,11,.24),0 5px 18px var(--liquid-shadow)!important;
+}
+html:root .card.habit-card{--liquid-tint:rgba(66,143,191,.10)}
+html:root .card.terminus,
+html[data-mode="dark"]:root .card.terminus{
+  --liquid-tint:rgba(215,170,78,.14);
+  background:var(--liquid-reflection),linear-gradient(var(--liquid-tint),var(--liquid-tint)),var(--liquid-surface)!important;
+  box-shadow:var(--liquid-rim),0 7px 20px var(--liquid-shadow)!important;
+  -webkit-backdrop-filter:var(--liquid-card-filter);
+  backdrop-filter:var(--liquid-card-filter);
+}
+html:root :is(.sheet,.modal,.voice-panel,.xb,.xb-set,.welcome){
+  background:var(--liquid-reflection),var(--liquid-surface);
+  border-color:var(--liquid-edge);
+  box-shadow:var(--liquid-rim),0 -10px 34px var(--liquid-shadow);
+  -webkit-backdrop-filter:var(--liquid-panel-filter);
+  backdrop-filter:var(--liquid-panel-filter);
+}
+html:root :is(.sheet-mask,.modal-mask,.sum-mask,.xb-mask){
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+html:root :is(.quick,.tabbar){
+  background:var(--liquid-reflection),var(--liquid-surface)!important;
+  border-color:var(--liquid-edge)!important;
+  box-shadow:var(--liquid-rim),0 6px 22px var(--liquid-shadow)!important;
+  -webkit-backdrop-filter:var(--liquid-panel-filter);
+  backdrop-filter:var(--liquid-panel-filter);
+}
+html:root :is(.v2-stat,.profile-photo,.sheet .chip:not(.on),.sheet .lv-opt:not(.on),.sheet .rp-btn:not(.on)){
+  background:var(--liquid-reflection),var(--liquid-surface);
+  border-color:var(--liquid-edge);
+  box-shadow:var(--liquid-rim);
+}
+html:root .profile-photo{background:var(--liquid-reflection),color-mix(in srgb,var(--brand) 13%,var(--liquid-front))}
+html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
+  background-image:linear-gradient(155deg,rgba(255,255,255,.21),transparent 57%,rgba(255,255,255,.08));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.31),inset 0 -1px 0 rgba(0,0,0,.10);
+}
+
 </style>
 </head>
 <body>
@@ -3935,7 +4023,7 @@ html[data-elder="on"] .demo-btns button{height:46px;font-size:15px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261130-xb29</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261130-xb30</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -5025,12 +5113,8 @@ let v2Filter='all';
 const V2_QUOTES=['专注于进步，而不是完美。','做完一件，就轻一点。','慢慢来，比较快。','今天只要走一小步。'];
 function v2GreetWord(){const h=new Date().getHours();return h<6?'夜深了':h<11?'早上好':h<14?'中午好':h<18?'下午好':'晚上好'}
 function v2Nick(){
-  try{
-    if(currentUser)return String(currentUser).split('@')[0];
-    const a=(typeof accounts!=='undefined'&&Array.isArray(accounts)&&accounts[0])||null;
-    if(a&&a.user)return String(a.user).split('@')[0];
-  }catch(e){}
-  return '';
+  const account=currentUser?accounts.find(entry=>entry.user===currentUser):null;
+  return account?accountDisplayName(account):'';
 }
 function v2TaskKind(t){                    // 任务在本产品里的真实状态
   if(t.done)return 'done';
@@ -5987,6 +6071,16 @@ function cloudEntryAvailable(){
   return !!(sbConfig&&!sbSdkMissing());
 }
 let profileDraft=null;
+function defaultAccountName(accountKey){
+  let hash=0;
+  for(const character of accountKey){
+    hash=(Math.imul(hash,31)+character.codePointAt(0))>>>0;
+  }
+  return '小步用户'+(hash%9999+1);
+}
+function accountDisplayName(account){
+  return (account.provider==='cloud'?account.cloudName:account.nickname)||defaultAccountName(account.user);
+}
 function paintAccountAvatar(container,name,url){
   const fallback=()=>{container.textContent=(Array.from(name)[0]||'游').toUpperCase()};
   fallback();
@@ -6022,7 +6116,7 @@ function cancelProfile(){
 }
 function renderProfilePreview(){
   const {account,avatar}=profileDraft;
-  const name=$('profileName').value.trim()||account.email?.split('@')[0]||account.user;
+  const name=$('profileName').value.trim()||defaultAccountName(account.user);
   paintAccountAvatar($('profilePreview'),name,avatar);
   $('profileChoose').textContent=avatar?'更换头像':'上传头像';
   $('profileRemove').hidden=!avatar;
@@ -6098,6 +6192,7 @@ async function saveProfile(event){
       $('profileErr').textContent='本地存储写入失败，请释放一些空间后再试。';return;
     }
     Object.assign(account,updated);
+    renderHomeV2();
     renderAccount();
   }
   closeProfile();toast('个人资料已保存','success');
@@ -6106,7 +6201,7 @@ function renderAccount(){
   const a=currentUser?accounts.find(x=>x.user===currentUser):null;
   const isCloud=a&&a.provider==='cloud';
   if(profileDraft&&(profileDraft.account!==a||(isCloud&&(!sbUser||profileDraft.client!==sb))))closeProfile();
-  const name=isCloud?(a.cloudName||'云端用户'):(a?(a.nickname||a.user):'本地模式');
+  const name=a?accountDisplayName(a):'本地模式';
   paintAccountAvatar($('accAvatar'),a?name:'游',isCloud?a.cloudAvatar:a?.avatar);
   $('accName').textContent=name;
   $('accSub').textContent=isCloud
@@ -6973,7 +7068,7 @@ function sbReady(){return !!sb}
 function applySbUser(u){
   sbUser=u;
   const meta=u.user_metadata||{};
-  const name=meta.xiaobu_nickname||meta.user_name||meta.name||meta.full_name||(u.email&&u.email.split('@')[0])||'用户';
+  const name=typeof meta.xiaobu_nickname==='string'?meta.xiaobu_nickname.trim():'';
   const email=u.email||'';
   const key='cloud:'+u.id;
   let a=accounts.find(x=>x.user===key);
@@ -8540,7 +8635,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261130-xb29').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261130-xb30').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
