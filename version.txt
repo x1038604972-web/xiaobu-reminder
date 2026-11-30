@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb30
-cache   : xiaobu-20261130-xb30
+version : xb31
+cache   : xiaobu-20261130-xb31
 built   : 2026-11-30
-note    : 恢复全站卡片与弹层的液态玻璃质感，统一默认昵称和首页问候
+note    : 柔化下一条任务卡片和底部玻璃输入栏的叠层
