@@ -405,7 +405,7 @@ html[data-mode="dark"] .phone{box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 0 10px #
 .postpone-btn:active{background:var(--brand);color:#FFFBF2}
 .card.just-added{animation:addedFlash 1.1s var(--ease)}
 @keyframes addedFlash{0%{box-shadow:0 0 0 3px var(--brand) inset,var(--glass-shadow)}100%{box-shadow:var(--glass-shadow)}}
-.card.next-card{padding-top:19px;padding-bottom:19px;margin-bottom:12px}
+.card.next-card{padding-top:19px;padding-bottom:19px;margin-bottom:12px;box-shadow:0 8px 26px rgba(35,32,28,.16),0 0 0 2px var(--brand)}
 .card.next-card .title{font-size:17px;font-weight:800}
 .next-flag{display:inline-flex;align-items:center;background:var(--brand);color:#FFFBF2;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;letter-spacing:.05em}
 .card.soon-card{box-shadow:0 6px 20px rgba(35,32,28,.14),0 0 0 1.5px var(--brand-soft)}
@@ -1379,12 +1379,10 @@ html[data-elder="on"] .toast{bottom:calc(212px + env(safe-area-inset-bottom))!im
 .xb.on{visibility:visible}
 .xb-mask:not(.on){display:none!important}
 
-/* 输入条下方要「渐隐」到页面底色：否则卡片里的深色按钮会从
-   输入条与导航之间的缝里露出一圈，看起来像一条黑带 */
-.bottom{background:linear-gradient(to top,var(--bg) 68%,rgba(247,248,247,0))!important}
+/* 用一层渐隐覆盖输入栏上下，避免在输入栏顶部拼接出横线。 */
 .bottom::before{
-  content:"";position:absolute;left:0;right:0;top:-26px;height:26px;
-  background:linear-gradient(to top,var(--bg),rgba(247,248,247,0));pointer-events:none;
+  content:"";position:absolute;inset:-30px 0 0;pointer-events:none;
+  background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--bg) 24%,transparent) 28%,var(--bg) 100%);
 }
 
 
@@ -2754,7 +2752,12 @@ button:focus:not(:focus-visible){outline:none}
   from{opacity:0;transform:translateY(10px) scale(.985)}
   to{opacity:1;transform:none}
 }
-.card.next-card{animation:cardIn .42s var(--ease) both}
+/* 下一张稍微"呼吸"，提示它最急 */
+.card.next-card{animation:cardIn .42s var(--ease) both, nextBreath 3.4s ease-in-out .5s infinite}
+@keyframes nextBreath{
+  0%,100%{box-shadow:0 0 0 1px rgba(181,69,60,.20),0 8px 22px rgba(181,69,60,.10)}
+  50%{box-shadow:0 0 0 1.5px rgba(181,69,60,.34),0 10px 26px rgba(181,69,60,.16)}
+}
 
 /* ── 4. 完成动作：勾选弹出 + 卡片轻微下压 ───────────── */
 .check{transition:transform .16s var(--ease),background .18s,border-color .18s}
@@ -3656,18 +3659,14 @@ html:root #view-alerts .set-card{
   -webkit-backdrop-filter:var(--liquid-card-filter);
   backdrop-filter:var(--liquid-card-filter);
 }
-html:root .card.next-card:not(.terminus){
-  --liquid-tint:color-mix(in srgb,var(--brand) 6%,transparent);
-  border-color:color-mix(in srgb,var(--brand) 14%,var(--liquid-edge));
-  box-shadow:var(--liquid-rim),0 4px 14px var(--liquid-shadow);
-}
 html:root .member-card{--liquid-tint:color-mix(in srgb,var(--brand) 12%,transparent)}
 html:root .v2-progress{
   background-image:radial-gradient(ellipse at 8% 0%,var(--liquid-glint),transparent 52%),var(--hero-art,url(hero-1.png))!important;
   box-shadow:var(--liquid-rim),0 5px 18px var(--liquid-shadow)!important;
 }
 html[data-mode="dark"]:root .v2-progress{
-  box-shadow:var(--liquid-rim),inset 0 0 0 999px rgba(6,14,11,.24),0 5px 18px var(--liquid-shadow)!important;
+  background-image:radial-gradient(ellipse at 10% 39%,rgba(139,202,171,.31),transparent 58%),var(--hero-art,url(hero-1.png))!important;
+  box-shadow:var(--liquid-rim),inset 0 0 0 999px rgba(6,14,11,.14),0 5px 18px var(--liquid-shadow)!important;
 }
 html:root .card.habit-card{--liquid-tint:rgba(66,143,191,.10)}
 html:root .card.terminus,
@@ -4023,7 +4022,7 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261130-xb31</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261130-xb32</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -8635,7 +8634,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261130-xb31').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261130-xb32').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}

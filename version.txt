@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb31
-cache   : xiaobu-20261130-xb31
+version : xb32
+cache   : xiaobu-20261130-xb32
 built   : 2026-11-30
-note    : 柔化下一条任务卡片和底部玻璃输入栏的叠层
+note    : 消除底部输入栏上方接缝，提亮深色进度卡左侧
