@@ -3953,6 +3953,10 @@ html[data-elder="on"] :is(.system-notice p,.system-preview-settings,.system-noti
 .family-links li{padding:6px 0}
 .family-links li strong,.family-notices li strong{overflow-wrap:anywhere}
 .family-link-buttons{display:flex;gap:5px;flex:none}
+.family-member{display:flex;align-items:center;gap:9px;min-width:0}
+.family-member .family-avatar{width:38px;height:38px;flex:none;border-radius:12px;font-size:16px}
+.family-member .family-avatar img{border-radius:inherit}
+html[data-elder="on"] .family-member .family-avatar{width:44px;height:44px}
 .family-notices{display:grid;gap:8px;margin-bottom:10px}
 .family-notices li{padding:10px;border-radius:10px;background:var(--brand-soft);color:var(--brand-ink)}
 .family-notices small{display:block;margin-top:3px}
@@ -4306,7 +4310,7 @@ html[data-elder="on"] :is(.family-copy,.family-status,.family-dialog label){font
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261201-xb50</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261201-xb51</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -9206,16 +9210,26 @@ async function familyRpc(context,name,args){
 }
 function renderFamilyLinks(){
   const list=$('familyLinks');
-  list.innerHTML=familyLinks.map(member=>'<li><strong>'+esc(member.display_name)+'</strong><span class="family-link-buttons">'+
+  list.innerHTML=familyLinks.map(member=>'<li><span class="family-member"><span class="acc-avatar family-avatar" aria-hidden="true"></span><strong>'+esc(member.display_name)+'</strong></span><span class="family-link-buttons">'+
     '<button type="button" class="mini-btn" data-family-action="assign" data-family-id="'+attrEsc(member.link_id)+'">代添加</button>'+
     '<button type="button" class="mini-btn" data-family-action="unlink" data-family-id="'+attrEsc(member.link_id)+'">解除</button></span></li>').join('')
     || '<li class="family-copy">还没有关联家属</li>';
+  list.querySelectorAll('.family-avatar').forEach((container,index)=>{
+    const member=familyLinks[index];
+    const avatar=typeof member.avatar==='string'&&member.avatar.startsWith('data:image/jpeg;base64,')?member.avatar:'';
+    paintAccountAvatar(container,member.display_name,avatar);
+  });
   if(familyLinkId&&!familyLinks.some(member=>member.link_id===familyLinkId)){
     familyLinkId=null;familyAssignment=null;$('familyAssign').hidden=true;
   }
 }
 async function loadFamilyLinks(context){
-  const data=await familyRpc(context,'family_list');
+  let data;
+  try{data=await familyRpc(context,'family_list_with_avatars')}
+  catch(error){
+    if(error?.code!=='PGRST202'||!familyIsCurrent(context))throw error;
+    data=await familyRpc(context,'family_list');
+  }
   if(!familyIsCurrent(context))return;
   familyLinks=Array.isArray(data)?data:[];
   renderFamilyLinks();
@@ -9619,7 +9633,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261201-xb50').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261201-xb51').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
