@@ -3819,6 +3819,89 @@ html[data-elder="on"] .elder-more::after{content:"+";float:right}
 html[data-elder="on"] .elder-more[aria-expanded="true"]::after{content:"−"}
 html[data-elder="on"] .elder-more:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 html[data-elder="on"] :is(.view,#sheet):not(.elder-expanded) [data-elder-extra]{display:none!important}
+
+/* 日历：日期和操作单独成行，任务计数放在下方。 */
+.cal-day-tasks{padding:14px 14px 6px;border:1px solid var(--line);border-radius:16px}
+.cal-day-title{gap:10px;margin:0;letter-spacing:0;color:var(--ink);font-size:15px}
+.cal-add{flex:none;min-height:36px;padding:0 10px;white-space:nowrap;border-radius:10px;background:var(--brand-soft);color:var(--brand-ink);font-size:13px}
+.cal-day-meta{margin:3px 0 8px;color:var(--ink2);font-size:12px;line-height:1.5}
+#calDayList .hist-item{width:100%;display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:8px;text-align:left;min-height:42px;padding:7px 4px;color:var(--ink)}
+#calDayList .hist-item:last-child{border-bottom:0}
+#calDayList .hist-item .hck{font-size:16px}
+#calDayList .hist-item .hm{margin:0;color:var(--ink2);white-space:nowrap}
+.cal-task-name{overflow-wrap:anywhere}
+html[data-elder="on"] :is(.cal-day-meta,#calDayList .hist-item){font-size:14px}
+html[data-elder="on"] #calDayList .hist-item{min-height:46px}
+
+/* 提醒：轻提示、普通弹窗、重要弹窗。 */
+.reminder-label-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:13px 0 7px}
+.reminder-label-row .field-label{margin:0}
+.reminder-preview-link,.reminder-preview-close{min-height:44px;padding:0 9px;border-radius:10px;color:var(--brand-ink);font-size:13px;font-weight:750;white-space:nowrap}
+.reminder-preview-link:focus-visible,.reminder-preview-close:focus-visible,.cal-add:focus-visible,#calDayList button:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+#modalWrap,#modalMask{z-index:149}
+#modalWrap{z-index:150}
+#modal:not(.on){visibility:hidden}
+.reminder-card{--rem-accent:#96641a;--rem-wash:#fbefda;--rem-text:#72490c;--rem-scrim:rgba(7,14,10,.28)}
+.reminder-card[data-reminder-level="3"]{--rem-accent:#cd4a41;--rem-wash:#fee9e5;--rem-text:#8a231f;--rem-scrim:rgba(7,10,8,.68)}
+html[data-mode="dark"] .reminder-card{--rem-accent:#f2bf6c;--rem-wash:#48351e;--rem-text:#ffe0ac}
+html[data-mode="dark"] .reminder-card[data-reminder-level="3"]{--rem-accent:#ff8a80;--rem-wash:#502b29;--rem-text:#ffcdc8}
+#modalMask[data-reminder-level="2"]{background:rgba(7,14,10,.28)}
+#modalMask[data-reminder-level="3"]{background:rgba(7,10,8,.68)}
+html:root #modal[data-reminder-level],.reminder-sample-card[data-reminder-level]{
+  background:var(--surface);border:1px solid var(--line);border-radius:19px;
+  box-shadow:0 12px 38px rgba(0,0,0,.22);color:var(--ink);
+}
+html:root #modal[data-reminder-level="3"],.reminder-sample-card[data-reminder-level="3"]{border-color:var(--rem-accent);border-top-width:5px}
+#modal[data-reminder-level] .modal-top{margin-bottom:10px}
+.reminder-card .reminder-badge{display:inline-block;padding:5px 9px;border-radius:7px;background:var(--rem-wash);color:var(--rem-text);font-size:12px;font-weight:800;letter-spacing:0}
+#modal h3,.reminder-sample-card h3{overflow-wrap:anywhere}
+#modal[data-reminder-level] .modal-btns{flex-wrap:wrap}
+#modal[data-reminder-level] .modal-btns .mbtn{min-width:80px}
+#modal[data-reminder-level] .mbtn.main{display:block}
+#modal[data-reminder-level="3"] .modal-btns .mbtn.main{order:-1;flex:1 0 100%;min-height:49px;background:var(--rem-wash);border:1px solid var(--rem-accent);color:var(--rem-text)}
+#modal[data-reminder-level] .modal-hint{text-align:left;line-height:1.5;font-size:12px;color:var(--ink2)}
+.reminder-dismiss{margin-left:auto;width:44px;height:44px;flex:none;border-radius:10px;color:var(--ink2);font-size:23px}
+.reminder-dismiss[hidden],.reminder-banner[hidden]{display:none}
+.reminder-banner{
+  display:flex;align-items:center;gap:9px;padding:8px 9px 8px 14px;
+  background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--brand);
+  border-radius:13px;box-shadow:0 4px 16px rgba(0,0,0,.13);
+  animation:reminder-enter .26s ease-out;
+}
+#lightReminder{position:absolute;z-index:151;top:calc(var(--safe-top) + 10px);left:12px;right:12px}
+.reminder-banner-info{flex:1;min-width:0;text-align:left}
+.reminder-banner-info strong,.reminder-banner-info small{display:block}
+.reminder-banner-info strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.reminder-banner-info small{color:var(--brand-ink);font-size:12px;font-weight:750;margin-bottom:3px}
+.reminder-banner-action{flex:none;min-height:44px;padding:0 7px;font-size:13px;font-weight:700;color:var(--brand-ink)}
+#reminderPreview{
+  position:fixed;inset:0;margin:auto;width:min(430px,calc(100% - 24px));max-height:calc(100% - 26px);
+  padding:17px;border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--ink);overflow:auto;
+}
+#reminderPreview::backdrop{background:rgba(10,15,12,.46)}
+.reminder-preview-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.reminder-preview-head h2{font-size:20px}
+.reminder-preview-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:12px}
+.reminder-preview-levels button{min-height:44px;padding:4px;border:1px solid var(--line);border-radius:9px;font-size:13px;font-weight:750;color:var(--ink)}
+.reminder-preview-levels button[aria-pressed="true"]{background:var(--brand-soft);color:var(--brand-ink);border-color:var(--brand)}
+.reminder-stage{position:relative;isolation:isolate;display:grid;align-items:center;min-height:226px;padding:10px;border:1px solid var(--line);border-radius:13px;background:var(--bg);overflow:hidden}
+.reminder-stage::before{content:"";position:absolute;inset:0;background:var(--rem-scrim,transparent);z-index:-1}
+.reminder-stage-bg{position:absolute;inset:14px;display:grid;align-content:space-between;color:var(--ink3);pointer-events:none;z-index:-2}
+.reminder-stage-bg i{height:10px;border-radius:6px;background:var(--line)}
+.reminder-stage-bg i:nth-child(2){width:56%}
+.reminder-stage-bg i:nth-child(3){width:80%}
+.reminder-stage[data-reminder-level="1"]{align-items:start}
+.reminder-sample-card{padding:12px;animation:reminder-enter .26s ease-out}
+.reminder-sample-card h3{margin:8px 0 4px;font-size:17px}
+.reminder-sample-card p{font-size:12px;color:var(--ink2)}
+.reminder-sample-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.reminder-sample-actions span{flex:1 0 auto;padding:8px 6px;border-radius:8px;background:var(--line2);text-align:center;font-size:12px;font-weight:750}
+.reminder-sample-actions span:first-child{background:var(--brand-soft);color:var(--brand-ink)}
+.reminder-sample-card[data-reminder-level="3"] .reminder-sample-actions span:first-child{flex-basis:100%;background:var(--rem-wash);color:var(--rem-text);border:1px solid var(--rem-accent)}
+.reminder-preview-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:7px}
+.reminder-preview-foot p{color:var(--ink2);font-size:13px;line-height:1.45}
+@keyframes reminder-enter{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.reminder-banner,.reminder-sample-card{animation:none}#modal{transition:none}}
 </style>
 </head>
 <body>
@@ -3971,7 +4054,8 @@ html[data-elder="on"] :is(.view,#sheet):not(.elder-expanded) [data-elder-extra]{
         <div class="cal-legend" id="calLegend"></div>
         <button type="button" class="elder-more" data-elder-more="view-calendar" aria-expanded="false">更多进度统计</button>
         <div class="cal-day-tasks">
-          <div class="cal-day-title"><span id="calDayTitle">这一天的安排</span><button class="cal-add" id="calAdd">＋ 加一件</button></div>
+          <div class="cal-day-title"><span id="calDayTitle">这一天的安排</span><button class="cal-add" id="calAdd" type="button">＋ 加一件</button></div>
+          <p class="cal-day-meta" id="calDayMeta" hidden></p>
           <div id="calDayList"></div>
         </div>
       </div>
@@ -4013,13 +4097,13 @@ html[data-elder="on"] :is(.view,#sheet):not(.elder-expanded) [data-elder-extra]{
         <div class="set-card">
           <div class="set-title">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
-            三级干预，不打扰也不漏掉
+            提醒强度
           </div>
-          <div class="set-desc">轻：弹一次 · 普通：10 分钟后再弹一次 · 重要：每 5 分钟追一次，最多 4 次。</div>
+          <div class="set-desc">轻提醒显示在顶部，普通提醒居中弹出，重要提醒突出显示并更频繁地补提醒。</div>
         </div>
         <button class="demo-btn" id="demoBtn">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-          演示一条提醒干预
+          预览三级提醒
         </button>
       </div>
       <button type="button" class="elder-more" data-elder-more="view-alerts" aria-expanded="false">习惯和更多任务功能</button>
@@ -4138,7 +4222,7 @@ html[data-elder="on"] :is(.view,#sheet):not(.elder-expanded) [data-elder-extra]{
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261201-xb46</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261201-xb47</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4196,11 +4280,14 @@ html[data-elder="on"] :is(.view,#sheet):not(.elder-expanded) [data-elder-extra]{
     <div class="custom-time" id="customTime" style="display:none"><input type="datetime-local" id="customInput" aria-label="自定义提醒时间"></div>
     <button type="button" class="elder-more" data-elder-more="sheet" aria-expanded="false" aria-controls="elderTaskOptions">更多提醒选项</button>
     <div id="elderTaskOptions" style="display:contents" data-elder-extra>
-    <div class="field-label">提醒强度</div>
+    <div class="reminder-label-row">
+      <div class="field-label">提醒强度</div>
+      <button type="button" class="reminder-preview-link" id="sheetReminderPreview">预览三级提醒</button>
+    </div>
     <div class="chips lv-grid" id="lvChips">
-      <button class="chip lv-opt on" data-lv="1"><span class="lv-row"><span class="lv-ico"></span><b>轻提醒</b></span><small>弹 1 次</small></button>
-      <button class="chip lv-opt lv2" data-lv="2"><span class="lv-row"><span class="lv-ico"></span><b>普通</b></span><small>10 分钟后再弹 1 次</small></button>
-      <button class="chip lv-opt lv3" data-lv="3"><span class="lv-row"><span class="lv-ico"></span><b>重要</b></span><small>每 5 分钟追，最多 4 次</small></button>
+      <button class="chip lv-opt on" data-lv="1"><span class="lv-row"><span class="lv-ico"></span><b>轻提醒</b></span><small>顶部提示 1 次</small></button>
+      <button class="chip lv-opt lv2" data-lv="2"><span class="lv-row"><span class="lv-ico"></span><b>普通</b></span><small>10 分钟后补 1 次</small></button>
+      <button class="chip lv-opt lv3" data-lv="3"><span class="lv-row"><span class="lv-ico"></span><b>重要</b></span><small>每隔 5 分钟，最多 4 次</small></button>
     </div>
     <div class="field-label">重复</div>
     <div class="chips" id="repeatChips">
@@ -4234,11 +4321,37 @@ html[data-elder="on"] :is(.view,#sheet):not(.elder-expanded) [data-elder-extra]{
     <button class="sheet-del" id="sheetDel" style="display:none">删除这条</button>
   </div>
 
+  <div class="reminder-banner" id="lightReminder" hidden>
+    <div class="reminder-banner-info" role="status"><small>轻提醒</small><strong id="lightReminderTitle"></strong></div>
+    <button class="reminder-banner-action" id="lightReminderOpen" type="button">查看</button>
+    <button class="reminder-dismiss" id="lightReminderClose" type="button" aria-label="关闭轻提醒">×</button>
+  </div>
+  <dialog id="reminderPreview" aria-labelledby="reminderPreviewTitle">
+    <div class="reminder-preview-head">
+      <h2 id="reminderPreviewTitle">提醒效果预览</h2>
+      <button class="reminder-preview-close" id="closeReminderPreview" type="button" autofocus>关闭</button>
+    </div>
+    <div class="reminder-preview-levels" id="reminderPreviewLevels" role="group" aria-label="选择要预览的提醒强度">
+      <button type="button" data-preview-level="1" aria-pressed="false">轻提醒</button>
+      <button type="button" data-preview-level="2" aria-pressed="false">普通</button>
+      <button type="button" data-preview-level="3" aria-pressed="false">重要</button>
+    </div>
+    <div class="reminder-stage" id="reminderStage">
+      <div class="reminder-stage-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div id="reminderSample" aria-hidden="true"></div>
+    </div>
+    <div class="reminder-preview-foot">
+      <p id="reminderPreviewHint" aria-live="polite"></p>
+      <button class="reminder-preview-link" id="replayReminderPreview" type="button">重播</button>
+    </div>
+  </dialog>
+
   <div class="modal-mask" id="modalMask"></div>
-  <div class="modal-wrap"><div class="modal" id="modal">
+  <div class="modal-wrap" id="modalWrap"><div class="modal reminder-card" id="modal" role="dialog" aria-labelledby="modalTitle">
     <div class="modal-top">
       <img class="modal-mark-img" src="ava-96.png" alt="小步">
       <div class="modal-lv" id="modalLv">轻提醒</div>
+      <button type="button" id="reminderDismiss" class="reminder-dismiss" aria-label="关闭提示，保留后续提醒" hidden>×</button>
     </div>
     <h3 id="modalTitle"></h3>
     <div class="modal-time"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="modalTime"></span></div>
@@ -4429,7 +4542,11 @@ html[data-elder="on"] :is(.view,#sheet):not(.elder-expanded) [data-elder-extra]{
 
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
-const LV={1:{n:'轻提醒',c:'lv1'},2:{n:'普通',c:'lv2'},3:{n:'重要',c:'lv3'}};
+const LV={
+  1:{n:'轻提醒',c:'lv1',max:1,gap:0,preview:'顶部显示一次，约 7 秒后自动收起。'},
+  2:{n:'普通',c:'lv2',heading:'普通提醒',max:2,gap:600000,vibration:[90,70,90],preview:'居中弹出，若未处理，10 分钟后再提醒一次。'},
+  3:{n:'重要',c:'lv3',heading:'重要 · 请优先处理',max:4,gap:300000,vibration:[180,90,180,90,220],preview:'重点弹窗，若未处理，每隔 5 分钟提醒一次，总计最多 4 次。'}
+};
 let tasks=[],meta={firstUse:0,lastOpen:0,streak:0,dnd:{on:false,from:22,to:8},history:[]},pendingTime=0,pendingSpecial='',pendingLv=1,pendingRepeat='none',pendingWeekMask=0,quickTimeOverride=0,sheetTimePicked=false;
 let modalId=null,lastDeleted=null,toastTimer=null,editingId=null,lastQuickId=null,batchMode=false,selected=new Set(),undoAction=null,lastPostponeCustom=0,lateId=null;
 let accounts=[],currentUser=null,calYear=0,calMonth=0,calSelected=null,authMode='register';
@@ -5182,7 +5299,10 @@ function render(){
   initIosHaptics();
   try{renderHomeV2()}catch(e){}
   try{renderTasksV2()}catch(e){}
-  try{renderProgressV2()}catch(e){}
+  try{
+    if($('view-calendar').classList.contains('on'))renderCalendar();
+    else renderProgressV2();
+  }catch(e){}
 }
 
 /* ── UI v2 交互 ───────────────────────────────────────────── */
@@ -5796,29 +5916,80 @@ function showNotify(t){
   if(!('Notification' in window)||Notification.permission!=='granted')return;
   try{new Notification('小步 · '+t.title,{body:fullTime(t.ts)+' · '+(LV[t.lv]||LV[1]).n,tag:t.id})}catch(e){}
 }
+const LIGHT_REMINDER_MS=7000;
+let lightReminderId=null,lightReminderTimer=null,previewLevel=1,previewTimer=null;
+function dismissLightReminder(){
+  clearTimeout(lightReminderTimer);
+  $('lightReminder').hidden=true;
+  lightReminderId=null;
+}
+function showLightReminder(t){
+  dismissLightReminder();
+  lightReminderId=t.id;
+  $('lightReminderTitle').textContent=t.title;
+  $('lightReminder').hidden=false;
+  lightReminderTimer=setTimeout(dismissLightReminder,LIGHT_REMINDER_MS);
+}
+function renderReminderPreview(level){
+  const rule=LV[level];
+  if(!rule)return;
+  previewLevel=level;
+  clearTimeout(previewTimer);
+  $('reminderPreviewLevels').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.previewLevel===level)));
+  const stage=$('reminderStage'),sample=$('reminderSample');
+  stage.classList.toggle('reminder-card',level!==1);
+  stage.dataset.reminderLevel=level;
+  sample.hidden=false;
+  $('reminderPreviewHint').textContent=rule.preview;
+  if(level===1){
+    sample.innerHTML='<div class="reminder-banner"><div class="reminder-banner-info"><small>轻提醒</small><strong>记得喝水</strong></div><span class="reminder-banner-action" style="min-height:0">查看</span></div>';
+    previewTimer=setTimeout(()=>{sample.hidden=true},LIGHT_REMINDER_MS);
+    return;
+  }
+  sample.innerHTML='<div class="reminder-sample-card reminder-card" data-reminder-level="'+level+'">'+
+    '<span class="reminder-badge">'+rule.heading+'</span><h3>记得喝水</h3><p>今天 18:00</p>'+
+    '<div class="reminder-sample-actions"><span>标记完成</span><span>推迟</span><span>不再提醒</span></div></div>';
+}
+function openReminderPreview(level){
+  $('reminderPreview').showModal();
+  renderReminderPreview(level);
+}
 function fireReminder(t){
+  const level=LV[t.lv]?Number(t.lv):1;
   t.notified=true;t.escalateCount=(t.escalateCount||0)+1;t.lastShownAt=Date.now();
-  save();showNotify(t);openModal(t.id,true);
+  save();
+  if(document.hidden){showNotify(t);return}
+  if(level===1){showLightReminder(t);return}
+  if($('reminderPreview').open)$('reminderPreview').close();
+  openModal(t.id,true);
+  try{if(navigator.vibrate)navigator.vibrate(LV[level].vibration)}catch(e){}
 }
 function openModal(id,reminder){
   const t=tasks.find(x=>x.id===id);if(!t)return;
   modalId=id;
-  const lv=$('modalLv'),cnt=t.escalateCount||0;
-  lv.className='modal-lv '+((LV[t.lv]||LV[1]).c||'');
-  lv.textContent=(reminder&&cnt>1&&cnt<99)?('第 '+cnt+' 次提醒 · '+(LV[t.lv]||LV[1]).n):(LV[t.lv]||LV[1]).n;
+  const level=LV[t.lv]?Number(t.lv):1,rule=LV[level],cnt=t.escalateCount||0;
+  const lv=$('modalLv');
+  lv.className='modal-lv '+rule.c+(reminder?' reminder-badge':'');
+  lv.textContent=(reminder&&cnt>1&&cnt<99)?(rule.heading+' · 第 '+cnt+' 次'):(reminder?rule.heading:rule.n);
   $('modalTitle').textContent=t.title;
   $('modalTime').textContent=fullTime(t.ts)+(isOver(t.ts)?' · 已过时间':'');
   $('modalNote').style.display=t.note?'block':'none';$('modalNote').textContent=t.note||'';
-  let hint=cnt>=99?'你已选择今天不再提醒这条':(t.lv===3?'重要任务会追着提醒，直到你处理':'提醒会在到点时自动出现');
-  if(inDnd())hint+=' · 勿扰时段内只静默记录';
+  let hint=cnt>=99?'已暂停这条任务的后续提醒':(
+    reminder&&cnt>=rule.max?'这是本次最后一条提醒':rule.preview);
+  if(inDnd())hint+=' · 勿扰时段内静默';
   $('modalHint').textContent=hint;
-  $('mKnown').textContent=cnt>=99?'已静默':'今天别再提醒';
-  $('postponeRow').classList.add('on');
+  $('mKnown').textContent=cnt>=99?'已静默':'不再提醒';
+  $('mDone').textContent=reminder?'标记完成':'去完成';
+  $('reminderDismiss').hidden=!reminder;
+  $('postponeRow').classList.toggle('on',!reminder);
   $('postponeCustom').classList.remove('on');
   buildPostponeChips();
-  $('modal').classList.toggle('mark-pulse',t.lv===3);
-  $('modalMask').classList.add('on');$('modal').classList.add('on');
-  if(navigator.vibrate)navigator.vibrate(t.lv===3?[30,60,30]:15);
+  const modal=$('modal'),mask=$('modalMask');
+  for(const panel of [modal,mask]){
+    if(reminder)panel.dataset.reminderLevel=level;
+    else delete panel.dataset.reminderLevel;
+    panel.classList.add('on');
+  }
 }
 function closeModal(){$('modalMask').classList.remove('on');$('modal').classList.remove('on');modalId=null}
 const PP_KEY='qingji_postpone_custom_v1';
@@ -5885,27 +6056,32 @@ function quietReminder(t){
   t.notified=true;t.escalateCount=1;t.lastShownAt=Date.now();
   save();toast('勿扰时段 · 已静默记下「'+t.title+'」');
 }
+function reminderCanShow(t){
+  if(document.hidden)return true;
+  if(+t.lv===1)return lightReminderId===null;
+  return modalId===null||modalId===t.id;
+}
 function checkReminders(){
   const now=Date.now();
+  const due=tasks.filter(t=>!t.done&&!t.notified&&t.ts<=now);
   if(inDnd()){
-    const due=tasks.find(t=>!t.done&&!t.notified&&t.ts<=now);
-    if(due)quietReminder(due);
+    if(due.length)quietReminder(due[0]);
     return;
   }
-  const overdue=tasks.filter(t=>!t.done&&!t.notified&&t.ts<=now-60000);
-  if(overdue.length){
+  const fresh=due.filter(t=>t.ts>now-60000&&reminderCanShow(t))
+    .sort((a,b)=>(b.lv||1)-(a.lv||1)||a.ts-b.ts)[0];
+  if(fresh){fireReminder(fresh);return}
+  const overdue=due.filter(t=>t.ts<=now-60000);
+  if(overdue.length&&!document.hidden&&modalId===null){
     overdue.forEach(t=>{t.notified=true;t.lastShownAt=now;t.escalateCount=1});
     save();openSummary(overdue);return;
   }
-  const due=tasks.find(t=>!t.done&&!t.notified&&t.ts<=now&&t.ts>now-60000);
-  if(due){fireReminder(due);return}
-  tasks.forEach(t=>{
-    if(t.done||!t.notified||!t.lastShownAt)return;
-    const lv=t.lv||1;if(lv===1)return;
-    const max=lv===2?2:4,gap=lv===2?600000:300000;
-    if((t.escalateCount||0)>=max)return;
-    if(now-t.lastShownAt>=gap&&!($('modal').classList.contains('on')&&modalId===t.id))fireReminder(t);
-  });
+  const later=tasks.filter(t=>{
+    if(t.done||!t.notified||!t.lastShownAt||!reminderCanShow(t))return false;
+    const {max,gap}=LV[t.lv]||LV[1];
+    return gap>0&&(t.escalateCount||0)<max&&now-t.lastShownAt>=gap;
+  }).sort((a,b)=>(b.lv||1)-(a.lv||1)||a.lastShownAt-b.lastShownAt)[0];
+  if(later)fireReminder(later);
 }
 /* 页面可见 / 回到前台 / 从往返缓存恢复 / 网络恢复 → 补查一次到期提醒。
    JS 定时器在后台会被冻结，所以不能只靠 60 秒轮询。 */
@@ -6567,7 +6743,8 @@ function gotoCalDay(k){
     const n=new Date();calYear=n.getFullYear();calMonth=n.getMonth();
   }
   const tab=document.querySelector('[data-tab="calendar"]');
-  if(tab)tab.click(); else renderCalendar();
+  if(tab&&!tab.classList.contains('on'))tab.click();
+  else render();
 }
 document.addEventListener('click',function(e){
   const sa=e.target.closest('[data-sub-act]');
@@ -6597,7 +6774,11 @@ document.addEventListener('click',function(e){
   const j=e.target.closest('[data-jump]');
   if(j){gotoCalDay(j.dataset.jump);return}
   const row=e.target.closest('#calDayList .hist-item');
-  if(row&&row.dataset.id){toggleDone(row.dataset.id)}
+  if(row&&row.dataset.id){
+    const id=row.dataset.id;
+    toggleDone(id,true);
+    if(e.detail===0)document.querySelector('#calDayList [data-id="'+CSS.escape(id)+'"]')?.focus();
+  }
 });
 
 function renderCalDay(){
@@ -6605,10 +6786,11 @@ function renderCalDay(){
   const dt=new Date(key+'T00:00:00');
   const list=tasks.filter(t=>dayKey(t.ts)===key).sort((a,b)=>a.ts-b.ts);
   const left=list.filter(t=>!t.done).length;
-  $('calDayTitle').textContent=(dt.getMonth()+1)+'月'+dt.getDate()+'日 · '+'日一二三四五六'[dt.getDay()]+
-    (list.length?('  ·  '+left+'/'+list.length+' 件未完成·点一行可勾选'):'');
-  $('calDayList').innerHTML=list.length?list.map(t=>'<div class="hist-item'+(t.done?' on':'')+'" data-id="'+attrEsc(t.id)+'" role="button" tabindex="0">'+
-    '<span class="hck">'+(t.done?'✓':'○')+'</span>'+esc(t.title)+'<span class="hm">'+timeStr(t.ts)+'</span></div>').join('')
+  $('calDayTitle').textContent=(dt.getMonth()+1)+'月'+dt.getDate()+'日 · 星期'+'日一二三四五六'[dt.getDay()];
+  $('calDayMeta').hidden=!list.length;
+  $('calDayMeta').textContent=left+' 件未完成 · 共 '+list.length+' 件';
+  $('calDayList').innerHTML=list.length?list.map(t=>'<button type="button" class="hist-item'+(t.done?' on':'')+'" data-id="'+attrEsc(t.id)+'" aria-pressed="'+String(!!t.done)+'">'+
+    '<span class="hck" aria-hidden="true">'+(t.done?'✓':'○')+'</span><span class="cal-task-name">'+esc(t.title)+'</span><span class="hm">'+timeStr(t.ts)+'</span></button>').join('')
     :'<div class="empty" style="padding:24px"><p>这一天还没有安排</p></div>';
 }
 function parseCssColor(str){
@@ -8331,7 +8513,6 @@ document.querySelectorAll('.tab').forEach(tab=>tab.onclick=()=>{
   activeTab=next;
   try{render()}catch(e){}       // 顶部 + 三个列表一起按焦点日重绘
   if(next==='me'){refreshNotifyStatus();renderStats();initDnd();renderAccount()}
-  if(next==='calendar')renderCalendar();
   if(next==='alerts'){try{renderHabits()}catch(e){}}
 });
 
@@ -8704,6 +8885,9 @@ $('toastUndo').onclick=()=>{
 };
 $('toastEdit').onclick=()=>{if(lastQuickId){openEdit(lastQuickId);$('toast').classList.remove('on')}};
 $('modalMask').onclick=closeModal;
+$('reminderDismiss').onclick=closeModal;
+$('lightReminderClose').onclick=dismissLightReminder;
+$('lightReminderOpen').onclick=()=>{const id=lightReminderId;dismissLightReminder();if(id)openModal(id)};
 $('mDone').onclick=()=>{if(modalId)toggleDone(modalId);closeModal()};
 $('mKnown').onclick=()=>{
   if(modalId){const t=tasks.find(x=>x.id===modalId);if(t){t.notified=true;t.escalateCount=99;save()}}
@@ -8759,11 +8943,16 @@ $('sumEach').onclick=()=>{
   toast('已从最早一条开始，其他可在列表里点铃铛处理');
 };
 $('postponeAll').onclick=postponeOverdue;
-$('demoBtn').onclick=()=>{
-  const t=tasks.filter(x=>!x.done).sort((a,b)=>a.ts-b.ts)[0];
-  if(!t){toast('还没有待办，先记一件吧');return}
-  openModal(t.id);
+$('demoBtn').onclick=()=>openReminderPreview(1);
+$('sheetReminderPreview').onclick=()=>openReminderPreview(pendingLv);
+$('closeReminderPreview').onclick=()=>$('reminderPreview').close();
+$('reminderPreview').onclose=()=>clearTimeout(previewTimer);
+$('replayReminderPreview').onclick=()=>renderReminderPreview(previewLevel);
+$('reminderPreviewLevels').onclick=e=>{
+  const button=e.target.closest('[data-preview-level]');
+  if(button)renderReminderPreview(+button.dataset.previewLevel);
 };
+$('reminderPreview').onkeydown=e=>{if(e.key==='Escape')e.stopPropagation()};
 $('notifyCard').onclick=ensureNotify;
 $('exportBtn').onclick=exportData;
 $('importBtn').onclick=()=>$('importFile').click();
@@ -8853,13 +9042,12 @@ $('voiceMic').onclick=()=>{
   voiceRestarts=0;voiceErrAt=0;
   startVoice();                                          // 必须在点击手势里同步启动，安卓才认
 };
-$('calPrev').onclick=()=>{calMonth--;if(calMonth<0){calMonth=11;calYear--}calSelected=null;renderCalendar();render()};
-$('calNext').onclick=()=>{calMonth++;if(calMonth>11){calMonth=0;calYear++}calSelected=null;renderCalendar();render()};
-$('calToday').onclick=()=>{const n=new Date();calYear=n.getFullYear();calMonth=n.getMonth();calSelected=dayKey(Date.now());renderCalendar();render()};
+$('calPrev').onclick=()=>{calMonth--;if(calMonth<0){calMonth=11;calYear--}calSelected=null;render()};
+$('calNext').onclick=()=>{calMonth++;if(calMonth>11){calMonth=0;calYear++}calSelected=null;render()};
+$('calToday').onclick=()=>{const n=new Date();calYear=n.getFullYear();calMonth=n.getMonth();calSelected=dayKey(Date.now());render()};
 $('calGrid').onclick=e=>{
   const c=e.target.closest('.cal-cell');if(!c)return;
   calSelected=c.dataset.key;
-  renderCalendar();
   render();                     // 待办 / 完成 / 提醒 三个列表都切到这一天
 };
 $('calAdd').onclick=()=>{
@@ -8892,7 +9080,7 @@ $('guideCard').onclick=()=>startGuide(true);
 $('guideEntry').onclick=()=>startGuide(true);
 function syncGuideEntry(){const el=$('guideEntry');if(!el)return;el.style.display=guideSeen()?'none':''}
 syncGuideEntry();
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(guideActive){e.preventDefault();endGuide();return}closeModal();closeSummary();closeSheet();closeAuth();closeVoice();closeEmail();closeCfg();closeLate()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(modalId){e.preventDefault();closeModal();return}if(guideActive){e.preventDefault();endGuide();return}closeModal();closeSummary();closeSheet();closeAuth();closeVoice();closeEmail();closeCfg();closeLate()}});
 
 function initDnd(){
   const opts=[];for(let h=0;h<24;h++)opts.push('<option value="'+h+'">'+pad(h)+':00</option>');
@@ -8927,7 +9115,8 @@ initVisualStyle();initTheme();initDoneFx();initFxSound();initDoneVibe();loadAcco
 if(AUTH_VISIBLE){showWelcome()}
 else{try{localStorage.setItem(WELCOME_KEY,'1')}catch(e){}}
 bootHooks();setTimeout(()=>{closeBoot();setTimeout(closeAd,260)},1900);
-setInterval(()=>{renderTop();checkReminders()},60000);
+setInterval(renderTop,60000);
+setInterval(checkReminders,15000);
 window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbConfig();renderAccount()}
   /* 【Step2】密码重置链接回跳：隐式流 token 在 hash 里，先给用户一个明确落点 */
   try{if(/type=recovery|type%3Drecovery/.test(location.hash+location.search))setTimeout(function(){openResetSheet('recovery')},600)}catch(e){}
@@ -8935,7 +9124,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261201-xb46').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261201-xb47').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -12465,23 +12654,23 @@ function execRemote(a, modelReply, userText) {
      ══════════════════════════════════════════════════════════ */
   function notifyOpts(t, extra) {
     var lv = t.lv || 1;
-    var vib = lv === 3 ? [0, 180, 90, 180, 90, 320] : lv === 2 ? [0, 140, 80, 140] : [0, 90];
+    var rule = LV[lv] || LV[1];
     var body = ft(t.ts) + ' · ' + lvName(lv) + (t.note ? '\n' + t.note : '');
     var o = {
       body: body,
       tag: 'task-' + (t.id || 'x'),
       renotify: true,
       requireInteraction: lv === 3,
-      vibrate: vib,
       icon: 'notify-icon.png',
       badge: 'notify-icon.png',
-      silent: false,
+      silent: lv === 1,
       data: { id: t.id, ts: t.ts },
       actions: [
         { action: 'done', title: '完成' },
         { action: 'later', title: '推迟 10 分钟' }
       ]
     };
+    if (rule.vibration) o.vibrate = rule.vibration;
     if (extra) Object.assign(o, extra);
     return o;
   }
@@ -12512,7 +12701,7 @@ function execRemote(a, modelReply, userText) {
     if (act === 'multi-first') { commitMulti(1); return; }
     if (act === 'multi-no') { cancelMulti(); return; }
     if (act === 'open') {
-      if (t) { try { openModal(t.id, true); } catch (e) {} }
+      if (t) { try { openModal(t.id); } catch (e) {} }
       return;
     }
     if (!t) { doToast('这条提醒已经处理过了'); return; }
@@ -12647,12 +12836,9 @@ function execRemote(a, modelReply, userText) {
         armTimer = null;
         var cur = T().filter(function (x) { return x.id === t.id; })[0];
         if (!cur || cur.done) { armNotify(); return; }
-        if (!cur.notified && cur.ts <= Date.now() + 1500) {
-          cur.notified = true;
-          cur.escalateCount = cur.escalateCount || 1;
-          cur.lastShownAt = Date.now();
-          doSave();
-          notifyNow(cur);
+        if (!cur.notified && cur.ts === armedAt && cur.ts <= Date.now()) {
+          if (inDnd()) quietReminder(cur);
+          else if (reminderCanShow(cur)) fireReminder(cur);
         }
         armNotify();
       }, Math.max(300, wait));

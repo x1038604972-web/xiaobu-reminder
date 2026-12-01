@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb46
-cache   : xiaobu-20261201-xb46
+version : xb47
+cache   : xiaobu-20261201-xb47
 built   : 2026-12-01
-note    : 适老化模式简化各页面，保留常用操作与按需展开的选项
+note    : 修复日历当天安排排版，增加三级提醒和动态预览
