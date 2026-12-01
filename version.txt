@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb51
-cache   : xiaobu-20261201-xb51
+version : xb52
+cache   : xiaobu-20261201-xb52
 built   : 2026-12-01
-note    : 在已关联家属列表显示云端头像
+note    : 将使用小步周视图和成就合并到进度页

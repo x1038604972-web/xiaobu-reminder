@@ -1246,6 +1246,14 @@ html[data-mode="dark"] .v2-hill{opacity:.22}
 
 /* ── 进度页 v2 ── */
 .v2-month{padding:18px}
+.v2-usage{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.v2-usage-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:5px 10px}
+.v2-usage-head strong{font-size:14px;color:var(--ink)}
+.v2-usage-time{font-size:12px;color:var(--ink2)}
+.v2-usage-time b{margin-left:4px;color:var(--brand-ink)}
+.v2-usage .week .day{min-width:0}
+.v2-usage .ach .badge{line-height:1.35}
+html[data-elder="on"] .v2-usage-time{font-size:14px}
 /* 进度页：本月卡与日历之间的独立插画（xb23） */
 .v2-walk{margin:14px 2px 6px;border-radius:16px;overflow:hidden;pointer-events:none;
   border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.05);line-height:0;background:var(--line2)}
@@ -4123,6 +4131,14 @@ html[data-elder="on"] :is(.family-copy,.family-status,.family-dialog label){font
             <div class="v2-mini"><b id="v2MWeek">0</b><em>本周完成</em></div>
             <div class="v2-mini"><b id="v2MHabit">0</b><em>习惯本周打卡</em></div>
           </div>
+          <section class="v2-usage" aria-labelledby="progressUsageTitle" data-elder-extra>
+            <div class="v2-usage-head">
+              <strong id="progressUsageTitle">使用小步</strong>
+              <span class="v2-usage-time">常完成时段<b id="statTime">–</b></span>
+            </div>
+            <div class="week" id="weekView"></div>
+            <div class="ach" id="achView"></div>
+          </section>
         </div>
       </div>
       <div class="v2-walk" aria-hidden="true"><img src="walk-path.jpg" alt="" decoding="async"></div>
@@ -4270,16 +4286,6 @@ html[data-elder="on"] :is(.family-copy,.family-status,.family-dialog label){font
             </div>
           </div>
         </div>
-        <div class="set-card" id="statsCard" data-elder-extra>
-          <div class="set-title">使用小步</div>
-          <div class="stats-row">
-            <div class="stat"><div class="stat-num" id="statWeek">–</div><div class="stat-lab">本周完成</div></div>
-            <div class="stat"><div class="stat-num" id="statStreak">–</div><div class="stat-lab">连着走了几天</div></div>
-            <div class="stat"><div class="stat-num" id="statTime" style="font-size:17px">–</div><div class="stat-lab">常在这时提醒</div></div>
-          </div>
-          <div class="week" id="weekView"></div>
-          <div class="ach" id="achView"></div>
-        </div>
         <button type="button" class="set-card clickable" id="familyEntry">
           <span class="set-title">家属关联</span>
           <span class="set-desc">和家属互相代添加待办</span>
@@ -4310,7 +4316,7 @@ html[data-elder="on"] :is(.family-copy,.family-status,.family-dialog label){font
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261201-xb51</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261201-xb52</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -5454,7 +5460,6 @@ function render(){
     :'<div class="empty"><p>'+(isTodayView?'今天没有要提醒的':'这天没有要提醒的')+'<br>可以安心做点别的</p></div>';
   try{renderHabits()}catch(e){}
   markClippedNotes();
-  renderStats();
   playFlip(before);
   initIosHaptics();
   try{renderHomeV2()}catch(e){}
@@ -5693,6 +5698,7 @@ function renderProgressV2(){
       }).length;
     },0);
   }catch(e){$('v2MHabit').textContent='0'}
+  renderUsageStats();
 }
 
 /* 日历格子上的真实状态：全完成=绿底，有未完成=黄点 */
@@ -5761,14 +5767,10 @@ function v2DecorateCalendar(){
   }catch(e){}
 }
 
-function renderStats(){
+function renderUsageStats(){
   const now=new Date(),weekStart=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7)).getTime();
   const today=today0();
   const hist=Array.isArray(meta.history)?meta.history:[];
-  const inWeek=hist.filter(h=>h.at>=weekStart);
-  const weekDone=tasks.filter(t=>t.done&&t.ts>=weekStart).length+tasks.reduce((a,t)=>a+(t.completedCount||0),0)+inWeek.filter(h=>h.repeat).length;
-  $('statWeek').textContent=weekDone||'–';
-  $('statStreak').textContent=(meta.streak||1);
   const buckets={早:0,午:0,晚:0};
   hist.forEach(h=>{const hr=new Date(h.at).getHours();buckets[hr<12?'早':hr<18?'午':'晚']++});
   if(!hist.length)tasks.filter(t=>t.done).forEach(t=>{const h=new Date(t.ts).getHours();buckets[h<12?'早':h<18?'午':'晚']++});
@@ -8733,7 +8735,7 @@ document.querySelectorAll('.tab').forEach(tab=>tab.onclick=()=>{
   document.querySelector('.scroll').scrollTop=0;
   activeTab=next;
   try{render()}catch(e){}       // 顶部 + 三个列表一起按焦点日重绘
-  if(next==='me'){refreshNotifyStatus();renderStats();initDnd();renderAccount()}
+  if(next==='me'){refreshNotifyStatus();initDnd();renderAccount()}
   if(next==='alerts'){try{renderHabits()}catch(e){}}
 });
 
@@ -9633,7 +9635,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261201-xb51').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261201-xb52').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
