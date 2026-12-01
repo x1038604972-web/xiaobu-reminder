@@ -3930,6 +3930,34 @@ html:root #modal[data-reminder-level="3"],.reminder-sample-card[data-reminder-le
 #sendSystemPreview:disabled{opacity:.55}
 html[data-elder="on"] :is(.system-notice p,.system-preview-settings,.system-notice-head){font-size:14px}
 @media(prefers-reduced-motion:reduce){.system-notice{animation:none}}
+
+.family-dialog{
+  position:fixed;inset:0;margin:auto;width:min(440px,calc(100% - 24px));
+  max-height:calc(100% - 28px);overflow:auto;padding:17px;
+  border:1px solid var(--line);border-radius:21px;background:var(--surface);color:var(--ink);
+}
+.family-dialog::backdrop{background:rgba(10,18,14,.48)}
+.family-head,.family-links li,.family-code-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.family-head{margin-bottom:12px}
+.family-head h2{font-size:20px}
+.family-block{display:grid;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.family-copy,.family-status{font-size:13px;color:var(--ink2);line-height:1.5}
+.family-status:not(:empty){margin-top:10px}
+.family-block label,.family-form label{font-weight:700;font-size:14px}
+.family-form{display:grid;gap:9px;padding-top:13px}
+.family-dialog input,.family-dialog select{width:100%;min-width:0;min-height:44px;padding:7px 9px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px}
+.family-dialog .mini-btn{min-height:44px}
+.family-dialog button[hidden],.family-code-row[hidden],.family-block[hidden],.family-form[hidden]{display:none}
+.family-code-row input{font-family:monospace;font-size:14px}
+.family-links,.family-notices{list-style:none}
+.family-links li{padding:6px 0}
+.family-links li strong,.family-notices li strong{overflow-wrap:anywhere}
+.family-link-buttons{display:flex;gap:5px;flex:none}
+.family-notices{display:grid;gap:8px;margin-bottom:10px}
+.family-notices li{padding:10px;border-radius:10px;background:var(--brand-soft);color:var(--brand-ink)}
+.family-notices small{display:block;margin-top:3px}
+.family-dialog .family-primary{width:100%;min-height:44px;padding:8px 11px;border-radius:10px;background:var(--brand);color:#fff;font-weight:750}
+html[data-elder="on"] :is(.family-copy,.family-status,.family-dialog label){font-size:15px}
 </style>
 </head>
 <body>
@@ -4227,6 +4255,10 @@ html[data-elder="on"] :is(.system-notice p,.system-preview-settings,.system-noti
           <div class="week" id="weekView"></div>
           <div class="ach" id="achView"></div>
         </div>
+        <button type="button" class="set-card clickable" id="familyEntry">
+          <span class="set-title">家属关联</span>
+          <span class="set-desc">和家属互相代添加待办</span>
+        </button>
         <div class="set-card" id="notifyCard">
           <div class="set-title">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
@@ -4253,7 +4285,7 @@ html[data-elder="on"] :is(.system-notice p,.system-preview-settings,.system-noti
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261201-xb48</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261201-xb49</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4357,6 +4389,46 @@ html[data-elder="on"] :is(.system-notice p,.system-preview-settings,.system-noti
     <button class="reminder-banner-action" id="lightReminderOpen" type="button">查看</button>
     <button class="reminder-dismiss" id="lightReminderClose" type="button" aria-label="关闭轻提醒">×</button>
   </div>
+  <dialog class="family-dialog" id="familyDialog" aria-labelledby="familyTitle">
+    <div class="family-head"><h2 id="familyTitle">家属关联</h2><button class="mini-btn" id="familyClose" type="button" autofocus>关闭</button></div>
+    <div class="family-block" id="familyLogin" hidden><p class="family-copy">登录云端账号后可以关联家属。</p><button class="mini-btn" id="familyLoginButton" type="button">邮箱登录</button></div>
+    <div id="familyContent" hidden>
+      <div class="family-block">
+        <p class="family-copy">关联后，双方可以互相代添加待办。邀请码 24 小时内有效，只能使用一次。</p>
+        <button class="mini-btn" id="familyCreate" type="button">生成邀请码</button>
+        <div class="family-code-row" id="familyCodeRow" hidden>
+          <input id="familyCode" readonly aria-label="我的邀请码">
+          <button class="mini-btn" id="familyCopy" type="button">复制</button>
+        </div>
+      </div>
+      <form class="family-block" id="familyAccept">
+        <label for="familyInvite">家属的邀请码</label>
+        <input id="familyInvite" type="text" placeholder="粘贴邀请码" maxlength="36" autocomplete="off" spellcheck="false" required>
+        <button class="mini-btn" type="submit">确认关联</button>
+      </form>
+      <div class="family-block">
+        <div class="family-code-row"><strong>已关联家属</strong><button type="button" class="mini-btn" id="familyRefresh">刷新</button></div>
+        <ul class="family-links" id="familyLinks"></ul>
+      </div>
+      <form class="family-form" id="familyAssign" hidden>
+        <strong id="familyAssignTitle">为家属添加待办</strong>
+        <label for="familyTaskName">待办内容</label>
+        <input id="familyTaskName" required maxlength="60" placeholder="例如 吃完饭记得散步">
+        <label for="familyTaskDue">提醒时间</label>
+        <input id="familyTaskDue" type="datetime-local" required>
+        <label for="familyTaskLevel">提醒强度</label>
+        <select id="familyTaskLevel"><option value="1">轻提醒</option><option value="2">普通</option><option value="3">重要</option></select>
+        <button class="family-primary" type="submit">添加到对方的待办</button>
+      </form>
+    </div>
+    <p class="family-status" id="familyStatus" role="status"></p>
+  </dialog>
+  <dialog class="family-dialog" id="familyNotice" aria-labelledby="familyNoticeTitle">
+    <div class="family-head"><h2 id="familyNoticeTitle">您的家庭为您添加：</h2></div>
+    <ul class="family-notices" id="familyNoticeList"></ul>
+    <button class="family-primary" id="familyNoticeOk" type="button" autofocus>知道了</button>
+  </dialog>
+
   <dialog id="reminderPreview" aria-labelledby="reminderPreviewTitle">
     <div class="reminder-preview-head">
       <h2 id="reminderPreviewTitle">提醒效果预览</h2>
@@ -6127,7 +6199,7 @@ function openSummary(list){
   $('sumList').innerHTML=list.map(t=>'<div class="sum-item">'+esc(t.title)+'<span>'+fullTime(t.ts)+' · '+(LV[t.lv]||LV[1]).n+'</span></div>').join('');
   $('sumMask').classList.add('on');$('sumModal').classList.add('on');
 }
-function closeSummary(){$('sumMask').classList.remove('on');$('sumModal').classList.remove('on')}
+function closeSummary(){$('sumMask').classList.remove('on');$('sumModal').classList.remove('on');setTimeout(syncFamilyInbox,0)}
 function quietReminder(t){
   t.notified=true;t.escalateCount=1;t.lastShownAt=Date.now();
   save();toast('勿扰时段 · 已静默记下「'+t.title+'」');
@@ -6661,6 +6733,7 @@ async function transferCloudBackup(upload){
   }
 }
 function renderAccount(){
+  resetFamilyAccess();
   const a=currentUser?accounts.find(x=>x.user===currentUser):null;
   const isCloud=a&&a.provider==='cloud';
   if(profileDraft&&(profileDraft.account!==a||(isCloud&&(!sbUser||profileDraft.client!==sb))))closeProfile();
@@ -7596,6 +7669,7 @@ function applySbUser(u){
   if(currentUser!==key)switchUser(key);
   else{render();renderAccount()}
   finishWelcome();
+  setTimeout(syncFamilyInbox,0);
 }
 /* 【Step1-C】迁移接口边界：本步骤只留空壳，不实现任何搬运。
    Step 3 实现时必须满足：用户显式点击 → 幂等写入 → 回读校验 → 失败不删本地。 */
@@ -8588,6 +8662,7 @@ document.querySelectorAll('.tab').forEach(tab=>tab.onclick=()=>{
   const next=tab.dataset.tab;
   if(next==='today'){try{applyHeroArt(true)}catch(e){}}
   if(next===activeTab)return;
+  if(next==='today')setTimeout(syncFamilyInbox,0);
   const forward=tabOrder.indexOf(next)>tabOrder.indexOf(activeTab);
   const oldView=$('view-'+activeTab),newView=$('view-'+next);
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===tab));
@@ -9038,6 +9113,205 @@ $('reminderPreviewLevels').onclick=e=>{
   if(button)renderReminderPreview(+button.dataset.previewLevel);
 };
 $('reminderPreview').onkeydown=e=>{if(e.key==='Escape')e.stopPropagation()};
+let familyLinks=[],familyLinkId=null,familyContextId=null,familyBusy=false,familyInboxRequest=null,familyInboxUnavailable=null;
+let familyAssignment=null,familyNoticeIds=[];
+function familyContext(){
+  return sb&&sbUser&&currentUser==='cloud:'+sbUser.id?{client:sb,id:sbUser.id}:null;
+}
+function familyIsCurrent(context){
+  const current=familyContext();
+  return !!current&&current.client===context.client&&current.id===context.id;
+}
+function resetFamilyAccess(){
+  const id=familyContext()?.id||null;
+  if(id===familyContextId)return;
+  familyContextId=id;
+  familyLinks=[];familyLinkId=null;familyAssignment=null;familyNoticeIds=[];
+  $('familyCode').value='';$('familyCodeRow').hidden=true;
+  $('familyInvite').value='';$('familyAssign').hidden=true;
+  for(const el of [$('familyDialog'),$('familyNotice')])if(el.open)el.close();
+}
+function familyMessage(error){
+  const message=error?.message||'';
+  if(error?.code==='PGRST202')return '家属关联服务尚未启用。';
+  if(message.includes('family_invalid_code'))return '邀请码无效、已使用或已过期。';
+  if(message.includes('family_own_code'))return '请填写家属的邀请码。';
+  if(message.includes('family_link_unavailable'))return '关联已解除，请刷新家属列表。';
+  if(message.includes('family_invalid_task'))return '请填写待办内容，并选择合适的未来提醒时间。';
+  return '操作没有完成，请检查网络后重试。';
+}
+async function familyRpc(context,name,args){
+  const result=await context.client.rpc(name,args);
+  if(result.error)throw result.error;
+  return result.data;
+}
+function renderFamilyLinks(){
+  const list=$('familyLinks');
+  list.innerHTML=familyLinks.map(member=>'<li><strong>'+esc(member.display_name)+'</strong><span class="family-link-buttons">'+
+    '<button type="button" class="mini-btn" data-family-action="assign" data-family-id="'+attrEsc(member.link_id)+'">代添加</button>'+
+    '<button type="button" class="mini-btn" data-family-action="unlink" data-family-id="'+attrEsc(member.link_id)+'">解除</button></span></li>').join('')
+    || '<li class="family-copy">还没有关联家属</li>';
+  if(familyLinkId&&!familyLinks.some(member=>member.link_id===familyLinkId)){
+    familyLinkId=null;familyAssignment=null;$('familyAssign').hidden=true;
+  }
+}
+async function loadFamilyLinks(context){
+  const data=await familyRpc(context,'family_list');
+  if(!familyIsCurrent(context))return;
+  familyLinks=Array.isArray(data)?data:[];
+  renderFamilyLinks();
+}
+async function runFamilyAction(action){
+  const context=familyContext();
+  if(!context||familyBusy)return;
+  familyBusy=true;
+  const status=$('familyStatus');
+  status.textContent='处理中…';
+  try{
+    const message=await action(context);
+    if(familyIsCurrent(context))status.textContent=message||'';
+  }catch(error){
+    if(familyIsCurrent(context))status.textContent=familyMessage(error);
+  }finally{familyBusy=false}
+}
+function openFamilyDialog(){
+  const context=familyContext();
+  $('familyLogin').hidden=!!context;
+  $('familyContent').hidden=!context;
+  $('familyStatus').textContent='';
+  $('familyDialog').showModal();
+  if(context)runFamilyAction(loadFamilyLinks);
+}
+function startFamilyTask(member){
+  familyLinkId=member.link_id;
+  familyAssignment=null;
+  $('familyAssignTitle').textContent='为「'+member.display_name+'」添加待办';
+  $('familyAssign').hidden=false;
+  $('familyAssign').reset();
+  const next=Date.now()+60*60000;
+  $('familyTaskDue').value=dayKey(next)+'T'+timeStr(next);
+  $('familyTaskName').focus();
+}
+function familyNoticeBlocked(){
+  return document.hidden||!$('view-today').classList.contains('on')||
+    !!document.querySelector('dialog[open], .sheet.on, .xb.on, .voice-panel.on, .modal.on, .welcome.on');
+}
+function showFamilyNotice(){
+  const notices=Array.isArray(meta.familyNotice)?meta.familyNotice:[];
+  if(!notices.length||familyNoticeBlocked())return;
+  familyNoticeIds=notices.map(item=>item.id);
+  $('familyNoticeList').innerHTML=notices.map(item=>'<li><strong>'+esc(item.title)+'</strong><small>'+
+    esc(item.sender)+' · '+esc(fullTime(item.ts))+'</small></li>').join('');
+  $('familyNotice').showModal();
+}
+async function acknowledgeFamilyNotice(){
+  const context=familyContext();
+  if(!context||!familyNoticeIds.length)return;
+  const ids=familyNoticeIds;
+  const oldNotice=meta.familyNotice;
+  meta.familyNotice=oldNotice.filter(item=>!ids.includes(item.id));
+  if(!saveCurrent()){meta.familyNotice=oldNotice;return}
+  familyNoticeIds=[];$('familyNotice').close();
+  try{await familyRpc(context,'family_seen',{p_ids:ids})}catch(e){}
+  finally{if(familyIsCurrent(context))syncFamilyInbox()}
+}
+async function syncFamilyInbox(){
+  const context=familyContext();
+  if(!context||document.hidden||!$('view-today').classList.contains('on'))return;
+  showFamilyNotice();
+  if(familyInboxUnavailable===context.client||familyInboxRequest?.id===context.id)return;
+  familyInboxRequest=context;
+  try{
+    const rows=await familyRpc(context,'family_pending');
+    if(!familyIsCurrent(context)||!Array.isArray(rows)||!rows.length)return;
+    const notices=Array.isArray(meta.familyNotice)?meta.familyNotice:[];
+    const received=new Set(Array.isArray(meta.familyReceived)?meta.familyReceived:[]);
+    const existing=new Set(tasks.map(t=>t.id)),newTasks=[],newNotices=[],retrySeen=[];
+    for(const row of rows){
+      if(!/^[0-9a-f-]{36}$/i.test(row.delivery_id||''))continue;
+      if(received.has(row.delivery_id)){
+        if(!notices.some(item=>item.id===row.delivery_id))retrySeen.push(row.delivery_id);
+        continue;
+      }
+      if(tasks.length+newTasks.length>=DLIMIT.tasks)break;
+      const task=sanitizeTask({id:'family-'+row.delivery_id,title:row.title,ts:Date.parse(row.due_at),lv:row.level,created:Date.parse(row.created_at)});
+      if(!task)continue;
+      if(!existing.has(task.id))newTasks.push(task);
+      received.add(row.delivery_id);
+      newNotices.push({id:row.delivery_id,title:task.title,sender:row.sender_name||'小步家人',ts:task.ts});
+    }
+    if(!familyIsCurrent(context))return;
+    if(newNotices.length){
+      const oldTasks=tasks,oldMeta=meta;
+      tasks=newTasks.concat(tasks);
+      meta=Object.assign({},meta,{familyReceived:[...received].slice(-DLIMIT.tasks),familyNotice:notices.concat(newNotices)});
+      if(saveCurrent()){render();showFamilyNotice()}
+      else{tasks=oldTasks;meta=oldMeta}
+    }
+    if(retrySeen.length)await familyRpc(context,'family_seen',{p_ids:retrySeen});
+  }catch(error){
+    if(error?.code==='PGRST202')familyInboxUnavailable=context.client;
+  }finally{if(familyInboxRequest===context)familyInboxRequest=null}
+}
+$('familyEntry').onclick=openFamilyDialog;
+$('familyClose').onclick=()=>$('familyDialog').close();
+$('familyRefresh').onclick=()=>runFamilyAction(loadFamilyLinks);
+$('familyLoginButton').onclick=()=>{$('familyDialog').close();openEmail('login')};
+$('familyCreate').onclick=()=>runFamilyAction(async context=>{
+  const code=await familyRpc(context,'family_create_invite');
+  if(!familyIsCurrent(context))return;
+  $('familyCode').value=code;$('familyCodeRow').hidden=false;
+  return '将邀请码发给想关联的家属。';
+});
+$('familyCopy').onclick=async()=>{
+  const field=$('familyCode');
+  field.focus();field.select();
+  try{await navigator.clipboard.writeText(field.value);$('familyStatus').textContent='邀请码已复制。'}
+  catch(e){$('familyStatus').textContent='邀请码已选中，可以手动复制。'}
+};
+$('familyAccept').onsubmit=event=>{
+  event.preventDefault();
+  runFamilyAction(async context=>{
+    const code=$('familyInvite').value.trim().replace(/-/g,'');
+    await familyRpc(context,'family_accept_invite',{p_code:code});
+    if(!familyIsCurrent(context))return;
+    $('familyInvite').value='';
+    await loadFamilyLinks(context);
+    return '已建立家属关系。';
+  });
+};
+$('familyLinks').onclick=event=>{
+  const button=event.target.closest('[data-family-action]');
+  const member=button&&familyLinks.find(item=>item.link_id===button.dataset.familyId);
+  if(!member||familyBusy)return;
+  if(button.dataset.familyAction==='assign'){startFamilyTask(member);return}
+  if(!confirm('解除与「'+member.display_name+'」的家属关系？'))return;
+  runFamilyAction(async context=>{
+    await familyRpc(context,'family_unlink',{p_link:member.link_id});
+    await loadFamilyLinks(context);
+    return '已解除家属关系。';
+  });
+};
+$('familyAssign').onsubmit=event=>{
+  event.preventDefault();
+  runFamilyAction(async context=>{
+    const ts=parseLocalDT($('familyTaskDue').value),title=$('familyTaskName').value.trim(),level=Number($('familyTaskLevel').value);
+    if(!familyLinkId||!title||!Number.isFinite(ts)||ts<=Date.now())return '请填写待办内容，并选择未来的提醒时间。';
+    const fingerprint=JSON.stringify([familyLinkId,title,ts,level]);
+    if(familyAssignment?.fingerprint!==fingerprint)familyAssignment={fingerprint,id:crypto.randomUUID()};
+    await familyRpc(context,'family_assign',{p_link:familyLinkId,p_id:familyAssignment.id,p_title:title,p_due_at:new Date(ts).toISOString(),p_level:level});
+    if(!familyIsCurrent(context))return;
+    familyAssignment=null;familyLinkId=null;$('familyAssign').hidden=true;
+    return '已发送。对方打开首页时会看到提示。';
+  });
+};
+$('familyNoticeOk').onclick=acknowledgeFamilyNotice;
+$('familyDialog').onkeydown=e=>{if(e.key==='Escape')e.stopPropagation()};
+$('familyNotice').onkeydown=e=>{if(e.key==='Escape')e.stopPropagation()};
+$('familyNotice').oncancel=e=>{e.preventDefault();acknowledgeFamilyNotice()};
+window.addEventListener('focus',syncFamilyInbox);
+document.addEventListener('visibilitychange',syncFamilyInbox);
+setInterval(syncFamilyInbox,20000);
 $('notifyTest').onclick=()=>openReminderPreview(1,'system');
 $('notifyEnable').onclick=()=>ensureNotify();
 $('sendSystemPreview').onclick=sendSystemPreview;
@@ -9211,7 +9485,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261201-xb48').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261201-xb49').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}

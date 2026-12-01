@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb48
-cache   : xiaobu-20261201-xb48
+version : xb49
+cache   : xiaobu-20261201-xb49
 built   : 2026-12-01
-note    : 增加三级系统通知预览和单级实机测试入口
+note    : 增加家属关联、代添加待办和首页提示
