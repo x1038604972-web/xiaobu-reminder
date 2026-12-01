@@ -3991,6 +3991,32 @@ html[data-elder="on"] :is(.family-copy,.family-status,.family-dialog label){font
   .demo-mask .demo-practice{min-height:0}
   .demo-mask .demo-title{font-size:22px}
 }
+
+:root{
+  --family-accent:#7b53aa;--family-edge:#c0a8e2;--family-bg:#f1e7fc;
+  --family-glass:linear-gradient(135deg,#f9f3ff,#eee1fa 72%,#e6d4f6);
+  --family-label:#e6d7f7;--family-ink:#58377e;--family-important-bg:#fae1e5;--family-important-ink:#8d263c;
+}
+html[data-mode="dark"]{
+  --family-accent:#bb9be4;--family-edge:#735691;--family-bg:#30203f;
+  --family-glass:linear-gradient(135deg,#3c2a51,#2d203d 70%,#281b38);
+  --family-label:#49335f;--family-ink:#eadbff;--family-important-bg:#543041;--family-important-ink:#ffd1db;
+}
+html:root :is(.card,.v2-task,.xb-card).family-task,
+html:root #calDayList .family-task{
+  background:var(--family-glass)!important;border:1px solid var(--family-edge);
+}
+html:root .card.family-task{border-left:3px solid var(--family-accent);box-shadow:0 4px 17px var(--liquid-shadow)}
+html[data-elder="on"]:root :is(.card,.v2-task,.xb-card).family-task,
+html[data-elder="on"]:root #calDayList .family-task{background:var(--family-bg)!important}
+.family-source{
+  display:inline-block;max-width:100%;padding:3px 7px;border-radius:7px;background:var(--family-label);
+  color:var(--family-ink);font-size:11px;font-weight:750;line-height:1.35;overflow-wrap:anywhere;
+}
+.card.family-task .meta .lv3,.v2-task.family-task .mt .hi{background:var(--family-important-bg);color:var(--family-important-ink)}
+#calDayList .family-task{margin-block:4px;padding-inline:7px}
+.cal-task-name .family-source{margin-top:4px;display:table}
+html[data-elder="on"] .family-source{font-size:13px}
 </style>
 </head>
 <body>
@@ -4082,10 +4108,6 @@ html[data-elder="on"] :is(.family-copy,.family-status,.family-dialog label){font
           <button class="v2-stat" data-v2filter="doing"><span class="v2-ic clock"></span><b id="v2Doing">0</b><em>进行中</em></button>
           <button class="v2-stat" data-v2filter="todo"><span class="v2-ic circle"></span><b id="v2Todo">0</b><em>待办</em></button>
         </div>
-        <div class="v2-card v2-cats" data-elder-extra>
-          <div class="v2-sec-head"><span>分类</span><span id="v2CatsTotal"></span></div>
-          <div id="v2Cats"></div>
-        </div>
       </div>
       <div class="sec" id="termSec" style="display:none">
         <div class="sec-head"><span class="sec-title">终 焉 时 刻</span><span class="sec-count" id="termCount"></span></div>
@@ -4166,6 +4188,10 @@ html[data-elder="on"] :is(.family-copy,.family-status,.family-dialog label){font
           <button class="v2-chip" data-v2f="todo">待办</button>
           <button class="v2-chip" data-v2f="doing">进行中</button>
           <button class="v2-chip" data-v2f="done">已完成</button>
+        </div>
+        <div class="v2-card v2-cats" data-elder-extra>
+          <div class="v2-sec-head"><span>分类</span><span id="v2CatsTotal"></span></div>
+          <div id="v2Cats"></div>
         </div>
         <div id="v2Groups"></div>
       </div>
@@ -4316,7 +4342,7 @@ html[data-elder="on"] :is(.family-copy,.family-status,.family-dialog label){font
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261201-xb53</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261201-xb54</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4904,6 +4930,21 @@ function validateTask(raw){
   if(raw.weekMask!=null&&!(Number(raw.weekMask)>=0&&Number(raw.weekMask)<=127))errors.push('重复规则越界');
   return {ok:errors.length===0,errors};
 }
+const FAMILY_DELIVERY_ID=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+function familySourceId(task){
+  const id=task.familyDeliveryId||(typeof task.id==='string'&&task.id.startsWith('family-')?task.id.slice(7):'');
+  return typeof id==='string'&&FAMILY_DELIVERY_ID.test(id)?id:'';
+}
+function safeFamilyName(name){
+  return typeof name==='string'?Array.from(name.trim()).slice(0,24).join(''):'';
+}
+function familySourceTag(task){
+  const id=familySourceId(task);
+  if(!id)return '';
+  const notice=Array.isArray(meta.familyNotice)?meta.familyNotice.find(item=>item.id===id):null;
+  const name=safeFamilyName(task.familySender||notice?.sender);
+  return '<span class="family-source">家庭组 · '+esc(name||'家属添加')+'</span>';
+}
 function sanitizeTask(raw,idx){
   const chk=validateTask(raw);
   if(chk.errors.indexOf('不是对象')>=0||chk.errors.indexOf('标题为空')>=0)return null;
@@ -4931,6 +4972,7 @@ function sanitizeTask(raw,idx){
   });
   return {
     id:isValidId(raw.id)?raw.id:'',
+    ...(familySourceId(raw)?{familyDeliveryId:familySourceId(raw),familySender:safeFamilyName(raw.familySender)}:{}),
     title:title,
     ts:ts,
     lv:lv,
@@ -5319,6 +5361,7 @@ function cardHTML(t,opts){
     :'<button class="check ios-host" data-act="check" aria-label="完成"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFBF2" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>'+iosTickHTML()+'</button>';
   const cls=['card','content-auto'];
   if(t.done)cls.push('done');
+  if(familySourceId(t))cls.push('family-task');
   if(sel)cls.push('sel');
   if(opts.next&&!t.done&&!over)cls.push('next-card');
   if(terminus)cls.push('terminus');
@@ -5331,7 +5374,7 @@ function cardHTML(t,opts){
       ? '<span class="tag terminus-tag">✦ 终焉</span><span class="terminus-when">公元 '+terminusYear(t.ts)+' 年 · 距今 10000 年</span>'+
         '<span class="terminus-days">第 '+Math.max(1,Math.floor((Date.now()-(t.created||Date.now()))/86400000)+1)+' 天</span>'
       : '<span class="tag'+(over?' over':'')+'" data-act="'+(over?'postpone-one':'noop')+'">'+(over?'已过 · ':'')+fullTime(t.ts)+'</span>'+rep+unhandled+cd)+
-    '<span class="tag '+(LV[t.lv]||LV[1]).c+'">'+(LV[t.lv]||LV[1]).n+'</span></div>'+
+    '<span class="tag '+(LV[t.lv]||LV[1]).c+'">'+(LV[t.lv]||LV[1]).n+'</span>'+familySourceTag(t)+'</div>'+
     ((t.subs&&t.subs.length)
       ? (function(){
           const doneN=t.subs.filter(function(s){return s.done}).length;
@@ -5599,8 +5642,10 @@ function renderHomeV2(){
   const LVROWS=[{lv:3,n:'重要',c:'var(--red)',bg:'var(--red-soft)',i:'!'},
                 {lv:2,n:'普通',c:'var(--violet)',bg:'var(--violet-soft)',i:'•'},
                 {lv:1,n:'轻提醒',c:'var(--brand)',bg:'var(--brand-soft)',i:'○'}];
+  const familyToday=todayList.filter(familySourceId);
+  if(familyToday.length)rows.push({n:'家庭组',total:familyToday.length,done:familyToday.filter(t=>t.done).length,c:'var(--family-accent)',bg:'var(--family-label)',i:'◇'});
   LVROWS.forEach(function(g){
-    const arr=todayList.filter(t=>t.lv===g.lv);
+    const arr=todayList.filter(t=>!familySourceId(t)&&t.lv===g.lv);
     if(!arr.length)return;
     rows.push({n:g.n,total:arr.length,done:arr.filter(t=>t.done).length,c:g.c,bg:g.bg,i:g.i});
   });
@@ -5638,9 +5683,10 @@ function renderTasksV2(){
   });
   const groups=[
     {k:'t',n:'终焉时刻',c:'var(--amber)',test:function(t){return t.special==='terminus'}},
-    {k:'3',n:'重要',c:'var(--red)',test:function(t){return t.special!=='terminus'&&t.lv===3}},
-    {k:'2',n:'普通',c:'var(--violet)',test:function(t){return t.special!=='terminus'&&t.lv===2}},
-    {k:'1',n:'轻提醒',c:'var(--brand)',test:function(t){return t.special!=='terminus'&&(t.lv===1||!t.lv)}}
+    {k:'family',n:'家庭组',c:'var(--family-accent)',test:function(t){return t.special!=='terminus'&&familySourceId(t)}},
+    {k:'3',n:'重要',c:'var(--red)',test:function(t){return t.special!=='terminus'&&!familySourceId(t)&&t.lv===3}},
+    {k:'2',n:'普通',c:'var(--violet)',test:function(t){return t.special!=='terminus'&&!familySourceId(t)&&t.lv===2}},
+    {k:'1',n:'轻提醒',c:'var(--brand)',test:function(t){return t.special!=='terminus'&&!familySourceId(t)&&(t.lv===1||!t.lv)}}
   ];
   const html=groups.map(function(g){
     const arr=shown.filter(g.test);
@@ -5652,9 +5698,9 @@ function renderTasksV2(){
       const lvCls=t.lv===3?'hi':(t.lv===2?'mid':'low');
       const when=t.special==='terminus'?('公元 '+terminusYear(t.ts)+' 年'):fullTime(t.ts);
       const extra=(kind==='doing'?'<i class="hi">已过时间</i>':'');
-      return '<div class="v2-task" data-v2id="'+attrEsc(t.id)+'" data-v2state="'+kind+'">'+ring+
+      return '<div class="v2-task'+(familySourceId(t)?' family-task':'')+'" data-v2id="'+attrEsc(t.id)+'" data-v2state="'+kind+'">'+ring+
         '<div class="main"><div class="tt">'+esc(t.title)+'</div>'+
-        '<div class="mt"><i>'+esc(when)+'</i><i class="'+lvCls+'">'+lvName+'</i>'+(t.subs&&t.subs.length?('<i>子任务 '+(t.subs.filter(function(x){return x.done}).length)+'/'+t.subs.length+'</i>'):'')+extra+'</div>'+
+        '<div class="mt"><i>'+esc(when)+'</i><i class="'+lvCls+'">'+lvName+'</i>'+(t.subs&&t.subs.length?('<i>子任务 '+(t.subs.filter(function(x){return x.done}).length)+'/'+t.subs.length+'</i>'):'')+extra+familySourceTag(t)+'</div>'+
         '</div></div>';
     }).join('');
     return '<div class="v2-group" data-v2group="'+g.k+'">'+
@@ -7004,8 +7050,8 @@ function renderCalDay(){
   $('calDayTitle').textContent=(dt.getMonth()+1)+'月'+dt.getDate()+'日 · 星期'+'日一二三四五六'[dt.getDay()];
   $('calDayMeta').hidden=!list.length;
   $('calDayMeta').textContent=left+' 件未完成 · 共 '+list.length+' 件';
-  $('calDayList').innerHTML=list.length?list.map(t=>'<button type="button" class="hist-item'+(t.done?' on':'')+'" data-id="'+attrEsc(t.id)+'" aria-pressed="'+String(!!t.done)+'">'+
-    '<span class="hck" aria-hidden="true">'+(t.done?'✓':'○')+'</span><span class="cal-task-name">'+esc(t.title)+'</span><span class="hm">'+timeStr(t.ts)+'</span></button>').join('')
+  $('calDayList').innerHTML=list.length?list.map(t=>'<button type="button" class="hist-item'+(t.done?' on':'')+(familySourceId(t)?' family-task':'')+'" data-id="'+attrEsc(t.id)+'" aria-pressed="'+String(!!t.done)+'">'+
+    '<span class="hck" aria-hidden="true">'+(t.done?'✓':'○')+'</span><span class="cal-task-name">'+esc(t.title)+familySourceTag(t)+'</span><span class="hm">'+timeStr(t.ts)+'</span></button>').join('')
     :'<div class="empty" style="padding:24px"><p>这一天还没有安排</p></div>';
 }
 function parseCssColor(str){
@@ -9210,6 +9256,10 @@ async function familyRpc(context,name,args){
   if(result.error)throw result.error;
   return result.data;
 }
+function assignFamilyTask(context,link,id,title,ts,level){
+  if(!familyIsCurrent(context))throw new Error('family_login_required');
+  return familyRpc(context,'family_assign',{p_link:link,p_id:id,p_title:title,p_due_at:new Date(ts).toISOString(),p_level:level});
+}
 function renderFamilyLinks(){
   const list=$('familyLinks');
   list.innerHTML=familyLinks.map(member=>'<li><span class="family-member"><span class="acc-avatar family-avatar" aria-hidden="true"></span><strong>'+esc(member.display_name)+'</strong></span><span class="family-link-buttons">'+
@@ -9357,6 +9407,31 @@ async function acknowledgeFamilyNotice(){
   try{await familyRpc(context,'family_seen',{p_ids:ids})}catch(e){}
   finally{if(familyIsCurrent(context))syncFamilyInbox()}
 }
+let familySourceLookup=null;
+async function fillFamilySources(context){
+  if(!familySourceLookup||familySourceLookup.id!==context.id||familySourceLookup.client!==context.client){
+    familySourceLookup={id:context.id,client:context.client,checked:new Set(),unavailable:false};
+  }
+  const lookup=familySourceLookup;
+  const missing=tasks.filter(t=>!t.familySender&&familySourceId(t));
+  const notices=Array.isArray(meta.familyNotice)?meta.familyNotice:[];
+  const names=new Map(notices.map(item=>[item.id,safeFamilyName(item.sender)]));
+  const ids=[...new Set(missing.map(familySourceId))].filter(id=>!names.has(id)&&!lookup.checked.has(id)).slice(0,100);
+  if(ids.length&&!lookup.unavailable){
+    try{
+      const rows=await familyRpc(context,'family_delivery_sources',{p_ids:ids});
+      if(!familyIsCurrent(context))return;
+      ids.forEach(id=>lookup.checked.add(id));
+      for(const row of Array.isArray(rows)?rows:[])names.set(row.delivery_id,safeFamilyName(row.sender_name));
+    }catch(error){if(error?.code==='PGRST202')lookup.unavailable=true}
+  }
+  if(!familyIsCurrent(context)||!names.size)return;
+  const patched=tasks.filter(task=>!task.familySender&&names.get(familySourceId(task)));
+  if(!patched.length)return;
+  patched.forEach(task=>{task.familySender=names.get(familySourceId(task))});
+  if(saveCurrent())render();
+  else patched.forEach(task=>delete task.familySender);
+}
 async function syncFamilyInbox(){
   const context=familyContext();
   if(!context||document.hidden||!$('view-today').classList.contains('on'))return;
@@ -9376,7 +9451,7 @@ async function syncFamilyInbox(){
         continue;
       }
       if(tasks.length+newTasks.length>=DLIMIT.tasks)break;
-      const task=sanitizeTask({id:'family-'+row.delivery_id,title:row.title,ts:Date.parse(row.due_at),lv:row.level,created:Date.parse(row.created_at)});
+      const task=sanitizeTask({id:'family-'+row.delivery_id,familySender:row.sender_name,title:row.title,ts:Date.parse(row.due_at),lv:row.level,created:Date.parse(row.created_at)});
       if(!task)continue;
       if(!existing.has(task.id))newTasks.push(task);
       received.add(row.delivery_id);
@@ -9393,7 +9468,10 @@ async function syncFamilyInbox(){
     if(retrySeen.length)await familyRpc(context,'family_seen',{p_ids:retrySeen});
   }catch(error){
     if(error?.code==='PGRST202')familyInboxUnavailable=context.client;
-  }finally{if(familyInboxRequest===context)familyInboxRequest=null}
+  }finally{
+    try{if(familyIsCurrent(context))await fillFamilySources(context)}
+    finally{if(familyInboxRequest===context)familyInboxRequest=null}
+  }
 }
 $('familyEntry').onclick=openFamilyDialog;
 $('familyClose').onclick=()=>$('familyDialog').close();
@@ -9449,7 +9527,7 @@ $('familyAssign').onsubmit=event=>{
     if(!familyLinkId||!title||!Number.isFinite(ts)||ts<=Date.now())return '请填写待办内容，并选择未来的提醒时间。';
     const fingerprint=JSON.stringify([familyLinkId,title,ts,level]);
     if(familyAssignment?.fingerprint!==fingerprint)familyAssignment={fingerprint,id:crypto.randomUUID()};
-    await familyRpc(context,'family_assign',{p_link:familyLinkId,p_id:familyAssignment.id,p_title:title,p_due_at:new Date(ts).toISOString(),p_level:level});
+    await assignFamilyTask(context,familyLinkId,familyAssignment.id,title,ts,level);
     if(!familyIsCurrent(context))return;
     familyAssignment=null;familyLinkId=null;$('familyAssign').hidden=true;
     return '已发送。对方打开首页时会看到提示。';
@@ -9635,7 +9713,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261201-xb53').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261201-xb54').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -10415,7 +10493,7 @@ try{
     return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
   }
   function saveState() {
-    try { localStorage.setItem(KEY, JSON.stringify({ msgs: S.msgs.slice(-MAXMSG), at: Date.now(), day: todayStamp() })); } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify({ msgs: S.msgs.filter(m=>!m.familyPrivate).slice(-MAXMSG), at: Date.now(), day: todayStamp() })); } catch (e) {}
   }
   function saveAI() {
     try {
@@ -10507,6 +10585,16 @@ try{
       var b = e.target.closest('.xb-chip');
       if (!b) return;
       var q = b.dataset.q || b.textContent;
+      if (q === '__family_open__') {
+        close();document.querySelector('[data-tab="me"]')?.click();openFamilyDialog();return;
+      }
+      if (q.startsWith('__family_member__:')) {
+        const draft=familyChatDraft;
+        const member=draft?.members[Number(q.split(':')[1])];
+        if(!draft||!member||!familyIsCurrent(draft.context))return;
+        draft.member=member;
+        showFamilyChatStep(draft);return;
+      }
       if (q === '__alerts__') {                 // 关面板，跳到「提醒」页
         try { close(); } catch (err) {}
         try {
@@ -10521,7 +10609,7 @@ try{
     X$('xbSetBtn').addEventListener('click', function () { X$('xbSet').classList.add('on'); fillSetForm(); });
     X$('xbSetBack').addEventListener('click', function () { X$('xbSet').classList.remove('on'); });
     X$('xbClear').addEventListener('click', function () {
-      S.msgs = []; S.pending = null; saveState();
+      S.msgs = []; S.pending = null; familyChatDraft=null; saveState();
       X$('xbSet').classList.remove('on');
       greet(true);
     });
@@ -10725,7 +10813,7 @@ try{
   function render() {
     var body = X$('xbBody'); if (!body) return;
     var html = '';
-    S.msgs.forEach(function (m) { html += msgHTML(m); });
+    S.msgs.forEach(function (m) { if(!m.familyPrivate||m.familyOwner===currentUser)html += msgHTML(m); });
     body.innerHTML = html;
     renderChips();
     // 等 chips 布局完成后再贴底，避免长消息被快捷短语挡住
@@ -10755,9 +10843,10 @@ try{
       return '<button class="' + (a.p ? 'p' : '') + '" data-xb-act="' + a.k + '"' +
         (c.id ? ' data-id="' + esc(c.id) + '"' : '') + '>' + esc(a.t) + '</button>';
     }).join('');
-    return '<div class="xb-card">' +
+    return '<div class="xb-card'+(c.family?' family-task':'')+'">' +
       '<div class="xb-card-h"><span class="k">' + esc(c.k || '·') + '</span>' +
       '<span class="xb-card-t">' + esc(c.title) + '</span></div>' +
+      (c.family?'<span class="family-source">家庭组 · 发给'+esc(c.recipient)+'</span>':'')+
       (c.meta ? '<div class="xb-card-m">' + esc(c.meta) + '</div>' : '') +
       (acts ? '<div class="xb-card-b">' + acts + '</div>' : '') +
       '</div>';
@@ -10787,14 +10876,15 @@ try{
     body.scrollTop = body.scrollHeight;
   }
 
-  function push(role, text, card) {
-    S.msgs.push({ r: role, t: text, card: card || null });
+  function push(role, text, card, familyPrivate=false) {
+    S.msgs.push({ r: role, t: text, card: card || null, ...(familyPrivate?{familyPrivate:true,familyOwner:currentUser}:{}) });
     if (S.msgs.length > MAXMSG) S.msgs = S.msgs.slice(-MAXMSG);
     saveState();
     render();
   }
-  function me(text) { push('u', text); }
-  function say(text, card, chips) {
+  function me(text,familyPrivate) { push('u', text,null,familyPrivate); }
+  function sayFamily(text,card,chips){return say(text,card,chips,true)}
+  function say(text, card, chips, familyPrivate=false) {
     typing(false);
     S.busy = false;
     try {
@@ -10804,7 +10894,7 @@ try{
       }
       if (prev && text && prev === text && !card) text = text + '\n（嗯，这话我刚才说过——但我还在。）';
     } catch (e) {}
-    push('b', text, card);
+    push('b', text, card, familyPrivate);
     if (chips) setChips(chips);
     return text;
   }
@@ -10822,6 +10912,7 @@ try{
   }
 
   function open() {
+    if(familyChatOwner!==currentUser){familyChatOwner=currentUser;familyChatDraft=null;setChips([])}
     boot();
     X$('xbMask').classList.add('on');
     X$('xb').classList.add('on');
@@ -10841,9 +10932,10 @@ try{
   function send() {
     var inp = X$('xbText');
     var text = (inp.value || '').trim();
-    if (!text || S.busy) return;
+    if (!text || S.busy || familyChatBusy) return;
     inp.value = '';
-    me(text);
+    const familyIntent=familyChatIntent(text);
+    me(text,!!familyChatDraft||familyIntent.request||familyIntent.management);
     setChips([]);
     typing(true);
     S.busy = true;
@@ -11228,8 +11320,170 @@ try{
     };
   }
 
+
+  var familyChatDraft=null,familyChatBusy=false,familyChatOwner;
+  var FAMILY_WORD=/(家庭(?:组|成员)|家属|家人)/;
+  var FAMILY_RECIPIENT=/^(?:(?:请|麻烦|帮我|帮忙)\s*)?(?:给|为|替)(?:我的?)?\s*(.{1,24}?)(?=\s*(?:设置|添加|创建|安排|新建|设|加|定)(?:一[个条件])?(?:重要|普通|轻)?(?:提醒|待办))/;
+  var FAMILY_PERSON=/^(?:(?:请|麻烦|帮我|帮忙)\s*)?(?:提醒|叫|让|通知)\s*(爸爸|妈妈|爸妈|爷爷|奶奶|外公|外婆|哥哥|姐姐|弟弟|妹妹|老公|老婆|家属|家人)(?=今天|今日|今晚|明天|明早|明晚|后天|下午|上午|晚上|凌晨|星期|周|\d|[一二两三四五六七八九十]+点)/;
+
+  function familyChatIntent(text) {
+    const raw=text.trim(),compact=raw.replace(/\s/g,'');
+    const management=/^(?:我想|帮我|请)?(?:打开|查看|看看|进入|管理|关联|添加|邀请|解除|取消关联)?(?:我的)?(?:家属关联|家属名单|家庭组|家庭组成员|家属列表|家人)(?:有哪些|有谁|列表|成员|设置|邀请码|吗|[？?。！!]*)$/.test(compact);
+    const personal=/^(?:(?:请|麻烦|帮我)\s*)?提醒我/.test(raw);
+    const target=raw.match(FAMILY_RECIPIENT)?.[1]?.trim()||raw.match(FAMILY_PERSON)?.[1]||'';
+    const request=!personal&&(!!target||(FAMILY_WORD.test(raw)&&/(提醒|待办|叫(?:他|她|对方)|代添)/.test(raw)));
+    return {raw,compact,management,personal,target,request};
+  }
+
+  function familyChatRoute(text) {
+    const {raw,compact,management,personal,target,request}=familyChatIntent(text);
+    if(management){
+      familyChatDraft=null;
+      sayFamily('在家属关联里可以查看成员、邀请或解除关联。',null,[{t:'打开家属关联',q:'__family_open__'}]);
+      return true;
+    }
+    if(request){startFamilyChat(raw,target);return true}
+    if(!familyChatDraft)return false;
+    if(/^(?:算了|取消|不用了|不发了)[。！!]*$/.test(compact)){
+      familyChatDraft=null;sayFamily('已取消发送。',null,[]);return true;
+    }
+    if(personal){
+      familyChatDraft=null;
+      return false;
+    }
+    const draft=familyChatDraft;
+    if(!familyIsCurrent(draft.context)){
+      familyChatDraft=null;
+      sayFamily('登录状态已变化，请重新说一次家属提醒。',null,[]);
+      return true;
+    }
+    if(draft.member&&draft.title&&draft.ts>Date.now()){
+      if(/^确认发送[。！!]*$/.test(compact))sendFamilyChat(draft);
+      else showFamilyChatStep(draft);
+      return true;
+    }
+    if(!draft.member){
+      const selection=raw.replace(/^(?:发给|给|选)\s*/,'').replace(/[。！!]$/,'').trim();
+      const exact=draft.members.filter(member=>member.display_name===selection);
+      const numbered=selection.match(/^第?(\d+)(?:位|个)?$/);
+      const member=exact.length===1?exact[0]:numbered?draft.members[Number(numbered[1])-1]:null;
+      if(member)draft.member=member;
+    }else if(!draft.title){
+      updateFamilyChatDraft(draft,raw);
+    }else{
+      const timing=parseDraft(raw);
+      if(timing.ts>Date.now())draft.ts=timing.ts;
+    }
+    showFamilyChatStep(draft);
+    return true;
+  }
+
+  function updateFamilyChatDraft(draft,text){
+    const clean=text
+      .replace(/^(?:(?:请|麻烦|帮我|帮忙)\s*)?(?:给|为|替)(?:我的?)?\s*[^，。！？,]{1,24}?(?:设置|添加|创建|安排|新建|设|加|定)(?:一[个条件])?(?:重要|普通|轻)?(?:提醒|待办)[，,：:\s]*/,'')
+      .replace(/^(?:(?:请|麻烦|帮我|帮忙)\s*)?(?:给|为|替)(?:我的?)?\s*(?:家庭组成员|家庭成员|家庭组|家属|家人)[，,：:\s]*/,'')
+      .replace(/^(?:提醒|叫|让|通知)(?:他|她|对方|家属|家人)[，,：:\s]*/,'')
+      .replace(/^(?:提醒|叫|让|通知)(?:爸爸|妈妈|爸妈|爷爷|奶奶|外公|外婆|哥哥|姐姐|弟弟|妹妹|老公|老婆)[，,：:\s]*/,'')
+      .trim();
+    const parsed=parseDraft(clean);
+    const title=parsed.title.replace(/^(?:他|她|对方)(?:去|要)?/,'').replace(/^(?:设置|设定|提醒)[一两]?[个条]?$/,'');
+    if(title)draft.title=Array.from(title).slice(0,60).join('');
+    if(parsed.ts>Date.now())draft.ts=parsed.ts;
+    if(/重要|紧急|必须|千万/.test(text))draft.level=3;
+    else if(/普通/.test(text))draft.level=2;
+    else if(/轻提醒/.test(text))draft.level=1;
+  }
+
+  async function startFamilyChat(text,target){
+    if(familyChatBusy)return;
+    const context=familyContext();
+    familyChatDraft=null;
+    S.pending=null;S.multi=null;
+    if(!context&&!currentUser&&!sb&&!SB_OFFICIAL_SITE&&!sbConfig){
+      sayFamily('请先登录云端账号，再为家属添加提醒。',null,[{t:'打开家属关联',q:'__family_open__'}]);
+      return;
+    }
+    if(!context&&currentUser&&!currentUser.startsWith('cloud:')){
+      sayFamily('你当前使用的是本地账号。请先登录云端账号，再为家属添加提醒。',null,[{t:'打开家属关联',q:'__family_open__'}]);
+      return;
+    }
+    familyChatBusy=true;
+    try{
+      let verified=context;
+      if(!verified){
+        const account=currentUser,client=await connectSbClient();
+        if(!client)throw new Error('登录服务不可用');
+        const result=await client.auth.getUser();
+        if(client!==sb||currentUser!==account)return;
+        if(result.error&&!missingFamilySession(result.error))throw result.error;
+        if(result.data?.user&&(!account||account==='cloud:'+result.data.user.id)){
+          applySbUser(result.data.user);
+          verified=familyContext();
+        }
+      }
+      if(!verified){
+        sayFamily('请先登录云端账号，再为家属添加提醒。',null,[{t:'打开家属关联',q:'__family_open__'}]);
+        return;
+      }
+      const members=await familyRpc(verified,'family_list');
+      if(!familyIsCurrent(verified))return;
+      if(!Array.isArray(members)||!members.length){
+        sayFamily('你还没有关联家属。先在「我的 → 家属关联」建立关系。',null,[{t:'打开家属关联',q:'__family_open__'}]);
+        return;
+      }
+      const direct=text.match(/^(?:(?:请|麻烦|帮我|帮忙)\s*)?(?:提醒|叫|让|通知)\s*([^，。！？,]{1,24}?)(?=今天|今日|今晚|明天|明早|明晚|后天|下午|上午|晚上|凌晨|星期|周|\d|[一二两三四五六七八九十]+点)/);
+      const explicit=target||direct?.[1]||'';
+      const hits=members.filter(member=>member.display_name===explicit);
+      const draft={context:verified,members,member:hits.length===1?hits[0]:null,title:'',ts:0,level:1,id:crypto.randomUUID()};
+      const input=hits.length===1&&direct?text.slice(direct[0].length):text;
+      updateFamilyChatDraft(draft,input);
+      familyChatDraft=draft;
+      showFamilyChatStep(draft);
+    }catch(error){
+      sayFamily(familyMessage(error),null,[{t:'打开家属关联',q:'__family_open__'}]);
+    }finally{familyChatBusy=false;S.busy=false;typing(false)}
+  }
+
+  function showFamilyChatStep(draft){
+    if(!draft.member){
+      sayFamily('要发给哪位家属？',null,draft.members.map((member,index)=>({
+        t:(draft.members.filter(item=>item.display_name===member.display_name).length>1?(index+1)+' · ':'')+member.display_name,
+        q:'__family_member__:'+index
+      })).concat('取消'));
+      return;
+    }
+    if(!draft.title){sayFamily('要提醒「'+draft.member.display_name+'」做什么？',null,['取消']);return}
+    if(!(draft.ts>Date.now())){
+      sayFamily('几点提醒「'+draft.member.display_name+'」做「'+draft.title+'」？',null,['明天 09:00','一小时后','取消']);
+      return;
+    }
+    sayFamily('请确认发给「'+draft.member.display_name+'」。',{
+      k:'◇',title:draft.title,meta:ft(draft.ts)+' · '+lvName(draft.level),
+      family:true,recipient:draft.member.display_name
+    },['确认发送','取消']);
+  }
+
+  async function sendFamilyChat(draft){
+    if(familyChatBusy)return;
+    familyChatBusy=true;
+    try{
+      await assignFamilyTask(draft.context,draft.member.link_id,draft.id,draft.title,draft.ts,draft.level);
+      if(!familyIsCurrent(draft.context)||familyChatDraft!==draft)return;
+      familyChatDraft=null;
+      sayFamily('已发给「'+draft.member.display_name+'」。对方打开首页时会看到提示。',{
+        k:'✓',title:draft.title,meta:ft(draft.ts)+' · '+lvName(draft.level),
+        family:true,recipient:draft.member.display_name
+      },[]);
+    }catch(error){
+      if(familyIsCurrent(draft.context)&&familyChatDraft===draft){
+        sayFamily(familyMessage(error),null,['确认发送','取消']);
+      }
+    }finally{familyChatBusy=false;S.busy=false;typing(false)}
+  }
+
   /* ── 主处理 ───────────────────────────────────────────── */
   function handle(text) {
+    if(familyChatRoute(text))return;
     // 多件事确认中：直接说「都记下」也行
     if (S.multi && S.multi.length) {
       var mt = String(text).replace(/\s/g, '');
@@ -12700,7 +12954,7 @@ function askLLMStream(text, hist, url, hdr, ctrl, timer) {
   function askLLM(text) {
     var base = (S.ai.base || '').replace(/\/+$/, '');
     if (!/^https?:/.test(base)) { localChat(text, true); return; }
-    var hist = S.msgs.filter(function (m) { return m.t; }).slice(-8).map(function (m) {
+    var hist = S.msgs.filter(function (m) { return m.t&&!m.familyPrivate; }).slice(-8).map(function (m) {
       return { role: m.r === 'u' ? 'user' : 'assistant', content: m.t };
     });
     var last = hist[hist.length - 1];
