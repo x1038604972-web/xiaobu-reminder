@@ -4,11 +4,11 @@
    ─ 其他来源（CDN / Supabase）：直接透传，失败就是失败，不拿 index.html 冒充
 */
 const PREFIX = 'xiaobu-';
-const CACHE='xiaobu-20261130-xb44';
+const CACHE='xiaobu-20261201-xb45';
 const OFFLINE_HTML = './index.html';
 
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './ava-96.png',
-  './body-320.png', './hero-hills.png', './ic-set.png', './ic-set-dark.png', './hero-1.png', './hero-2.png', './hero-3.png', './hero-4.png', './hero-5.png', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './walk-path.jpg', './vendor/supabase-js-2.45.4.min.js'];
+  './body-320.png', './hero-hills.png', './ic-set.png', './ic-set-dark.png', './hero-1.png', './hero-2.png', './hero-3.png', './hero-4.png', './hero-5.png', './icon-192.png', './icon-512.png', './maskable-512.png', './apple-touch-icon.png', './walk-path.jpg', './vendor/supabase-js-2.45.4.min.js'];
 
 const STATIC_RE = /\.(?:css|js|mjs|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|json)$/i;
 const scopeUrl = new URL(self.registration.scope);
@@ -135,7 +135,7 @@ self.addEventListener('push', e => {
     renotify: true,
     requireInteraction: level === 3,
     vibrate: level === 3 ? [0, 180, 90, 180, 90, 320] : [0, 120, 60, 120],
-    icon: 'icon.svg',
+    icon: 'icon-192.png',
     badge: 'icon.svg',
     data: { id: d.id, ts: d.ts },
     actions: [{ action: 'done', title: '完成' }, { action: 'later', title: '推迟 10 分钟' }]
