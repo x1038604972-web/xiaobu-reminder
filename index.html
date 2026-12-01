@@ -4017,6 +4017,57 @@ html[data-elder="on"]:root #calDayList .family-task{background:var(--family-bg)!
 #calDayList .family-task{margin-block:4px;padding-inline:7px}
 .cal-task-name .family-source{margin-top:4px;display:table}
 html[data-elder="on"] .family-source{font-size:13px}
+
+#familyEntry{display:grid;gap:3px}
+.hub-entry-row,.hub-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hub-avatars{display:flex;align-items:center;padding-inline-end:2px}
+.hub-avatars .hub-avatar{margin-inline-start:-5px;border:2px solid var(--surface)}
+.hub-avatars .hub-avatar:first-child{margin-inline-start:0}
+.hub-avatar{width:33px;height:33px;border-radius:11px;font-size:14px}
+.hub-avatar img{border-radius:inherit}
+.family-hub-dialog:has(#familyHub:not([hidden])){
+  height:var(--dialog-height,calc(100dvh - 20px));padding:14px;
+  background:var(--bg);
+  border:1px solid var(--liquid-edge);border-radius:23px;box-shadow:0 22px 52px var(--liquid-shadow);
+}
+.family-hub-dialog:has(#familyHub:not([hidden])) .family-head{
+  top:-14px;margin:-14px -14px 12px;padding:11px 14px;background:var(--bg);z-index:2;border-bottom:1px solid var(--line);
+}
+.family-hub-dialog [hidden]{display:none!important}
+.hub-hero,.hub-panel,.hub-task,.hub-setup{
+  border:1px solid var(--liquid-edge);border-radius:15px;color:var(--ink);
+  background:var(--liquid-reflection),var(--liquid-surface);
+}
+.hub-hero{padding:14px;background:var(--family-glass);border-color:var(--family-edge)}
+.hub-hero h3{font-size:21px;line-height:1.3;overflow-wrap:anywhere}
+.hub-copy,.hub-task-meta,.hub-event small,.hub-person small{font-size:13px;line-height:1.45;color:var(--ink2)}
+.hub-setup{padding:0 12px;margin:9px 0 12px}
+.hub-setup summary{min-height:44px;line-height:44px;cursor:pointer;font-size:14px;font-weight:750}
+.hub-setup form+form{border-top:1px solid var(--line)}
+.hub-form{display:grid;gap:7px;padding:12px 0}
+.hub-tabs{position:sticky;top:53px;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:9px 0;padding-block:4px;background:var(--bg)}
+.hub-tabs button{min-height:44px;border:1px solid var(--liquid-edge);border-radius:10px;font-weight:750;font-size:13px}
+.hub-tabs button[aria-pressed="true"]{background:var(--family-label);color:var(--family-ink);border-color:var(--family-edge)}
+.hub-panel{padding:12px;margin:10px 0}
+.hub-list{display:grid;gap:8px;list-style:none;margin:10px 0}
+.hub-task{padding:10px;background:var(--family-glass);border-color:var(--family-edge);min-width:0}
+.hub-task strong,.hub-event strong,.hub-person strong{overflow-wrap:anywhere}
+.hub-state{background:var(--family-label);color:var(--family-ink);border-radius:7px;padding:4px 8px;white-space:nowrap;font-size:12px;font-weight:750}
+.hub-state.done{background:var(--brand-soft);color:var(--brand-ink)}
+.hub-task-meta{display:flex;flex-wrap:wrap;gap:3px 9px;margin-top:4px}
+.hub-task button{margin-top:6px}
+.hub-event,.hub-member{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--line)}
+.hub-event-dot{width:8px;height:8px;border-radius:50%;background:var(--family-accent);flex:none}
+.hub-person,.hub-event div{display:grid;gap:2px;min-width:0;flex:1}
+.hub-empty{color:var(--ink2);font-size:14px;text-align:center;padding:18px 6px}
+.hub-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.hub-actions .family-primary{width:auto;flex:1}
+#hubStatus:not(:empty),#hubInviteHint{margin:6px 0}
+#familyHub .family-primary:disabled{opacity:.52}
+html[data-elder="on"] .family-hub-dialog:has(#familyHub:not([hidden])){background:var(--elder-bg)}
+html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
+html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
+html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
 </head>
 <body>
@@ -4250,6 +4301,13 @@ html[data-elder="on"] .family-source{font-size:13px}
           </div>
           <button class="wcfg" id="cfgEntry" style="padding:8px 0 0">配置真实登录（GitHub / 邮箱）→</button>
         </div>
+        <button type="button" class="set-card clickable" id="familyEntry">
+          <span class="hub-entry-row">
+            <span class="set-title">家庭组</span>
+            <span class="hub-avatars" id="familyEntryAvatars" aria-hidden="true"></span>
+          </span>
+          <span class="set-desc" id="familyEntrySummary">查看家人待办和添加记录</span>
+        </button>
         <div class="member-card" id="memberCard" data-elder-extra>
           <div class="member-top">
             <div class="member-title">小步会员</div>
@@ -4312,10 +4370,6 @@ html[data-elder="on"] .family-source{font-size:13px}
             </div>
           </div>
         </div>
-        <button type="button" class="set-card clickable" id="familyEntry">
-          <span class="set-title">家属关联</span>
-          <span class="set-desc">和家属互相代添加待办</span>
-        </button>
         <div class="set-card" id="notifyCard">
           <div class="set-title">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
@@ -4342,7 +4396,7 @@ html[data-elder="on"] .family-source{font-size:13px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261201-xb55</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261201-xb56</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4446,8 +4500,8 @@ html[data-elder="on"] .family-source{font-size:13px}
     <button class="reminder-banner-action" id="lightReminderOpen" type="button">查看</button>
     <button class="reminder-dismiss" id="lightReminderClose" type="button" aria-label="关闭轻提醒">×</button>
   </div>
-  <dialog class="family-dialog phone-dialog" id="familyDialog" aria-labelledby="familyTitle">
-    <div class="family-head"><h2 id="familyTitle">家属关联</h2><button class="mini-btn" id="familyClose" type="button" autofocus>关闭</button></div>
+  <dialog class="family-dialog phone-dialog family-hub-dialog" id="familyDialog" aria-labelledby="familyTitle">
+    <div class="family-head"><h2 id="familyTitle">家庭组</h2><button class="mini-btn" id="familyClose" type="button" autofocus>返回</button></div>
     <div class="family-block" id="familyLogin" hidden>
       <p class="family-copy" id="familyLoginText" role="status"></p>
       <div class="family-login-actions" id="familyLoginActions" hidden>
@@ -4456,6 +4510,73 @@ html[data-elder="on"] .family-source{font-size:13px}
       </div>
     </div>
     <div id="familyContent" hidden>
+      <div id="familyHub" hidden>
+        <label for="hubGroupPicker" class="hub-copy" hidden>切换家庭组</label>
+        <select id="hubGroupPicker" aria-label="切换家庭组" hidden></select>
+        <p class="hub-copy" role="status" id="hubStatus"></p>
+        <p class="hub-empty" id="hubEmpty">创建家庭组，或用家人的邀请码加入。</p>
+        <div id="hubGroupBody" hidden>
+          <section class="hub-hero" aria-labelledby="hubName">
+            <div class="hub-row"><h3 id="hubName">家庭组</h3><div class="hub-avatars" id="hubAvatars" aria-hidden="true"></div></div>
+            <p class="hub-copy" id="hubStats"></p>
+          </section>
+          <nav class="hub-tabs" id="hubTabs" aria-label="家庭组页面">
+            <button type="button" data-hub-tab="tasks" aria-pressed="true">待办</button>
+            <button type="button" data-hub-tab="history" aria-pressed="false">历史</button>
+            <button type="button" data-hub-tab="members" aria-pressed="false">成员与设置</button>
+          </nav>
+          <section id="hubPane-tasks" aria-label="家庭组待办">
+            <div class="hub-actions">
+              <button type="button" class="family-primary" id="hubAddTask">为家人添加待办</button>
+              <button type="button" class="mini-btn" id="hubRefresh">刷新状态</button>
+            </div>
+            <p class="hub-copy" id="hubInviteHint" hidden>请先在「成员与设置」中邀请家人。</p>
+            <form class="hub-panel hub-form" id="hubAssignForm" hidden>
+              <label for="hubTaskRecipient">发给谁</label><select id="hubTaskRecipient" required></select>
+              <label for="hubTaskName">待办内容</label><input id="hubTaskName" placeholder="例如 明天出门前带钥匙" maxlength="60" required>
+              <label for="hubTaskDue">提醒时间</label><input type="datetime-local" id="hubTaskDue" required>
+              <label for="hubTaskLevel">提醒强度</label>
+              <select id="hubTaskLevel"><option value="1">轻提醒</option><option value="2">普通</option><option value="3">重要</option></select>
+              <div class="hub-actions"><button class="mini-btn" type="button" id="hubCancelTask">取消</button><button class="family-primary" type="submit">发送给家人</button></div>
+            </form>
+            <ul class="hub-list" id="hubTasks"></ul>
+          </section>
+          <section id="hubPane-history" aria-label="家庭组历史" hidden>
+            <ul class="hub-list" id="hubHistory"></ul>
+            <button type="button" class="mini-btn" id="hubHistoryMore" hidden>加载更早记录</button>
+          </section>
+          <section id="hubPane-members" aria-label="成员与设置" hidden>
+            <ul class="hub-list" id="hubMembers"></ul>
+            <form class="hub-panel hub-form" id="hubRenameForm">
+              <label for="hubRenameName">家庭组名称</label>
+              <input id="hubRenameName" maxlength="24" required>
+              <button type="submit" class="mini-btn">保存组名</button>
+            </form>
+            <div class="hub-actions">
+              <button type="button" class="mini-btn" id="hubInvite">生成邀请码</button>
+            </div>
+            <div class="family-code-row" id="hubCodeWrap" hidden>
+              <input id="hubCode" readonly aria-label="家庭组邀请码">
+              <button class="mini-btn" id="hubCopy" type="button">复制</button>
+            </div>
+            <div id="hubMemberSetup"></div>
+          </section>
+        </div>
+        <div id="hubSetupSlot"><details class="hub-setup" id="hubSetup">
+          <summary>创建或加入家庭组</summary>
+          <form class="hub-form" id="hubCreateForm">
+            <label for="hubCreateName">新家庭组名称</label>
+            <input id="hubCreateName" maxlength="24" placeholder="例如 我们一家" required>
+            <button type="submit" class="mini-btn">创建家庭组</button>
+          </form>
+          <form class="hub-form" id="hubJoinForm">
+            <label for="hubJoinCode">已有邀请码</label>
+            <input id="hubJoinCode" maxlength="36" autocomplete="off" spellcheck="false" required>
+            <button type="submit" class="mini-btn">加入家庭组</button>
+          </form>
+        </details></div>
+      </div>
+      <div id="familyLegacy">
       <div class="family-block">
         <p class="family-copy">关联后，双方可以互相代添加待办。邀请码 24 小时内有效，只能使用一次。</p>
         <button class="mini-btn" id="familyCreate" type="button">生成邀请码</button>
@@ -4483,6 +4604,7 @@ html[data-elder="on"] .family-source{font-size:13px}
         <select id="familyTaskLevel"><option value="1">轻提醒</option><option value="2">普通</option><option value="3">重要</option></select>
         <button class="family-primary" type="submit">添加到对方的待办</button>
       </form>
+      </div>
     </div>
     <p class="family-status" id="familyStatus" role="status"></p>
   </dialog>
@@ -4708,6 +4830,7 @@ html[data-elder="on"] .family-source{font-size:13px}
 </div>
 </div>
 
+<script src="family-groups.js?v=xb56"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -4972,7 +5095,7 @@ function sanitizeTask(raw,idx){
   });
   return {
     id:isValidId(raw.id)?raw.id:'',
-    ...(familySourceId(raw)?{familyDeliveryId:familySourceId(raw),familySender:safeFamilyName(raw.familySender)}:{}),
+    ...(familySourceId(raw)?{familyDeliveryId:familySourceId(raw),familySender:safeFamilyName(raw.familySender),familyCompletionSynced:raw.familyCompletionSynced===true}:{}),
     title:title,
     ts:ts,
     lv:lv,
@@ -6094,11 +6217,11 @@ function toggleDone(id,skipFx){
         ts:nx,done:false,notified:false,escalateCount:0,lastShownAt:0,created:Date.now()
       });
       tasks.unshift(next);
-      t.done=true;t.notified=true;
+      t.done=true;t.notified=true;window.familyHub?.queue(t);
       save();render();playDoneVibe(doneVibe);
       toast('已完成，已划到已完成 · 下次：'+fullTime(nx),'success');return;
     }
-    t.done=!t.done;
+    t.done=!t.done;window.familyHub?.queue(t);
     if(t.done)recordHistory(t,false);
     save();render();
     if(t.done){playDoneVibe(doneVibe);toast('走了一小步 ✓','success')}
@@ -6837,6 +6960,8 @@ async function transferCloudBackup(upload){
 }
 function renderAccount(){
   resetFamilyAccess();
+  window.familyHub?.reset();
+  if($('view-me').classList.contains('on'))setTimeout(()=>window.familyHub?.preview(),0);
   const a=currentUser?accounts.find(x=>x.user===currentUser):null;
   const isCloud=a&&a.provider==='cloud';
   if(profileDraft&&(profileDraft.account!==a||(isCloud&&(!sbUser||profileDraft.client!==sb))))closeProfile();
@@ -9075,7 +9200,7 @@ $('batchToggle').onclick=()=>{batchMode=!batchMode;selected.clear();render()};
 $('batchCancel').onclick=()=>{batchMode=false;selected.clear();render()};
 $('batchDone').onclick=()=>{
   if(!selected.size){toast('先选几条');return}
-  const ids=[...selected];ids.forEach(id=>{const t=tasks.find(x=>x.id===id);if(t){t.done=true;recordHistory(t,false)}});
+  const ids=[...selected];ids.forEach(id=>{const t=tasks.find(x=>x.id===id);if(t&&!t.done){t.done=true;window.familyHub?.queue(t);recordHistory(t,false)}});
   batchMode=false;selected.clear();save();render();toast('走完了 '+ids.length+' 步 ✓','success');
 };
 $('batchLater').onclick=()=>{
@@ -9305,6 +9430,7 @@ async function runFamilyAction(action,recoverAuth=true){
     }
   }finally{familyBusy=false}
 }
+function loadFamilyExperience(context){return window.familyHub?window.familyHub.open(context):loadFamilyLinks(context)}
 function setFamilyAccess(state,text){
   $('familyLogin').hidden=state==='ready';
   $('familyContent').hidden=state!=='ready';
@@ -9322,7 +9448,7 @@ async function checkFamilyAccess(force=false){
   const dialog=$('familyDialog');
   if(!dialog.open)return;
   const existing=familyContext();
-  if(existing&&!force){setFamilyAccess('ready');runFamilyAction(loadFamilyLinks);return}
+  if(existing&&!force){setFamilyAccess('ready');runFamilyAction(loadFamilyExperience);return}
   const account=currentUser;
   if(account&&!account.startsWith('cloud:')){
     setFamilyAccess('login','你当前登录的是本地账号。请使用邮箱云端账号与家属关联。');
@@ -9360,10 +9486,10 @@ async function checkFamilyAccess(force=false){
     applySbUser(user);
     if(familyAuthAttempt!==attempt||!dialog.open||!familyContext())return;
     setFamilyAccess('ready');
-    runFamilyAction(loadFamilyLinks,!force);
+    runFamilyAction(loadFamilyExperience,!force);
   }catch(error){
     if(!active())return;
-    if(!force&&familyContext()){setFamilyAccess('ready');runFamilyAction(loadFamilyLinks);return}
+    if(!force&&familyContext()){setFamilyAccess('ready');runFamilyAction(loadFamilyExperience);return}
     setFamilyAccess('retry','暂时无法确认云端登录，请检查网络后重试。');
   }finally{
     clearTimeout(timer);
@@ -9436,6 +9562,7 @@ async function syncFamilyInbox(){
   const context=familyContext();
   if(!context||document.hidden||!$('view-today').classList.contains('on'))return;
   showFamilyNotice();
+  window.familyHub?.sync();
   if(familyInboxUnavailable===context.client||familyInboxRequest?.id===context.id)return;
   familyInboxRequest=context;
   try{
@@ -9473,9 +9600,10 @@ async function syncFamilyInbox(){
     finally{if(familyInboxRequest===context)familyInboxRequest=null}
   }
 }
+window.familyHub?.init(render);
 $('familyEntry').onclick=openFamilyDialog;
 $('familyClose').onclick=()=>$('familyDialog').close();
-$('familyRefresh').onclick=()=>runFamilyAction(loadFamilyLinks);
+$('familyRefresh').onclick=()=>runFamilyAction(loadFamilyExperience);
 $('familyDialog').onclose=()=>{if(!$('familyDialog').open)familyAuthAttempt=null};
 $('familyAuthRetry').onclick=()=>checkFamilyAccess(true);
 $('familyLoginButton').onclick=()=>{
@@ -9713,7 +9841,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261201-xb55').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261201-xb56').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -11425,7 +11553,7 @@ try{
         sayFamily('请先登录云端账号，再为家属添加提醒。',null,[{t:'打开家属关联',q:'__family_open__'}]);
         return;
       }
-      const members=await familyRpc(verified,'family_list');
+      const members=window.familyHub?await window.familyHub.targets(verified):await familyRpc(verified,'family_list');
       if(!familyIsCurrent(verified))return;
       if(!Array.isArray(members)||!members.length){
         sayFamily('你还没有关联家属。先在「我的 → 家属关联」建立关系。',null,[{t:'打开家属关联',q:'__family_open__'}]);
@@ -11447,7 +11575,7 @@ try{
   function showFamilyChatStep(draft){
     if(!draft.member){
       sayFamily('要发给哪位家属？',null,draft.members.map((member,index)=>({
-        t:(draft.members.filter(item=>item.display_name===member.display_name).length>1?(index+1)+' · ':'')+member.display_name,
+        t:(draft.members.filter(item=>item.display_name===member.display_name).length>1?(index+1)+' · ':'')+member.display_name+(member.group_name?' · '+member.group_name:''),
         q:'__family_member__:'+index
       })).concat('取消'));
       return;
@@ -11467,7 +11595,8 @@ try{
     if(familyChatBusy)return;
     familyChatBusy=true;
     try{
-      await assignFamilyTask(draft.context,draft.member.link_id,draft.id,draft.title,draft.ts,draft.level);
+      if(window.familyHub)await window.familyHub.assign(draft.context,draft.member,draft.id,draft.title,draft.ts,draft.level);
+      else await assignFamilyTask(draft.context,draft.member.link_id,draft.id,draft.title,draft.ts,draft.level);
       if(!familyIsCurrent(draft.context)||familyChatDraft!==draft)return;
       familyChatDraft=null;
       sayFamily('已发给「'+draft.member.display_name+'」。对方打开首页时会看到提示。',{
@@ -11971,12 +12100,12 @@ try{
         ts: nx, done: false, notified: false, escalateCount: 0, lastShownAt: 0, created: Date.now()
       });
       T().unshift(next);
-      t.done = true; t.notified = true;
+      t.done = true; t.notified = true;window.familyHub?.queue(t);
       doSave(); doRender();
       setUndo(function () {
         var arr = T(), i = arr.findIndex(function (x) { return x.id === next.id; });
         if (i >= 0) arr.splice(i, 1);
-        t.done = false; t.notified = false;
+        t.done = false; t.notified = false;window.familyHub?.queue(t);
         t.completedCount = Math.max(0, (t.completedCount || 1) - 1);
         doSave(); doRender(); doToast('已恢复');
       });
@@ -11985,11 +12114,11 @@ try{
       });
       return true;
     }
-    t.done = true;
+    t.done = true;window.familyHub?.queue(t);
     hist(t, false);
     doSave(); doRender(); playVibe();
     setUndo(function () {
-      t.done = false; doSave(); doRender(); doToast('已恢复未完成');
+      t.done = false;window.familyHub?.queue(t);doSave(); doRender(); doToast('已恢复未完成');
     });
     var doneToday = allList().filter(function (x) { return x.done && x.ts >= todayEnd() - 86400000; }).length;
     say('「' + t.title + '」打勾了。今天第 ' + doneToday + ' 件 ✓', {
