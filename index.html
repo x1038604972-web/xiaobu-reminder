@@ -1254,8 +1254,8 @@ html[data-mode="dark"] .v2-hill{opacity:.22}
 .v2-usage .week .day{min-width:0}
 .v2-usage .ach .badge{line-height:1.35}
 html[data-elder="on"] .v2-usage-time{font-size:14px}
-/* 进度页：本月卡与日历之间的独立插画（xb23） */
-.v2-walk{margin:14px 2px 6px;border-radius:16px;overflow:hidden;pointer-events:none;
+/* 进度页顶部插画 */
+.v2-walk{margin:0 0 14px;border-radius:16px;overflow:hidden;pointer-events:none;
   border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.05);line-height:0;background:var(--line2)}
 .v2-walk img{display:block;width:100%;height:118px;object-fit:cover;object-position:50% 58%}
 @media(max-width:360px){.v2-walk img{height:104px}}
@@ -4112,6 +4112,7 @@ html[data-elder="on"] :is(.family-copy,.family-status,.family-dialog label){font
 
     <section class="view" id="view-calendar">
       <div class="v2-prog" id="v2ProgPage">
+        <div class="v2-walk" aria-hidden="true"><img src="walk-path.jpg" alt="" decoding="async"></div>
         <div class="v2-card v2-month">
           <div class="v2-prog-head">
             <div>
@@ -4141,7 +4142,6 @@ html[data-elder="on"] :is(.family-copy,.family-status,.family-dialog label){font
           </section>
         </div>
       </div>
-      <div class="v2-walk" aria-hidden="true"><img src="walk-path.jpg" alt="" decoding="async"></div>
       <div class="sec" style="margin-top:12px">
         <div class="cal-head">
           <div class="cal-title" id="calTitle"></div>
@@ -4316,7 +4316,7 @@ html[data-elder="on"] :is(.family-copy,.family-status,.family-dialog label){font
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261201-xb52</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261201-xb53</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -9635,7 +9635,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261201-xb52').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261201-xb53').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
