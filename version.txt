@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb45
-cache   : xiaobu-20261201-xb45
+version : xb46
+cache   : xiaobu-20261201-xb46
 built   : 2026-12-01
-note    : 替换桌面、网页和启动页图标为新版双脚印
+note    : 适老化模式简化各页面，保留常用操作与按需展开的选项

@@ -3764,6 +3764,61 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
   .phone{width:100vw;height:100dvh;border-radius:0;box-shadow:none}
 }
 #xbManualAi{display:contents}#xbManualAi[hidden]{display:none}
+
+/* 适老化：常用操作优先，按需展开次要内容。 */
+.elder-more,.elder-description{display:none}
+html[data-elder="on"] .elder-description{display:inline}
+html[data-elder="on"] .standard-elder-description{display:none}
+html[data-elder="on"]{
+  --elder-bg:#f2f5f3;
+  --elder-panel:#fff;
+  --elder-line:#b6c5be;
+  --elder-muted:#46554d;
+}
+html[data-elder="on"][data-mode="dark"]{
+  --elder-bg:#141d19;
+  --elder-panel:#202d26;
+  --elder-line:#52645a;
+  --elder-muted:#c6d3cb;
+}
+html[data-elder="on"] :is(.phone,.scroll){background:var(--elder-bg)!important}
+html[data-elder="on"]:root :is(.sheet,.voice-panel,.modal,.sum-card,.xb,.xb-set,.demo-mask,
+  .card:not(.terminus),.set-card,.cal-grid,.cal-day-tasks,.v2-card,.v2-stat,.v2-mini,.member-card,.quick,.tabbar){
+  background:var(--elder-panel)!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+html[data-elder="on"]:root :is(.phone,.sheet,.voice-panel,.modal,.sum-card,.xb,.xb-set,.demo-mask,
+  .card:not(.terminus),.set-card,.cal-grid,.cal-day-tasks,.v2-card,.v2-stat,.v2-mini,.member-card,.quick,.tabbar)::before,
+html[data-elder="on"] :is(.card,.v2-card,.member-card,.quick,.tabbar)::after{display:none!important}
+html[data-elder="on"] :is(.v2-quote,.v2-sub,.summary .dot,.v2-walk,.v2-stat .v2-ic,.v2-mini .v2-ic,
+  .habit-tip,.member-eyebrow,.member-plan-tag,.xb-hero img,.xb-hero-sub,.demo-progress){display:none!important}
+html[data-elder="on"]:root :is(.v2-date,.v2-prog-k,.v2-prog-v,.v2-prog-v b,.v2-prog-v span,.v2-prog-meta,.v2-stat em,.v2-mini em){color:var(--ink)!important;text-shadow:none!important}
+html[data-elder="on"] :is(.acc-sub,.set-desc,.set-row .sub,.xb-id span,.voice-hint,.field-label,.cal-legend){color:var(--elder-muted)}
+html[data-elder="on"] :is(.v2-progress,.v2-month){min-height:0;padding:14px 16px}
+html[data-elder="on"] .v2-prog-v{font-size:32px}
+html[data-elder="on"] .v2-bar{background:var(--elder-line)}
+html[data-elder="on"] :is(.v2-stat,.v2-mini){min-height:0;padding:10px}
+html[data-elder="on"] .view{animation:none}
+html[data-elder="on"]:root .card.urgent{border-color:var(--alert)!important}
+html[data-elder="on"] :is(.acc-btns,.cal-nav,.member-plans){flex-wrap:wrap}
+html[data-elder="on"] .member-plans{grid-template-columns:1fr}
+html[data-elder="on"] .cal-grid{gap:2px;padding-inline:5px}
+html[data-elder="on"] .cal-cell{min-width:0}
+html[data-elder="on"] :is(#calPrev,#calNext,#calToday,.cal-add,.acc-btns button,.set-row .seg button,
+  .sheet .chip,.sheet-del,.xb-input button,.xb-chips button,.voice-type,.wcfg){min-height:44px}
+html[data-elder="on"] :is(.sheet .big-input,.cal-day-title,.voice-panel textarea,.xb-input input){font-size:17px}
+html[data-elder="on"] .xb-hero{padding:14px 8px}
+html[data-elder="on"] .elder-more{
+  display:block;width:100%;min-height:44px;margin:10px 0;padding:8px 12px;
+  border:1px solid var(--elder-line);border-radius:12px;background:var(--elder-panel);
+  color:var(--ink);font:inherit;font-size:15px;font-weight:700;text-align:left;
+}
+html[data-elder="on"] .elder-more::after{content:"+";float:right}
+html[data-elder="on"] .elder-more[aria-expanded="true"]::after{content:"−"}
+html[data-elder="on"] .elder-more:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+html[data-elder="on"] :is(.view,#sheet):not(.elder-expanded) [data-elder-extra]{display:none!important}
 </style>
 </head>
 <body>
@@ -3850,12 +3905,12 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
           <div class="v2-bar"><i id="v2BarFill"></i></div>
           <div class="v2-quote" id="v2Quote">专注于进步，而不是完美。</div>
                   </div>
-        <div class="v2-stats" id="v2Stats">
+        <div class="v2-stats" id="v2Stats" data-elder-extra>
           <button class="v2-stat" data-v2filter="done"><span class="v2-ic done"></span><b id="v2Done">0</b><em>已完成</em></button>
           <button class="v2-stat" data-v2filter="doing"><span class="v2-ic clock"></span><b id="v2Doing">0</b><em>进行中</em></button>
           <button class="v2-stat" data-v2filter="todo"><span class="v2-ic circle"></span><b id="v2Todo">0</b><em>待办</em></button>
         </div>
-        <div class="v2-card v2-cats">
+        <div class="v2-card v2-cats" data-elder-extra>
           <div class="v2-sec-head"><span>分类</span><span id="v2CatsTotal"></span></div>
           <div id="v2Cats"></div>
         </div>
@@ -3869,9 +3924,9 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
         <div class="sec-head"><span class="sec-title">已 过 时 间</span><button class="mini-btn" id="postponeAll">全部推迟到今天 20:00</button></div>
         <div id="overdueList"></div>
       </div>
-      <button type="button" class="guide-entry" id="guideEntry"><span>?</span> 跟着练习 <em id="guideCount" style="font-style:normal">4</em> 步，开始用小步 <b aria-hidden="true">→</b></button>
+      <button type="button" class="guide-entry" id="guideEntry" data-elder-extra><span>?</span> 跟着练习 <em id="guideCount" style="font-style:normal">4</em> 步，开始用小步 <b aria-hidden="true">→</b></button>
       <div class="sec">
-        <div class="sec-head"><span class="sec-title">待 办</span><button class="mini-btn" id="batchToggle">批量</button></div>
+        <div class="sec-head"><span class="sec-title">待 办</span><button class="mini-btn" id="batchToggle" data-elder-extra>批量</button></div>
         <div class="day-jump" id="dayJump"></div>
         <div id="todoList"></div>
       </div>
@@ -3880,6 +3935,7 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
         <div id="doneList"></div>
       </div>
 
+      <button type="button" class="elder-more" data-elder-more="view-today" aria-expanded="false">更多首页选项</button>
     </section>
 
     <section class="view" id="view-calendar">
@@ -3893,13 +3949,13 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
             <div class="v2-prog-meta" id="v2MonthMeta">0 / 0</div>
           </div>
           <div class="v2-bar"><i id="v2MonthBar"></i></div>
-          <div class="v2-stats v2-stats-4">
+          <div class="v2-stats v2-stats-4" data-elder-extra>
             <div class="v2-mini"><span class="v2-ic done"></span><b id="v2MDone">0</b><em>已完成</em></div>
             <div class="v2-mini"><span class="v2-ic clock"></span><b id="v2MDoing">0</b><em>进行中</em></div>
             <div class="v2-mini"><span class="v2-ic circle"></span><b id="v2MTodo">0</b><em>待办</em></div>
             <div class="v2-mini"><span class="v2-ic spark"></span><b id="v2MStreak">1</b><em>连续天数</em></div>
           </div>
-          <div class="v2-stats v2-stats-2">
+          <div class="v2-stats v2-stats-2" data-elder-extra>
             <div class="v2-mini"><b id="v2MWeek">0</b><em>本周完成</em></div>
             <div class="v2-mini"><b id="v2MHabit">0</b><em>习惯本周打卡</em></div>
           </div>
@@ -3913,6 +3969,7 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
         </div>
         <div class="cal-grid" id="calGrid"></div>
         <div class="cal-legend" id="calLegend"></div>
+        <button type="button" class="elder-more" data-elder-more="view-calendar" aria-expanded="false">更多进度统计</button>
         <div class="cal-day-tasks">
           <div class="cal-day-title"><span id="calDayTitle">这一天的安排</span><button class="cal-add" id="calAdd">＋ 加一件</button></div>
           <div id="calDayList"></div>
@@ -3931,7 +3988,7 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
         </div>
         <div id="v2Groups"></div>
       </div>
-      <div class="sec" id="habitSec">
+      <div class="sec" id="habitSec" data-elder-extra>
         <div class="sec-head">
           <span class="sec-title">小 步 习 惯</span>
           <span class="sec-count" id="habitCount"></span>
@@ -3952,7 +4009,7 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
       </div>
 
 
-      <div class="sec">
+      <div class="sec" data-elder-extra>
         <div class="set-card">
           <div class="set-title">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
@@ -3965,6 +4022,7 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
           演示一条提醒干预
         </button>
       </div>
+      <button type="button" class="elder-more" data-elder-more="view-alerts" aria-expanded="false">习惯和更多任务功能</button>
     </section>
 
     <section class="view" id="view-me">
@@ -3985,7 +4043,7 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
           </div>
           <button class="wcfg" id="cfgEntry" style="padding:8px 0 0">配置真实登录（GitHub / 邮箱）→</button>
         </div>
-        <div class="member-card" id="memberCard">
+        <div class="member-card" id="memberCard" data-elder-extra>
           <div class="member-top">
             <div class="member-title">小步会员</div>
             <span class="member-badge" id="memberBadge">免费版</span>
@@ -3996,43 +4054,43 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
         <div class="set-card" data-set>
           <div class="set-title">系统设置<svg class="chev" style="margin-left:auto" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
           <div class="set-detail">
-            <div class="set-row">
+            <div class="set-row" data-elder-extra>
               <div><div class="lbl">外观模式</div><div class="sub">浅色 / 深色</div></div>
               <div class="seg" id="modeSeg">
                 <button data-mode="light" class="on">浅色</button><button data-mode="dark">深色</button>
               </div>
             </div>
-            <div class="set-row" style="display:block">
+            <div class="set-row" style="display:block" data-elder-extra>
               <div class="lbl">主题色</div>
               <div class="swatches" id="swatches"></div>
               <div class="sw-name" id="swName">松绿</div>
             </div>
             <div class="set-row" style="display:block">
-              <div><div class="lbl">适老化模式</div><div class="sub">字号更大、按钮更高、对比更强，方便长辈使用</div></div>
+              <div><div class="lbl">适老化模式</div><div class="sub"><span class="standard-elder-description">字号更大、按钮更高、对比更强，方便长辈使用</span><span class="elder-description">简化各页面，放大文字和常用按钮</span></div></div>
               <div class="seg" id="elderSeg">
                 <button data-elder="off" class="on">关闭</button><button data-elder="on">开启</button>
               </div>
             </div>
-            <div class="set-row">
+            <div class="set-row" data-elder-extra>
               <div><div class="lbl">性能优先</div><div class="sub">低配机型更流畅：关闭毛玻璃与粒子</div></div>
               <div class="seg" id="perfSeg">
                 <button data-perf="auto" class="on">自动</button><button data-perf="on">开启</button><button data-perf="off">关闭</button>
               </div>
             </div>
-            <div class="set-row" style="display:block">
+            <div class="set-row" style="display:block" data-elder-extra>
               <div><div class="lbl">完成粒子效果</div><div class="sub">完成任务时的动画</div></div>
               <div class="seg fx-seg" id="fxSeg">
                 <button data-fx="confetti" class="on">彩纸</button><button data-fx="shard">碎片</button><button data-fx="sparkle">星光</button><button data-fx="petal">花瓣</button>
               </div>
               <div class="sw-name" id="fxName">彩纸庆祝</div>
             </div>
-            <div class="set-row">
+            <div class="set-row" data-elder-extra>
               <div><div class="lbl">完成音效</div><div class="sub">轻柔解压提示音</div></div>
               <div class="seg" id="soundSeg">
                 <button data-sound="on" class="on">开</button><button data-sound="off">关</button>
               </div>
             </div>
-            <div class="set-row" style="display:block">
+            <div class="set-row" style="display:block" data-elder-extra>
               <div><div class="lbl">完成震动</div><div class="sub" id="vibeTip">需要设备支持震动 · 强度通过时长模拟</div></div>
               <div class="seg fx-seg" id="vibeSeg">
                 <button data-vibe="off">关闭</button><button data-vibe="tap" class="on">轻触</button><button data-vibe="double">双击</button><button data-vibe="heart">心跳</button><button data-vibe="long">长震</button><button data-vibe="wave">波纹</button>
@@ -4047,7 +4105,7 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
             </div>
           </div>
         </div>
-        <div class="set-card" id="statsCard">
+        <div class="set-card" id="statsCard" data-elder-extra>
           <div class="set-title">使用小步</div>
           <div class="stats-row">
             <div class="stat"><div class="stat-num" id="statWeek">–</div><div class="stat-lab">本周完成</div></div>
@@ -4065,7 +4123,7 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
           </div>
           <div class="set-desc" id="notifyStatus">未授权 · 点击开启，后台也能提醒</div>
         </div>
-        <div class="set-card" data-set>
+        <div class="set-card" data-set data-elder-extra>
           <div class="set-title">勿扰时段<svg class="chev" style="margin-left:auto" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
           <div class="set-desc dnd-desc"><label><input type="checkbox" id="dndOn"> 开启后，时段内只静默记录，不弹窗</label></div>
           <div class="set-detail dnd-desc"><select id="dndFrom"></select> 至 <select id="dndTo"></select><div id="dndState" style="margin-top:6px;color:var(--ink3);font-size:11.5px"></div></div>
@@ -4080,7 +4138,7 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261201-xb45</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261201-xb46</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4090,6 +4148,7 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
             <input type="file" id="importFile" accept=".json,application/json" style="display:none">
           </div>
         </div>
+        <button type="button" class="elder-more" data-elder-more="view-me" aria-expanded="false">更多个人选项</button>
       </div>
     </section>
   </div>
@@ -4128,13 +4187,15 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
     <h2 id="sheetTitle">说出要做的那件事</h2>
     <input class="big-input" id="titleInput" type="text" placeholder="要做什么？" maxlength="60" aria-label="要做什么">
     <div class="parse-preview" id="parsePreviewSheet"></div>
-    <div class="tpl-row" id="tplRow">
+    <div class="tpl-row" id="tplRow" data-elder-extra>
       <button data-tpl="吃药">💊 吃药</button><button data-tpl="开会">📅 开会</button><button data-tpl="交作业">📚 交作业</button><button data-tpl="取快递">📦 取快递</button><button data-tpl="回电话">📞 回电话</button><button data-tpl="买东西">🛒 买东西</button>
     </div>
-    <div class="input-hint">文字里带「明天下午三点」「3天后」「下周三」会自动识别时间</div>
+    <div class="input-hint" data-elder-extra>文字里带「明天下午三点」「3天后」「下周三」会自动识别时间</div>
     <div class="field-label">什么时候提醒</div>
     <div class="chips" id="timeChips"></div>
     <div class="custom-time" id="customTime" style="display:none"><input type="datetime-local" id="customInput" aria-label="自定义提醒时间"></div>
+    <button type="button" class="elder-more" data-elder-more="sheet" aria-expanded="false" aria-controls="elderTaskOptions">更多提醒选项</button>
+    <div id="elderTaskOptions" style="display:contents" data-elder-extra>
     <div class="field-label">提醒强度</div>
     <div class="chips lv-grid" id="lvChips">
       <button class="chip lv-opt on" data-lv="1"><span class="lv-row"><span class="lv-ico"></span><b>轻提醒</b></span><small>弹 1 次</small></button>
@@ -4166,6 +4227,7 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
         <input id="subInput" maxlength="30" placeholder="加一条子任务，比如 吃阿莫西林" aria-label="子任务内容">
         <button id="subAddBtn" type="button">加</button>
       </div>
+    </div>
     </div>
     <div class="sheet-summary" id="sheetSummary"></div>
     <button class="save" id="saveBtn">记下来 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -5479,6 +5541,7 @@ function setSheetMode(edit){
   $('sheetDel').style.display=edit?'block':'none';
 }
 function openSheet(){
+  setElderExpanded(document.querySelector('[data-elder-more="sheet"]'),false);
   $('sheet').classList.add('on');$('sheetMask').classList.add('on');
   setTimeout(()=>$('titleInput').focus(),280);
 }
@@ -6948,7 +7011,12 @@ const PERF_KEY='qingji_perf_mode_v1';
 const ELDER_KEY='qingji_elder_mode_v1';
 const VISUAL_STYLES={original:'原版',liquid:'液态玻璃',frosted:'磨砂'};
 let visualStyle='liquid',perfMode='auto',elderMode='off';
+function setElderExpanded(button,expanded){
+  $(button.dataset.elderMore).classList.toggle('elder-expanded',expanded);
+  button.setAttribute('aria-expanded',String(expanded));
+}
 function applyElder(){
+  if(elderMode==='off')document.querySelectorAll('[data-elder-more]').forEach(b=>setElderExpanded(b,false));
   document.documentElement.setAttribute('data-elder',elderMode);
   document.querySelectorAll('#elderSeg button').forEach(b=>b.classList.toggle('on',b.dataset.elder===elderMode));
 }
@@ -6976,6 +7044,9 @@ function initVisualStyle(){
   try{const v=JSON.parse(localStorage.getItem(PERF_KEY));if(v&&['auto','on','off'].indexOf(v.mode)>=0)perfMode=v.mode}catch(e){}
   try{const v=JSON.parse(localStorage.getItem(ELDER_KEY));if(v&&['on','off'].indexOf(v.mode)>=0)elderMode=v.mode}catch(e){}
   applyElder();
+  document.querySelectorAll('[data-elder-more]').forEach(b=>{
+    b.onclick=()=>setElderExpanded(b,b.getAttribute('aria-expanded')!=='true');
+  });
   const eseg=$('elderSeg');
   if(eseg)eseg.onclick=e=>{
     const b=e.target.closest('button');if(!b)return;
@@ -8864,7 +8935,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261201-xb45').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261201-xb46').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
