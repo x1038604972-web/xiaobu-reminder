@@ -3958,6 +3958,27 @@ html[data-elder="on"] :is(.system-notice p,.system-preview-settings,.system-noti
 .family-notices small{display:block;margin-top:3px}
 .family-dialog .family-primary{width:100%;min-height:44px;padding:8px 11px;border-radius:10px;background:var(--brand);color:#fff;font-weight:750}
 html[data-elder="on"] :is(.family-copy,.family-status,.family-dialog label){font-size:15px}
+
+/* 顶层对话框以小步窗口和可见屏幕的交集为边界。 */
+.phone-dialog{
+  position:fixed;inset:auto;left:var(--dialog-center-x,50%);top:var(--dialog-center-y,50%);
+  margin:0;transform:translate(-50%,-50%);width:var(--dialog-width,calc(100% - 20px));
+  max-width:none;height:auto;max-height:var(--dialog-height,calc(100dvh - 20px));
+  overflow:auto;overscroll-behavior:contain;scroll-padding-block:56px 18px;
+}
+#familyEntry{width:100%;text-align:left}
+.family-dialog{padding:15px}
+.family-dialog .family-head,.demo-mask .demo-top{position:sticky;top:0;z-index:1;background:var(--surface)}
+.family-login-actions{display:flex;flex-wrap:wrap;gap:7px}
+.family-dialog .family-login-actions[hidden]{display:none}
+.demo-mask{padding:clamp(13px,4vw,20px);border:1px solid var(--liquid-edge);border-radius:21px;background:var(--surface)}
+.demo-mask[open]{display:block}
+.demo-mask .demo-practice{min-height:130px;padding:12px}
+.demo-mask .demo-actions{margin-top:13px;padding-top:0}
+@media(max-height:560px), (orientation:landscape) and (pointer:coarse){
+  .demo-mask .demo-practice{min-height:0}
+  .demo-mask .demo-title{font-size:22px}
+}
 </style>
 </head>
 <body>
@@ -4285,7 +4306,7 @@ html[data-elder="on"] :is(.family-copy,.family-status,.family-dialog label){font
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261201-xb49</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261201-xb50</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4389,9 +4410,15 @@ html[data-elder="on"] :is(.family-copy,.family-status,.family-dialog label){font
     <button class="reminder-banner-action" id="lightReminderOpen" type="button">查看</button>
     <button class="reminder-dismiss" id="lightReminderClose" type="button" aria-label="关闭轻提醒">×</button>
   </div>
-  <dialog class="family-dialog" id="familyDialog" aria-labelledby="familyTitle">
+  <dialog class="family-dialog phone-dialog" id="familyDialog" aria-labelledby="familyTitle">
     <div class="family-head"><h2 id="familyTitle">家属关联</h2><button class="mini-btn" id="familyClose" type="button" autofocus>关闭</button></div>
-    <div class="family-block" id="familyLogin" hidden><p class="family-copy">登录云端账号后可以关联家属。</p><button class="mini-btn" id="familyLoginButton" type="button">邮箱登录</button></div>
+    <div class="family-block" id="familyLogin" hidden>
+      <p class="family-copy" id="familyLoginText" role="status"></p>
+      <div class="family-login-actions" id="familyLoginActions" hidden>
+        <button class="mini-btn" id="familyLoginButton" type="button" hidden>邮箱登录</button>
+        <button class="mini-btn" id="familyAuthRetry" type="button" hidden>重试连接</button>
+      </div>
+    </div>
     <div id="familyContent" hidden>
       <div class="family-block">
         <p class="family-copy">关联后，双方可以互相代添加待办。邀请码 24 小时内有效，只能使用一次。</p>
@@ -4423,7 +4450,7 @@ html[data-elder="on"] :is(.family-copy,.family-status,.family-dialog label){font
     </div>
     <p class="family-status" id="familyStatus" role="status"></p>
   </dialog>
-  <dialog class="family-dialog" id="familyNotice" aria-labelledby="familyNoticeTitle">
+  <dialog class="family-dialog phone-dialog" id="familyNotice" aria-labelledby="familyNoticeTitle">
     <div class="family-head"><h2 id="familyNoticeTitle">您的家庭为您添加：</h2></div>
     <ul class="family-notices" id="familyNoticeList"></ul>
     <button class="family-primary" id="familyNoticeOk" type="button" autofocus>知道了</button>
@@ -4626,7 +4653,7 @@ html[data-elder="on"] :is(.family-copy,.family-status,.family-dialog label){font
     <div class="member-note">会员购买功能暂未开通，当前仅展示方案。后续接入支付与账号体系后，会在这里开放购买和管理。</div>
   </div></div>
 
-  <dialog class="demo-mask" id="demoMask" aria-labelledby="demoTitle" aria-describedby="demoBody">
+  <dialog class="demo-mask phone-dialog" id="demoMask" aria-labelledby="demoTitle" aria-describedby="demoBody">
     <header class="demo-top"><strong>新手导览</strong><button type="button" class="demo-skip" id="demoSkip">跳过</button></header>
     <div class="demo-progress" id="demoProgress" aria-hidden="true"></div>
     <p class="demo-step" id="demoStepNo"></p>
@@ -4776,6 +4803,30 @@ const MEMBER_LIMITS={
 let memberPlan='free';
 
 const $=id=>document.getElementById(id);
+function fitPhoneDialog(dialog){
+  const phone=document.querySelector('.phone'),frame=phone.getBoundingClientRect();
+  const viewport=window.visualViewport,style=getComputedStyle(phone);
+  const vx=viewport?.offsetLeft||0,vy=viewport?.offsetTop||0;
+  const vw=viewport?.width||window.innerWidth,vh=viewport?.height||window.innerHeight;
+  const safe=side=>parseFloat(style.getPropertyValue('--safe-'+side))||0;
+  const left=Math.max(frame.left,vx+safe('left')),right=Math.min(frame.right,vx+vw-safe('right'));
+  const top=Math.max(frame.top,vy+safe('top')),bottom=Math.min(frame.bottom,vy+vh-safe('bottom'));
+  dialog.style.setProperty('--dialog-center-x',(left+right)/2+'px');
+  dialog.style.setProperty('--dialog-center-y',(top+bottom)/2+'px');
+  dialog.style.setProperty('--dialog-width',Math.max(0,right-left-20)+'px');
+  dialog.style.setProperty('--dialog-height',Math.max(0,bottom-top-20)+'px');
+}
+function showPhoneDialog(dialog){
+  fitPhoneDialog(dialog);
+  dialog.showModal();
+}
+function fitOpenPhoneDialogs(){
+  document.querySelectorAll('.phone-dialog[open]').forEach(fitPhoneDialog);
+}
+window.addEventListener('resize',fitOpenPhoneDialogs);
+window.visualViewport?.addEventListener('resize',fitOpenPhoneDialogs);
+window.visualViewport?.addEventListener('scroll',fitOpenPhoneDialogs);
+
 const pad=n=>String(n).padStart(2,'0');
 const today0=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime()};
 const dayKey=ts=>{const d=new Date(ts==null?Date.now():ts);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
@@ -7574,12 +7625,16 @@ function retrySbSdk(){
   }).finally(()=>{sbSdkRetry=null});
   return sbSdkRetry;
 }
+async function connectSbClient(){
+  if(sb)return sb;
+  try{if(sbSdkMissing())await retrySbSdk();loadSbConfig()}catch(e){}
+  return sb;
+}
 async function readyEmailClient(){
   if(sb)return true;
   const error=$('emailErr');
   error.textContent='正在连接账号服务…';
-  try{await retrySbSdk();loadSbConfig()}catch(e){}
-  if(sb)return true;
+  if(await connectSbClient())return true;
   error.textContent=isWeChatUA()
     ?'登录组件未能加载。请点微信右上角「…」，选「在浏览器打开」，再用同一个邮箱登录。'
     :'登录组件未能加载。请检查网络后，再点一次登录重试。';
@@ -7788,7 +7843,7 @@ function openEmail(mode){
     if(ready&&$('emailErr').textContent==='正在连接账号服务…')$('emailErr').textContent='';
   });
 }
-function closeEmail(){$('emailMask').classList.remove('on');$('emailSheet').classList.remove('on')}
+function closeEmail(){familyLoginIntent=false;$('emailMask').classList.remove('on');$('emailSheet').classList.remove('on')}
 async function submitEmail(){
   const button=$('emailSubmit');
   if(button.disabled)return;
@@ -7833,7 +7888,9 @@ async function submitEmail(){
       $('emailErr').textContent='邮箱尚未验证：请先到邮箱点确认链接，再回来登录。';
       return;
     }
+    const resumeFamily=familyLoginIntent;
     closeEmail();applySbUser(u);toast('登录成功','success');
+    if(resumeFamily)openFamilyDialog();
   };
   const fail=(e)=>{if(btn)btn.disabled=false;$('emailErr').textContent=sbErrText(e)};
   if(emailMode==='register'){
@@ -7968,7 +8025,7 @@ function startGuide(force){
   const dialog=$('demoMask');
   guidePractice={created:false,done:false,day:'today',asked:false};
   demoGoto(0);
-  dialog.showModal();
+  showPhoneDialog(dialog);
   guideActive=true;
   document.documentElement.classList.add('demo-lock');
   $('demoTitle').focus({preventScroll:true});
@@ -9114,7 +9171,7 @@ $('reminderPreviewLevels').onclick=e=>{
 };
 $('reminderPreview').onkeydown=e=>{if(e.key==='Escape')e.stopPropagation()};
 let familyLinks=[],familyLinkId=null,familyContextId=null,familyBusy=false,familyInboxRequest=null,familyInboxUnavailable=null;
-let familyAssignment=null,familyNoticeIds=[];
+let familyAssignment=null,familyNoticeIds=[],familyAuthAttempt=null,familyLoginIntent=false;
 function familyContext(){
   return sb&&sbUser&&currentUser==='cloud:'+sbUser.id?{client:sb,id:sbUser.id}:null;
 }
@@ -9129,7 +9186,9 @@ function resetFamilyAccess(){
   familyLinks=[];familyLinkId=null;familyAssignment=null;familyNoticeIds=[];
   $('familyCode').value='';$('familyCodeRow').hidden=true;
   $('familyInvite').value='';$('familyAssign').hidden=true;
-  for(const el of [$('familyDialog'),$('familyNotice')])if(el.open)el.close();
+  if($('familyNotice').open)$('familyNotice').close();
+  const restoring=familyAuthAttempt&&((id&&!familyAuthAttempt.account)||familyAuthAttempt.account===currentUser);
+  if($('familyDialog').open&&!restoring)$('familyDialog').close();
 }
 function familyMessage(error){
   const message=error?.message||'';
@@ -9161,7 +9220,7 @@ async function loadFamilyLinks(context){
   familyLinks=Array.isArray(data)?data:[];
   renderFamilyLinks();
 }
-async function runFamilyAction(action){
+async function runFamilyAction(action,recoverAuth=true){
   const context=familyContext();
   if(!context||familyBusy)return;
   familyBusy=true;
@@ -9171,16 +9230,83 @@ async function runFamilyAction(action){
     const message=await action(context);
     if(familyIsCurrent(context))status.textContent=message||'';
   }catch(error){
-    if(familyIsCurrent(context))status.textContent=familyMessage(error);
+    if(familyIsCurrent(context)){
+      if(missingFamilySession(error)||['PGRST301','PGRST303'].includes(error?.code)){
+        if(recoverAuth)setTimeout(()=>checkFamilyAccess(true),0);
+        else setFamilyAccess('retry','账号服务未能确认当前会话，请稍后重试。');
+      }
+      else status.textContent=familyMessage(error);
+    }
   }finally{familyBusy=false}
 }
-function openFamilyDialog(){
-  const context=familyContext();
-  $('familyLogin').hidden=!!context;
-  $('familyContent').hidden=!context;
+function setFamilyAccess(state,text){
+  $('familyLogin').hidden=state==='ready';
+  $('familyContent').hidden=state!=='ready';
+  $('familyLoginText').textContent=text||'';
+  $('familyLoginActions').hidden=state==='checking';
+  $('familyLoginButton').hidden=state!=='login';
+  $('familyAuthRetry').hidden=state!=='retry';
   $('familyStatus').textContent='';
-  $('familyDialog').showModal();
-  if(context)runFamilyAction(loadFamilyLinks);
+}
+function missingFamilySession(error){
+  return error?.name==='AuthSessionMissingError'||error?.status===401||
+    ['session_not_found','session_expired','refresh_token_not_found','refresh_token_already_used','bad_jwt','user_not_found'].includes(error?.code);
+}
+async function checkFamilyAccess(force=false){
+  const dialog=$('familyDialog');
+  if(!dialog.open)return;
+  const existing=familyContext();
+  if(existing&&!force){setFamilyAccess('ready');runFamilyAction(loadFamilyLinks);return}
+  const account=currentUser;
+  if(account&&!account.startsWith('cloud:')){
+    setFamilyAccess('login','你当前登录的是本地账号。请使用邮箱云端账号与家属关联。');
+    return;
+  }
+  if(!account&&!sb&&!SB_OFFICIAL_SITE&&!sbConfig){
+    setFamilyAccess('login','登录邮箱云端账号后可以关联家属。');
+    return;
+  }
+  const attempt={account};
+  familyAuthAttempt=attempt;
+  const active=()=>familyAuthAttempt===attempt&&dialog.open&&currentUser===account;
+  setFamilyAccess('checking','正在确认你的云端登录状态…');
+  let timer;
+  try{
+    const deferred=(async()=>{
+      const client=await connectSbClient();
+      if(!client)throw new Error('Account service unavailable');
+      const result=await client.auth.getUser();
+      return {client,...result};
+    })();
+    const result=await Promise.race([deferred,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('timeout')),8000)})]);
+    if(!active()){
+      if(familyAuthAttempt===attempt&&dialog.open&&familyContext())checkFamilyAccess();
+      return;
+    }
+    if(result.client!==sb)return;
+    if(result.error&&!missingFamilySession(result.error))throw result.error;
+    const user=result.data?.user;
+    if(!user||(account&&account!=='cloud:'+user.id)){
+      if(account&&account==='cloud:'+sbUser?.id){sbUser=null;resetFamilyAccess()}
+      setFamilyAccess('login',account?'云端会话已失效，请用原邮箱重新登录。':'登录邮箱云端账号后可以关联家属。');
+      return;
+    }
+    applySbUser(user);
+    if(familyAuthAttempt!==attempt||!dialog.open||!familyContext())return;
+    setFamilyAccess('ready');
+    runFamilyAction(loadFamilyLinks,!force);
+  }catch(error){
+    if(!active())return;
+    if(!force&&familyContext()){setFamilyAccess('ready');runFamilyAction(loadFamilyLinks);return}
+    setFamilyAccess('retry','暂时无法确认云端登录，请检查网络后重试。');
+  }finally{
+    clearTimeout(timer);
+    if(familyAuthAttempt===attempt)familyAuthAttempt=null;
+  }
+}
+function openFamilyDialog(){
+  showPhoneDialog($('familyDialog'));
+  checkFamilyAccess();
 }
 function startFamilyTask(member){
   familyLinkId=member.link_id;
@@ -9202,7 +9328,7 @@ function showFamilyNotice(){
   familyNoticeIds=notices.map(item=>item.id);
   $('familyNoticeList').innerHTML=notices.map(item=>'<li><strong>'+esc(item.title)+'</strong><small>'+
     esc(item.sender)+' · '+esc(fullTime(item.ts))+'</small></li>').join('');
-  $('familyNotice').showModal();
+  showPhoneDialog($('familyNotice'));
 }
 async function acknowledgeFamilyNotice(){
   const context=familyContext();
@@ -9256,7 +9382,15 @@ async function syncFamilyInbox(){
 $('familyEntry').onclick=openFamilyDialog;
 $('familyClose').onclick=()=>$('familyDialog').close();
 $('familyRefresh').onclick=()=>runFamilyAction(loadFamilyLinks);
-$('familyLoginButton').onclick=()=>{$('familyDialog').close();openEmail('login')};
+$('familyDialog').onclose=()=>{if(!$('familyDialog').open)familyAuthAttempt=null};
+$('familyAuthRetry').onclick=()=>checkFamilyAccess(true);
+$('familyLoginButton').onclick=()=>{
+  $('familyDialog').close();
+  const account=accounts.find(a=>a.user===currentUser&&a.provider==='cloud');
+  $('emailAddr').value=account?.email||'';
+  familyLoginIntent=true;
+  openEmail('login');
+};
 $('familyCreate').onclick=()=>runFamilyAction(async context=>{
   const code=await familyRpc(context,'family_create_invite');
   if(!familyIsCurrent(context))return;
@@ -9485,7 +9619,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261201-xb49').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261201-xb50').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}

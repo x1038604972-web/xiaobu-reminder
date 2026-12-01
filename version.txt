@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb49
-cache   : xiaobu-20261201-xb49
+version : xb50
+cache   : xiaobu-20261201-xb50
 built   : 2026-12-01
-note    : 增加家属关联、代添加待办和首页提示
+note    : 修复家属关联的登录状态识别和导览、家属弹窗的移动布局
