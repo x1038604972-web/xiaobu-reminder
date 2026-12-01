@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb56
-cache   : xiaobu-20261201-xb56
+version : xb57
+cache   : xiaobu-20261201-xb57
 built   : 2026-12-01
-note    : 新增家庭组独立页面、组名、完成状态与历史
+note    : 修复聊天识别和终焉圆圈，支持发起人编辑和删除家庭提醒

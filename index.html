@@ -1541,7 +1541,7 @@ html:root .card.terminus::after{background:radial-gradient(circle,rgba(233,185,7
 html:root .card.terminus .title{color:#3B3320!important}
 html:root .card.terminus .title .hl,
 html:root .card.terminus .terminus-when{color:#8A6B1F!important}
-html:root .card.terminus .check{border-color:rgba(233,200,122,.78)!important;background:rgba(255,255,255,.72)!important;box-shadow:none!important}
+html:root .card.terminus .check{border-color:rgba(233,200,122,.78)!important;background:transparent!important;box-shadow:none!important}
 html:root .card.terminus .check.on,
 html:root .card.terminus .check.done,
 html:root .card.terminus .check.checked{
@@ -4056,6 +4056,9 @@ html[data-elder="on"] .family-source{font-size:13px}
 .hub-state.done{background:var(--brand-soft);color:var(--brand-ink)}
 .hub-task-meta{display:flex;flex-wrap:wrap;gap:3px 9px;margin-top:4px}
 .hub-task button{margin-top:6px}
+.hub-task-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.hub-task-actions .hub-delete{color:var(--alert)}
+.hub-form .hub-recipient{display:grid;gap:7px}
 .hub-event,.hub-member{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--line)}
 .hub-event-dot{width:8px;height:8px;border-radius:50%;background:var(--family-accent);flex:none}
 .hub-person,.hub-event div{display:grid;gap:2px;min-width:0;flex:1}
@@ -4396,7 +4399,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261201-xb56</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261201-xb57</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4532,12 +4535,13 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
             </div>
             <p class="hub-copy" id="hubInviteHint" hidden>请先在「成员与设置」中邀请家人。</p>
             <form class="hub-panel hub-form" id="hubAssignForm" hidden>
-              <label for="hubTaskRecipient">发给谁</label><select id="hubTaskRecipient" required></select>
+              <strong id="hubTaskFormTitle">为家人添加待办</strong>
+              <div class="hub-recipient" id="hubTaskRecipientRow"><label for="hubTaskRecipient">发给谁</label><select id="hubTaskRecipient" required></select></div>
               <label for="hubTaskName">待办内容</label><input id="hubTaskName" placeholder="例如 明天出门前带钥匙" maxlength="60" required>
               <label for="hubTaskDue">提醒时间</label><input type="datetime-local" id="hubTaskDue" required>
               <label for="hubTaskLevel">提醒强度</label>
               <select id="hubTaskLevel"><option value="1">轻提醒</option><option value="2">普通</option><option value="3">重要</option></select>
-              <div class="hub-actions"><button class="mini-btn" type="button" id="hubCancelTask">取消</button><button class="family-primary" type="submit">发送给家人</button></div>
+              <div class="hub-actions"><button class="mini-btn" type="button" id="hubCancelTask">取消</button><button class="family-primary" id="hubTaskSubmit" type="submit">发送给家人</button></div>
             </form>
             <ul class="hub-list" id="hubTasks"></ul>
           </section>
@@ -4830,7 +4834,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb56"></script>
+<script src="family-groups.js?v=xb57"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -5095,7 +5099,7 @@ function sanitizeTask(raw,idx){
   });
   return {
     id:isValidId(raw.id)?raw.id:'',
-    ...(familySourceId(raw)?{familyDeliveryId:familySourceId(raw),familySender:safeFamilyName(raw.familySender),familyCompletionSynced:raw.familyCompletionSynced===true}:{}),
+    ...(familySourceId(raw)?{familyDeliveryId:familySourceId(raw),familySender:safeFamilyName(raw.familySender),familyCompletionSynced:raw.familyCompletionSynced===true,familyRemoteEditedAt:Number(raw.familyRemoteEditedAt)||0}:{}),
     title:title,
     ts:ts,
     lv:lv,
@@ -9841,7 +9845,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261201-xb56').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261201-xb57').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -11499,24 +11503,34 @@ try{
     }else if(!draft.title){
       updateFamilyChatDraft(draft,raw);
     }else{
-      const timing=parseDraft(raw);
-      if(timing.ts>Date.now())draft.ts=timing.ts;
+      const when=parseFamilyChatDraft(raw).ts;
+      if(Number.isFinite(when))draft.ts=when;
     }
     showFamilyChatStep(draft);
     return true;
   }
 
+  function parseFamilyChatDraft(text){
+    const timeLabel=/(?:提醒时间|时间)(?:(?:是|为|定在|设为|设置为|改成|改为)[：:\s]*|[：:]\s*)/g;
+    const clean=text.replace(timeLabel,'')
+      .replace(/今晚上?(?=\s*(?:\d|[零一二两三四五六七八九十]))/g,'今天晚上')
+      .replace(/明晚上?(?=\s*(?:\d|[零一二两三四五六七八九十]))/g,'明天晚上')
+      .replace(/明早(?=\s*(?:\d|[零一二两三四五六七八九十]))/g,'明天早上');
+    return parseDraft(clean);
+  }
+
   function updateFamilyChatDraft(draft,text){
     const clean=text
+      .replace(/^(?:请|麻烦你?|帮我|帮忙)?\s*(?:给我|给|为|替)?(?:我的?)?\s*(?:家庭组成员|家庭成员|家庭组|家属|家人)\s*(?:帮我)?\s*(?:增加|添加|设置|创建|安排|新建|设|加|定)(?:一[个条件])?(?:重要|普通|轻)?(?:提醒|待办)[，,：:\s]*/,'')
       .replace(/^(?:(?:请|麻烦|帮我|帮忙)\s*)?(?:给|为|替)(?:我的?)?\s*[^，。！？,]{1,24}?(?:设置|添加|创建|安排|新建|设|加|定)(?:一[个条件])?(?:重要|普通|轻)?(?:提醒|待办)[，,：:\s]*/,'')
       .replace(/^(?:(?:请|麻烦|帮我|帮忙)\s*)?(?:给|为|替)(?:我的?)?\s*(?:家庭组成员|家庭成员|家庭组|家属|家人)[，,：:\s]*/,'')
       .replace(/^(?:提醒|叫|让|通知)(?:他|她|对方|家属|家人)[，,：:\s]*/,'')
       .replace(/^(?:提醒|叫|让|通知)(?:爸爸|妈妈|爸妈|爷爷|奶奶|外公|外婆|哥哥|姐姐|弟弟|妹妹|老公|老婆)[，,：:\s]*/,'')
       .trim();
-    const parsed=parseDraft(clean);
+    const parsed=parseFamilyChatDraft(clean);
     const title=parsed.title.replace(/^(?:他|她|对方)(?:去|要)?/,'').replace(/^(?:设置|设定|提醒)[一两]?[个条]?$/,'');
     if(title)draft.title=Array.from(title).slice(0,60).join('');
-    if(parsed.ts>Date.now())draft.ts=parsed.ts;
+    if(Number.isFinite(parsed.ts))draft.ts=parsed.ts;
     if(/重要|紧急|必须|千万/.test(text))draft.level=3;
     else if(/普通/.test(text))draft.level=2;
     else if(/轻提醒/.test(text))draft.level=1;
@@ -11581,7 +11595,17 @@ try{
       return;
     }
     if(!draft.title){sayFamily('要提醒「'+draft.member.display_name+'」做什么？',null,['取消']);return}
-    if(!(draft.ts>Date.now())){
+    if(draft.ts&&draft.ts<=Date.now()){
+      const tomorrow=new Date(),requested=new Date(draft.ts);
+      tomorrow.setDate(tomorrow.getDate()+1);
+      tomorrow.setHours(requested.getHours(),requested.getMinutes(),0,0);
+      const suggestion='明天 '+timeStr(tomorrow.getTime());
+      sayFamily(ft(draft.ts)+' 已经过去了。要改到'+suggestion+'，还是换个时间？',null,[
+        {t:'改到'+suggestion,q:suggestion},'一小时后','取消'
+      ]);
+      return;
+    }
+    if(!draft.ts){
       sayFamily('几点提醒「'+draft.member.display_name+'」做「'+draft.title+'」？',null,['明天 09:00','一小时后','取消']);
       return;
     }
