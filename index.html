@@ -3902,6 +3902,34 @@ html:root #modal[data-reminder-level="3"],.reminder-sample-card[data-reminder-le
 .reminder-preview-foot p{color:var(--ink2);font-size:13px;line-height:1.45}
 @keyframes reminder-enter{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.reminder-banner,.reminder-sample-card{animation:none}#modal{transition:none}}
+
+.notify-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.notify-card-actions .mini-btn{min-height:44px;padding:7px 12px}
+.notify-card-actions .mini-btn[hidden]{display:none}
+.notify-card-actions #notifyTest{background:var(--brand-soft);color:var(--brand-ink)}
+#reminderPreview[data-preview-mode="system"] .reminder-stage{align-items:start;min-height:213px}
+#reminderPreview[data-preview-mode="system"] .reminder-stage-bg{inset:18px;opacity:.58}
+.system-notice{
+  position:relative;padding:11px 12px;border:1px solid var(--line);border-radius:13px;
+  background:var(--surface);color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.12);
+  animation:reminder-enter .26s ease-out;
+}
+.system-notice-head{display:flex;align-items:center;gap:7px;color:var(--ink2);font-size:12px;line-height:1.35}
+.system-notice-head img{width:21px;height:21px;border-radius:6px}
+.system-notice-head time{margin-left:auto;white-space:nowrap}
+.system-notice-level{font-weight:750;color:var(--ink)}
+.system-notice h3{margin-top:7px;font-size:15px;line-height:1.3}
+.system-notice p{margin-top:5px;color:var(--ink2);font-size:12px;line-height:1.35}
+.system-notice[data-level="1"]{box-shadow:0 3px 9px rgba(0,0,0,.08)}
+.system-notice[data-level="2"]{border-left:4px solid var(--rem-accent)}
+.system-notice[data-level="3"]{border:2px solid var(--rem-accent);border-top-width:5px}
+.system-notice[data-level="3"] .system-notice-level{color:var(--rem-text);background:var(--rem-wash);padding:3px 6px;border-radius:6px}
+.system-notice[data-level="3"] h3{font-size:17px}
+.system-preview-settings{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);color:var(--ink2);font-size:12px;line-height:1.5}
+#sendSystemPreview{flex:none;min-height:44px;padding:7px 11px;border-radius:9px;background:var(--brand-soft);color:var(--brand-ink);font-size:13px;font-weight:750}
+#sendSystemPreview:disabled{opacity:.55}
+html[data-elder="on"] :is(.system-notice p,.system-preview-settings,.system-notice-head){font-size:14px}
+@media(prefers-reduced-motion:reduce){.system-notice{animation:none}}
 </style>
 </head>
 <body>
@@ -4199,13 +4227,16 @@ html:root #modal[data-reminder-level="3"],.reminder-sample-card[data-reminder-le
           <div class="week" id="weekView"></div>
           <div class="ach" id="achView"></div>
         </div>
-        <div class="set-card clickable" id="notifyCard">
+        <div class="set-card" id="notifyCard">
           <div class="set-title">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
-            开启系统通知
-            <svg class="chev" style="margin-left:auto" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+            系统通知
           </div>
-          <div class="set-desc" id="notifyStatus">未授权 · 点击开启，后台也能提醒</div>
+          <div class="set-desc" id="notifyStatus">尚未允许系统通知</div>
+          <div class="notify-card-actions">
+            <button class="mini-btn" id="notifyTest" type="button">预览系统通知</button>
+            <button class="mini-btn" id="notifyEnable" type="button" hidden>开启通知</button>
+          </div>
         </div>
         <div class="set-card" data-set data-elder-extra>
           <div class="set-title">勿扰时段<svg class="chev" style="margin-left:auto" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
@@ -4222,7 +4253,7 @@ html:root #modal[data-reminder-level="3"],.reminder-sample-card[data-reminder-le
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261201-xb47</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261201-xb48</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4343,7 +4374,9 @@ html:root #modal[data-reminder-level="3"],.reminder-sample-card[data-reminder-le
     <div class="reminder-preview-foot">
       <p id="reminderPreviewHint" aria-live="polite"></p>
       <button class="reminder-preview-link" id="replayReminderPreview" type="button">重播</button>
+      <button id="sendSystemPreview" type="button" hidden>发到这台设备</button>
     </div>
+    <p class="system-preview-settings" id="systemPreviewStatus" role="status" hidden></p>
   </dialog>
 
   <div class="modal-mask" id="modalMask"></div>
@@ -5930,6 +5963,40 @@ function showLightReminder(t){
   $('lightReminder').hidden=false;
   lightReminderTimer=setTimeout(dismissLightReminder,LIGHT_REMINDER_MS);
 }
+const SYSTEM_PREVIEW={
+  1:{label:'轻提醒',effect:'静音一次',detail:'适合喝水、休息等小事。'},
+  2:{label:'普通提醒',effect:'常规通知',detail:'到点提示，未处理时 10 分钟后补一次。'},
+  3:{label:'重要提醒',effect:'优先处理',detail:'未处理时每隔 5 分钟补提醒，总计最多 4 次。'}
+};
+let reminderPreviewMode='in-app',systemPreviewPending=false;
+function renderSystemPreview(level){
+  const item=SYSTEM_PREVIEW[level],sample=$('reminderSample');
+  $('reminderStage').classList.remove('reminder-card');
+  $('reminderPreviewHint').textContent=item.detail;
+  sample.innerHTML='<article class="system-notice reminder-card" data-level="'+level+'" data-reminder-level="'+level+'">'+
+    '<div class="system-notice-head"><img src="icon-192.png" alt="">小步 <span class="system-notice-level">'+item.label+'</span><time>现在</time></div>'+
+    '<h3>记得喝水</h3><p>'+item.effect+'</p></article>';
+}
+async function sendSystemPreview(){
+  if(systemPreviewPending)return;
+  const level=previewLevel,status=$('systemPreviewStatus'),button=$('sendSystemPreview');
+  systemPreviewPending=true;button.disabled=true;
+  try{
+    const permission=await ensureNotify(false);
+    if(permission!=='granted'){
+      status.textContent=notifyPermissionText(permission);
+      return;
+    }
+    status.textContent='约 3 秒后发送，可以先回到桌面。';
+    await new Promise(resolve=>setTimeout(resolve,3000));
+    await window.XiaoBu.notifyTest(level);
+    status.textContent='已发送，请查看系统通知。';
+  }catch(e){
+    status.textContent='发送失败。请确认这台设备已允许小步发送系统通知后重试。';
+  }finally{
+    systemPreviewPending=false;button.disabled=false;
+  }
+}
 function renderReminderPreview(level){
   const rule=LV[level];
   if(!rule)return;
@@ -5940,6 +6007,7 @@ function renderReminderPreview(level){
   stage.classList.toggle('reminder-card',level!==1);
   stage.dataset.reminderLevel=level;
   sample.hidden=false;
+  if(reminderPreviewMode==='system'){renderSystemPreview(level);return}
   $('reminderPreviewHint').textContent=rule.preview;
   if(level===1){
     sample.innerHTML='<div class="reminder-banner"><div class="reminder-banner-info"><small>轻提醒</small><strong>记得喝水</strong></div><span class="reminder-banner-action" style="min-height:0">查看</span></div>';
@@ -5950,8 +6018,16 @@ function renderReminderPreview(level){
     '<span class="reminder-badge">'+rule.heading+'</span><h3>记得喝水</h3><p>今天 18:00</p>'+
     '<div class="reminder-sample-actions"><span>标记完成</span><span>推迟</span><span>不再提醒</span></div></div>';
 }
-function openReminderPreview(level){
-  $('reminderPreview').showModal();
+function openReminderPreview(level,mode='in-app'){
+  reminderPreviewMode=mode;
+  const system=mode==='system',dialog=$('reminderPreview');
+  dialog.dataset.previewMode=mode;
+  $('reminderPreviewTitle').textContent=system?'系统通知预览':'提醒效果预览';
+  $('replayReminderPreview').hidden=system;
+  $('sendSystemPreview').hidden=!system;
+  $('systemPreviewStatus').hidden=!system;
+  if(system&&!systemPreviewPending)$('systemPreviewStatus').textContent='系统样式和声音以手机设置为准。每次只发一条测试通知。';
+  dialog.showModal();
   renderReminderPreview(level);
 }
 function fireReminder(t){
@@ -6100,18 +6176,27 @@ if(!window.__xbResyncArmed){
   });
   document.addEventListener('resume',function(){resyncReminders('resume')},false);
 }
-function refreshNotifyStatus(){
-  if(!('Notification' in window)){$('notifyStatus').textContent='当前浏览器不支持系统通知';return}
-  const p=Notification.permission;
-  $('notifyStatus').textContent=p==='granted'?'已开启 · 后台也能提醒':p==='denied'?'已被拒绝 · 请在浏览器设置里改':'未授权 · 点击开启，后台也能提醒';
+function notifyPermissionText(permission){
+  if(permission==='granted')return '已允许系统通知';
+  if(permission==='denied')return '通知已关闭，可在手机或浏览器设置里开启';
+  if(permission==='unsupported')return isIOSDevice()?'请将小步添加到主屏幕后，从图标打开':'当前浏览器不支持系统通知';
+  if(permission==='error')return '通知授权未完成，请重试';
+  return '尚未允许系统通知';
 }
-function ensureNotify(){
-  if(!('Notification' in window)){toast('当前浏览器不支持系统通知');return}
-  if(Notification.permission==='granted'){toast('通知已开启');return}
-  if(Notification.permission==='denied'){toast('通知被拒绝，请在浏览器设置里开启');return}
-  Notification.requestPermission().then(p=>{
-    refreshNotifyStatus();toast(p==='granted'?'通知已开启':'未授权，页面内提醒仍可用');
-  }).catch(()=>toast('授权失败，页面内提醒仍可用'));
+function refreshNotifyStatus(){
+  const permission='Notification' in window?Notification.permission:'unsupported';
+  $('notifyStatus').textContent=notifyPermissionText(permission);
+  $('notifyEnable').hidden=permission!=='default';
+}
+async function ensureNotify(feedback=true){
+  let permission='Notification' in window?Notification.permission:'unsupported';
+  if(permission==='default'){
+    try{permission=await Notification.requestPermission()}
+    catch(e){permission='error'}
+  }
+  refreshNotifyStatus();
+  if(feedback)toast(notifyPermissionText(permission));
+  return permission;
 }
 /* ═══ 备份与恢复（backupVersion 2）═══════════════════════════════
    覆盖：任务 / 习惯 / meta / 全部设置项。绝不导出密码、token、API Key。 */
@@ -8953,7 +9038,9 @@ $('reminderPreviewLevels').onclick=e=>{
   if(button)renderReminderPreview(+button.dataset.previewLevel);
 };
 $('reminderPreview').onkeydown=e=>{if(e.key==='Escape')e.stopPropagation()};
-$('notifyCard').onclick=ensureNotify;
+$('notifyTest').onclick=()=>openReminderPreview(1,'system');
+$('notifyEnable').onclick=()=>ensureNotify();
+$('sendSystemPreview').onclick=sendSystemPreview;
 $('exportBtn').onclick=exportData;
 $('importBtn').onclick=()=>$('importFile').click();
 $('importFile').onchange=e=>{const f=e.target.files[0];if(f)importData(f);e.target.value=''};
@@ -9124,7 +9211,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261201-xb47').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261201-xb48').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -12693,6 +12780,16 @@ function execRemote(a, modelReply, userText) {
     try { new Notification(title, opts); } catch (e) {}
   }
 
+  async function notifyTest(level) {
+    const registration=await navigator.serviceWorker.getRegistration();
+    if(!registration || !registration.active)throw new Error('Notification worker not ready');
+    const copy=SYSTEM_PREVIEW[level];
+    const opts=notifyOpts({lv:level,ts:Date.now()},{
+      body:copy.effect+' · 记得喝水',tag:'xiaobu-reminder-preview',data:{},actions:[]
+    });
+    await registration.showNotification('小步 · '+copy.label+'预览',opts);
+  }
+
   /* 通知被点（完成 / 推迟 / 打开）后统一走这里 */
   function applyAct(act, id) {
     var arr = T();
@@ -12740,70 +12837,6 @@ function execRemote(a, modelReply, userText) {
       if (Notification.permission !== 'granted') return;
       notifyNow(t);
     };
-
-    // 覆盖 ensureNotify：授权后顺手发一条"已就绪"
-    window.ensureNotify = function () {
-      if (Notification.permission === 'denied') {
-        doToast('通知被拒绝了，去浏览器设置里打开');
-        return;
-      }
-      Notification.requestPermission().then(function (p) {
-        try { window.refreshNotifyStatus(); } catch (e) {}
-        if (p === 'granted') {
-          doToast('通知已开启 · 刷别的 App 也会弹');
-          var reg = swReady();
-          if (reg && reg.then) {
-            reg.then(function (r) {
-              return r.showNotification('小步 · 通知已就绪', {
-                body: '到点会从系统通知栏提醒你，可以先发一条测试看看',
-                tag: 'hello', icon: 'icon.svg', badge: 'icon.svg'
-              });
-            }).catch(function () {});
-          }
-        } else {
-          doToast('未授权，页面内提醒仍然可用');
-        }
-      }).catch(function () { doToast('授权失败'); });
-    };
-
-    // 覆盖 refreshNotifyStatus：文案更准 + 提示安装
-    window.refreshNotifyStatus = function () {
-      var el = X$('notifyStatus'); if (!el) return;
-      var p = Notification.permission;
-      var standalone = false;
-      try {
-        standalone = window.matchMedia('(display-mode: standalone)').matches || !!window.navigator.standalone;
-      } catch (e) {}
-      var base = p === 'granted' ? '已开启 · 刷抖音时也会弹'
-        : p === 'denied' ? '已被拒绝 · 去浏览器设置里改'
-          : '未授权 · 点这里开启';
-      el.textContent = base + (standalone ? '（已按主屏应用运行）' : '（建议添加到主屏）');
-    };
-
-    // 测试按钮
-    var card = X$('notifyCard');
-    if (card && !X$('notifyTest')) {
-      var b = document.createElement('button');
-      b.className = 'mini-btn';
-      b.id = 'notifyTest';
-      b.textContent = '发一条测试通知';
-      b.style.marginTop = '9px';
-      card.appendChild(b);
-      b.onclick = function (e) {
-        e.stopPropagation();
-        if (Notification.permission !== 'granted') { window.ensureNotify(); return; }
-        doToast('3 秒后弹出，现在切到别的 App 试试');
-        setTimeout(function () {
-          notifyNow({
-            id: 'demo-' + Date.now(),
-            title: '到点了：喝一杯水',
-            ts: Date.now(),
-            lv: 3,
-            note: '这就是你在刷抖音时看到的样子'
-          });
-        }, 3000);
-      };
-    }
 
     // SW 回传的动作（App 在前台时）
     try {
@@ -12905,7 +12938,7 @@ function execRemote(a, modelReply, userText) {
     if (!S.msgs.length) greet(true); else render();
   }
 
-  window.XiaoBu = { open: open, close: close, boot: boot, say: say, notify: notifyNow, arm: armNotify, preview: preview, _state: S };
+  window.XiaoBu = { open: open, close: close, boot: boot, say: say, notify: notifyNow, notifyTest: notifyTest, arm: armNotify, preview: preview, _state: S };
 /* 测试与调试入口（Phase 1） */
 window.XiaoBu._p1 = {
   tools: AITools, run: function (p) { return AITools.run(p); },
