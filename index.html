@@ -4006,7 +4006,7 @@ html:root :is(.card,.v2-task,.xb-card).family-task,
 html:root #calDayList .family-task{
   background:var(--family-glass)!important;border:1px solid var(--family-edge);
 }
-html:root .card.family-task{border-left:3px solid var(--family-accent);box-shadow:0 4px 17px var(--liquid-shadow)}
+html:root .card.family-task{box-shadow:0 4px 17px var(--liquid-shadow)}
 html[data-elder="on"]:root :is(.card,.v2-task,.xb-card).family-task,
 html[data-elder="on"]:root #calDayList .family-task{background:var(--family-bg)!important}
 .family-source{
@@ -4342,7 +4342,7 @@ html[data-elder="on"] .family-source{font-size:13px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261201-xb54</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261201-xb55</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -9713,7 +9713,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261201-xb54').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261201-xb55').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}

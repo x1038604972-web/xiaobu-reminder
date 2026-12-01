@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb54
-cache   : xiaobu-20261201-xb54
+version : xb55
+cache   : xiaobu-20261201-xb55
 built   : 2026-12-01
-note    : 增加家庭组卡片与聊天代添加，将分类移到任务页
+note    : 移除家庭组卡片左侧的亮色竖边
