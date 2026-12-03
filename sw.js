@@ -4,11 +4,11 @@
    ─ 其他来源（CDN / Supabase）：直接透传，失败就是失败，不拿 index.html 冒充
 */
 const PREFIX = 'xiaobu-';
-const CACHE='xiaobu-20261203-xb71';
+const CACHE='xiaobu-20261203-xb72';
 const OFFLINE_HTML = './index.html';
 
-const ASSETS = ['./', './app-pattern-light.png', './app-pattern-dark.png', './profile-nav.css?v=xb71', './family-groups.js?v=xb71', './index.html', './manifest.webmanifest', './icon.svg', './ava-96.png',
-  './xiaobu-mascot-flat.png', './ic-set.png', './ic-set-dark.png', './icon-192.png', './icon-512.png', './maskable-512.png', './apple-touch-icon.png', './vendor/supabase-js-2.45.4.min.js'];
+const ASSETS = ['./', './app-pattern-light.png', './app-pattern-dark.png', './profile-nav.css?v=xb72', './family-groups.js?v=xb72', './index.html', './manifest.webmanifest?v=xb72', './ava-96.png',
+  './xiaobu-rabbit.png', './ic-set.png', './ic-set-dark.png', './xiaobu-rabbit-icon-192.png', './xiaobu-rabbit-icon-512.png', './xiaobu-rabbit-maskable-512.png', './xiaobu-rabbit-touch-180.png', './vendor/supabase-js-2.45.4.min.js'];
 
 const STATIC_RE = /\.(?:css|js|mjs|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|json)$/i;
 const scopeUrl = new URL(self.registration.scope);
@@ -135,8 +135,8 @@ self.addEventListener('push', e => {
     renotify: true,
     requireInteraction: level === 3,
     vibrate: level === 3 ? [0, 180, 90, 180, 90, 320] : [0, 120, 60, 120],
-    icon: 'icon-192.png',
-    badge: 'icon.svg',
+    icon: 'xiaobu-rabbit-icon-192.png',
+    badge: 'xiaobu-rabbit.png',
     data: { id: d.id, ts: d.ts },
     actions: [{ action: 'done', title: '完成' }, { action: 'later', title: '推迟 10 分钟' }]
   }));

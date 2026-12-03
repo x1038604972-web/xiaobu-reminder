@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>小步 · 说出来，就有人替你记住</title>
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest?v=xb72">
 <!-- 【Step1-B】supabase-js 2.45.4 自托管（MIT，见 vendor/LICENSE-supabase-js.txt），不再依赖 CDN -->
 <script defer src="vendor/supabase-js-2.45.4.min.js" onload="window.__sbSdkOk=1" onerror="window.__sbSdkFailed=1"></script>
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="xiaobu-rabbit-icon-192.png">
+<link rel="apple-touch-icon" href="xiaobu-rabbit-touch-180.png">
 <style>
 :root{
   --paper:#F6F1E8;--bg:#F6F1E8;--surface:#FFFCF6;
@@ -664,10 +664,6 @@ html[data-mode="dark"]{
   mask:radial-gradient(farthest-side,transparent calc(100% - 1.4px),#000 calc(100% - .7px));
   animation:bootRingIn .9s .24s var(--ease) forwards,bootRingDrift 24s linear infinite}
 .boot-mark__glyph{width:100%;height:100%;position:relative;overflow:hidden;border-radius:inherit}
-.boot-foot{position:absolute;top:0;bottom:0;width:50%;background:url(icon-192.png) no-repeat;background-size:76px 76px;animation:bootStep 1.1s ease-in-out infinite}
-.boot-foot--left{left:0;background-position:0 0}
-.boot-foot--right{right:0;background-position:100% 0;animation-delay:-.55s}
-@keyframes bootStep{0%,54%,100%{background-position-y:0}24%{background-position-y:-4px}}
 .boot-word{margin-top:28px;font-size:28px;font-weight:800;color:var(--boot-word);
   letter-spacing:.34em;padding-left:.34em;animation:bootWordIn 1s .24s var(--ease) both}
 .boot-slogan{margin-top:14px;font-family:"STKaiti","KaiTi","Kaiti SC","Songti SC",serif;
@@ -4090,7 +4086,7 @@ html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
 html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
 html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
-<link rel="stylesheet" href="profile-nav.css?v=xb71">
+<link rel="stylesheet" href="profile-nav.css?v=xb72">
 </head>
 <body>
 <div class="phone">
@@ -4144,10 +4140,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
     <div class="boot-stack">
       <div class="boot-mark">
         <span class="boot-mark__ring" aria-hidden="true"></span>
-        <span class="boot-mark__glyph" aria-hidden="true">
-          <i class="boot-foot boot-foot--left"></i>
-          <i class="boot-foot boot-foot--right"></i>
-        </span>
+        <img class="boot-mark__glyph" src="xiaobu-rabbit-icon-192.png" alt="">
       </div>
       <div class="boot-word">小步</div>
       <div class="boot-slogan">说出来，就有人替你记住</div>
@@ -4165,10 +4158,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
   </div>
 
   <div class="welcome" id="welcome">
-    <svg class="welcome-mark" viewBox="0 0 1024 1024" aria-label="小步">
-      <rect width="1024" height="1024" rx="232" fill="var(--brand)"/>
-      <path d="M320 510L450 640L770 300" fill="none" stroke="#FFFBF2" stroke-width="112" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
+    <img class="welcome-mark" src="xiaobu-rabbit-icon-192.png" alt="小步">
     <h1>小步</h1>
     <div class="ws">说出来，就有人替你记住<br>用邮箱注册，事项会按账号保存在这台设备上</div>
     <button class="wbtn" style="background:var(--brand);color:#FFFBF2" id="loginEmail"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>邮箱注册 / 登录</button>
@@ -4407,7 +4397,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261203-xb71</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261203-xb72</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4853,7 +4843,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb71"></script>
+<script src="family-groups.js?v=xb72"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -6266,7 +6256,7 @@ function renderSystemPreview(level){
   $('reminderStage').classList.remove('reminder-card');
   $('reminderPreviewHint').textContent=item.detail;
   sample.innerHTML='<article class="system-notice reminder-card" data-level="'+level+'" data-reminder-level="'+level+'">'+
-    '<div class="system-notice-head"><img src="icon-192.png" alt="">小步 <span class="system-notice-level">'+item.label+'</span><time>现在</time></div>'+
+    '<div class="system-notice-head"><img src="xiaobu-rabbit-icon-192.png" alt="">小步 <span class="system-notice-level">'+item.label+'</span><time>现在</time></div>'+
     '<h3>记得喝水</h3><p>'+item.effect+'</p></article>';
 }
 async function sendSystemPreview(){
@@ -8053,7 +8043,7 @@ const GUIDE_STEPS=[
     practice(state){
       return '<p class="demo-example">我明天有哪些安排？</p>'+
         (state.asked
-          ? '<p class="demo-reply"><img src="xiaobu-mascot-flat.png" alt="">明天 19:00 '+GUIDE_TASK+'，这条练习任务'+(state.done?'已经完成了。':'还没完成。')+'</p>'
+          ? '<p class="demo-reply"><img src="xiaobu-rabbit.png" alt="">明天 19:00 '+GUIDE_TASK+'，这条练习任务'+(state.done?'已经完成了。':'还没完成。')+'</p>'
           : '<button type="button" class="demo-try" data-guide-action="ask">试问小步</button>');
     }
   }
@@ -9758,7 +9748,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261203-xb71').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261203-xb72').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -10567,7 +10557,7 @@ try{
     box.setAttribute('aria-label', '小步助手');
     box.innerHTML =
       '<div class="xb-head">' +
-        '<div class="xb-ava" id="xbAva"><span class="xb-face"><img src="xiaobu-mascot-flat.png" alt="小步"></span><i></i></div>' +
+        '<div class="xb-ava" id="xbAva"><span class="xb-face"><img src="xiaobu-rabbit.png" alt="小步"></span><i></i></div>' +
         '<div class="xb-id"><b>小步</b><span id="xbSub">会记事，也会替你动手</span></div>' +
         '<button class="xb-ico" id="xbSetBtn" aria-label="设置">' + ICON_GEAR + '</button>' +
         '<button class="xb-ico" id="xbClose" aria-label="关闭">✕</button>' +
@@ -10871,7 +10861,7 @@ try{
   function msgHTML(m) {
     if (m.hero) {
       return '<div class="xb-hero">' +
-        '<img class="xb-hero-img" src="xiaobu-mascot-flat.png" alt="小步">' +
+        '<img class="xb-hero-img" src="xiaobu-rabbit.png" alt="小步">' +
         '<div class="xb-hero-name">小步</div>' +
         '<div class="xb-hero-sub">智能提醒伙伴</div>' +
         '<div class="xb-hero-tip">说出来，我就替你记住——\n也会替你把时间改好。</div>' +
@@ -10880,7 +10870,7 @@ try{
     if (m.r === 'u') return '<div class="xb-row me"><div class="xb-bb">' + esc(m.t) + '</div></div>';
     var inner = esc(m.t).replace(/\n/g, '<br>');
     if (m.card) inner += cardHTML(m.card);
-    return '<div class="xb-row"><div class="xb-mini"><span class="xb-face"><img src="xiaobu-mascot-flat.png" alt=""></span></div><div class="xb-bb">' + inner + '</div></div>';
+    return '<div class="xb-row"><div class="xb-mini"><span class="xb-face"><img src="xiaobu-rabbit.png" alt=""></span></div><div class="xb-bb">' + inner + '</div></div>';
   }
 
   function cardHTML(c) {
@@ -10916,7 +10906,7 @@ try{
     var d = document.createElement('div');
     d.className = 'xb-row';
     d.id = 'xbTyping';
-    d.innerHTML = '<div class="xb-mini"><span class="xb-face"><img src="xiaobu-mascot-flat.png" alt=""></span></div><div class="xb-typing"><i></i><i></i><i></i></div>';
+    d.innerHTML = '<div class="xb-mini"><span class="xb-face"><img src="xiaobu-rabbit.png" alt=""></span></div><div class="xb-typing"><i></i><i></i><i></i></div>';
     body.appendChild(d);
     body.scrollTop = body.scrollHeight;
   }
@@ -13492,8 +13482,8 @@ function execRemote(a, modelReply, userText) {
       tag: 'task-' + (t.id || 'x'),
       renotify: true,
       requireInteraction: lv === 3,
-      icon: 'notify-icon.png',
-      badge: 'notify-icon.png',
+      icon: 'xiaobu-rabbit-icon-192.png',
+      badge: 'xiaobu-rabbit.png',
       silent: lv === 1,
       data: { id: t.id, ts: t.ts },
       actions: [
