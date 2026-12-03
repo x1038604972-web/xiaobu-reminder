@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb59
-cache   : xiaobu-20261203-xb59
+version : xb58
+cache   : xiaobu-20261203-xb58
 built   : 2026-12-03
-note    : 移除会员方案卡片与弹窗
+note    : 悬浮底栏与滑动选中效果，重排个人卡片、使用统计和账号入口
