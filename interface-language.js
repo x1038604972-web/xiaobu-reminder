@@ -81,6 +81,10 @@
     ['分类','Categories','カテゴリ','Категории'],
     ['下一条','Up next','次の予定','Следующая'],
     ['已过时间','Overdue','期限超過','Просрочено'],
+    ['过时间了','Overdue','期限超過','Просрочено'],
+    ['普通提醒','Reminder','通常のリマインダー','Напоминание'],
+    ['重要 · 请优先处理','Important · Please prioritize','重要・優先してください','Важно · В первую очередь'],
+    ['家人给你添加了提醒','A family member added a reminder','家族からリマインダーが届きました','Новое напоминание от семьи'],
     ['已过','Overdue','期限超過','Просрочено'],
     ['未处理','Pending','未処理','Ожидает'],
     ['批量','Select','一括選択','Выбрать'],
@@ -254,6 +258,19 @@
     if (exact) return exact[index];
     const relative = text.match(/^(今天|明天|后天)(\s+\d{1,2}:\d{2})$/);
     if (relative) return dictionary.get(relative[1])[index] + relative[2];
+    if (element.id === 'sumTitle') {
+      const overdue = text.match(/^有 (\d+) 件已经过时间了$/);
+      if (overdue) {
+        const count = Number(overdue[1]);
+        return [text, count + (count === 1 ? ' task is overdue' : ' tasks are overdue'),
+          '期限を過ぎた予定が' + count + '件あります', 'Просрочено задач: ' + count][index];
+      }
+    }
+    if (element.id === 'modalLv') {
+      const repeat = text.match(/^(普通提醒|重要 · 请优先处理) · 第 (\d+) 次$/);
+      if (repeat) return dictionary.get(repeat[1])[index] + ' · ' +
+        ['','Reminder ' + repeat[2],repeat[2] + '回目','Напоминание №' + repeat[2]][index];
+    }
     const ongoing = text.match(/^(\d+) 件还在路上，先挑一件走一步$/);
     if (ongoing && element.id === 'v2Sub') {
       const n = ongoing[1];

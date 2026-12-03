@@ -1,0 +1,197 @@
+.penguin-reminder {
+  --penguin-label: var(--brand-ink);
+  --penguin-fill: var(--surface);
+  --penguin-fill: color-mix(in srgb, var(--surface) 79%, var(--brand-soft));
+  --penguin-edge: var(--line);
+}
+
+[data-penguin-tone="ordinary"] {
+  --penguin-label: #825719;
+  --penguin-fill: #fff6e8;
+  --penguin-edge: #e9d5b5;
+}
+[data-penguin-tone="important"] {
+  --penguin-label: #962e28;
+  --penguin-fill: #fff1ef;
+  --penguin-edge: #eac0bc;
+}
+[data-penguin-tone="family"] {
+  --penguin-label: #69479a;
+  --penguin-fill: #f5effa;
+  --penguin-edge: #dfcdef;
+}
+html[data-mode="dark"] [data-penguin-tone="ordinary"] {
+  --penguin-label: #ffcf98;
+  --penguin-fill: #302a23;
+  --penguin-edge: #584633;
+}
+html[data-mode="dark"] [data-penguin-tone="important"] {
+  --penguin-label: #ffc1b8;
+  --penguin-fill: #362826;
+  --penguin-edge: #795049;
+}
+html[data-mode="dark"] [data-penguin-tone="family"] {
+  --penguin-label: #dfcef6;
+  --penguin-fill: #302a39;
+  --penguin-edge: #564762;
+}
+
+.penguin-speech {
+  display: grid;
+  grid-template-columns: clamp(48px, 16vw, 70px) minmax(0, 1fr);
+  align-items: start;
+  gap: 13px;
+}
+.penguin-speaker {
+  aspect-ratio: 1;
+  align-self: start;
+  margin-top: 3px;
+  overflow: hidden;
+  border: 1px solid #7774;
+  border-radius: 50%;
+  background: radial-gradient(circle at 43% 27%, #e2eee7, #bccdc4 75%);
+}
+html[data-mode="dark"] .penguin-speaker {
+  background: radial-gradient(circle at 43% 27%, #547266, #30443b 75%);
+}
+.penguin-speaker::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: url("xiaobu-penguin.png") 50% 10% / 205% no-repeat;
+  transform: scaleX(-1);
+}
+.penguin-speaker.penguin-portrait-ready::before { display: none }
+.penguin-speaker canvas { display: block; width: 100%; height: 100% }
+.penguin-bubble {
+  position: relative;
+  min-width: 0;
+  padding: 12px 13px;
+  background: var(--penguin-fill);
+  border: 1px solid var(--penguin-edge);
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+  transform-origin: left 28px;
+}
+.penguin-bubble::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 25px;
+  width: 10px;
+  height: 10px;
+  background: var(--penguin-fill);
+  border-left: 1px solid var(--penguin-edge);
+  border-bottom: 1px solid var(--penguin-edge);
+  border-radius: 0 0 0 2px;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.penguin-bubble .penguin-catchphrase {
+  margin: 0 0 3px;
+  color: var(--penguin-label);
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 700;
+}
+.penguin-bubble .penguin-label { color: var(--penguin-label) }
+.penguin-bubble .modal-top {
+  gap: 4px;
+  margin: 0 0 3px;
+}
+#modal[data-reminder-level] .penguin-bubble .modal-top { margin-bottom: 3px }
+.penguin-bubble .modal-lv,
+.penguin-bubble .reminder-badge {
+  padding: 0;
+  color: var(--penguin-label);
+  background: transparent;
+  letter-spacing: 0;
+  font-weight: 750;
+  line-height: 1.4;
+}
+.penguin-bubble .reminder-dismiss {
+  display: grid;
+  place-items: center;
+  margin-block: -8px;
+  margin-inline-end: -8px;
+}
+.penguin-bubble .reminder-dismiss[hidden] { display: none }
+.penguin-bubble h3,
+#familyNotice .penguin-bubble h2 {
+  font-size: 18px;
+  line-height: 1.37;
+  margin: 0 0 6px;
+}
+.penguin-bubble .modal-time { align-items: flex-start }
+.penguin-bubble .modal-time svg { flex: none; margin-top: 2px }
+.penguin-bubble .modal-note { margin-top: 8px }
+.penguin-bubble .sum-list { margin: 8px 0 0 }
+.penguin-bubble .sum-item:first-child { border-top: 1px solid var(--penguin-edge) }
+.penguin-bubble .sum-item:last-child { padding-bottom: 0; border-bottom: 0 }
+
+#modal.penguin-reminder,
+#sumModal.penguin-reminder,
+#familyNotice.penguin-reminder { max-inline-size: 460px }
+#modal.penguin-reminder > .modal-btns,
+#sumModal.penguin-reminder > .modal-btns { margin-top: 15px }
+#modal.penguin-reminder .mbtn,
+#sumModal.penguin-reminder .mbtn {
+  height: auto;
+  min-height: 44px;
+  padding: 7px;
+  line-height: 1.35;
+}
+#sumModal.penguin-reminder .mbtn.main { flex: 1.65 }
+#familyNotice .family-notices { gap: 0; margin: 8px 0 0 }
+#familyNotice .family-notices li {
+  padding: 8px 0;
+  border-radius: 0;
+  border-top: 1px solid var(--penguin-edge);
+  color: var(--ink);
+  background: transparent;
+}
+#familyNotice .family-notices li:last-child { padding-bottom: 0 }
+#familyNotice .family-notices small { color: var(--ink2) }
+#familyNotice #familyNoticeOk { margin-top: 13px }
+
+.penguin-banner {
+  gap: 6px;
+  padding: 8px;
+  border-left-width: 1px;
+  border-radius: 18px;
+}
+.penguin-banner .penguin-speech {
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 10px;
+}
+.penguin-banner .penguin-speaker { align-self: center; margin-top: 0 }
+.penguin-banner .penguin-bubble { padding: 7px 8px; border-radius: 11px }
+.penguin-banner .penguin-bubble::before { top: 17px }
+.penguin-banner .penguin-bubble strong {
+  display: inline;
+  white-space: normal;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.penguin-banner .penguin-bubble .penguin-catchphrase { display: inline }
+.penguin-banner .penguin-bubble > small { margin: 0 }
+.penguin-banner .reminder-dismiss { margin-left: 0 }
+.penguin-banner .reminder-banner-action { padding-inline: 4px }
+.penguin-reminder.penguin-speaking .penguin-bubble { animation: penguin-reminder-enter .42s ease-out }
+@keyframes penguin-reminder-enter {
+  from { opacity: .57; transform: translateX(-4px) scale(.98) }
+  to { opacity: 1; transform: none }
+}
+@media (max-width: 375px) {
+  .penguin-speech { gap: 9px }
+  .penguin-bubble { padding: 9px }
+  .penguin-banner .penguin-speech { grid-template-columns: 33px minmax(0, 1fr) }
+  #modal.penguin-reminder, #sumModal.penguin-reminder { padding-inline: 13px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .penguin-reminder.penguin-speaking .penguin-bubble { animation: none }
+}
