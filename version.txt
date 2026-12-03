@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb62
-cache   : xiaobu-20261203-xb62
+version : xb63
+cache   : xiaobu-20261203-xb63
 built   : 2026-12-03
-note    : 精简首页和进度页，统一任务分类图标
+note    : 主要卡片和底栏采用中性液态玻璃材质

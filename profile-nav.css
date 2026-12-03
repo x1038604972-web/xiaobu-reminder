@@ -206,3 +206,92 @@ html[data-elder="on"] #accountCard.profile-layout .profile-shortcut{
 @media(max-width:350px){
   #accountCard.profile-layout .profile-shortcut{padding-inline:5px;column-gap:3px}
 }
+/* 中性玻璃：卡片、日历和底部控件共用无色表面。 */
+:root{
+  --neutral-glass-base:rgb(247 247 247 / .69);
+  --neutral-glass-solid:#f3f3f3;
+  --neutral-glass-rim:rgb(255 255 255 / .86);
+  --neutral-glass-edge:rgb(55 55 55 / .32);
+  --neutral-glass-sheen:rgb(255 255 255 / .50);
+  --neutral-control:#444;
+  --neutral-on-control:#fff;
+  --neutral-control-soft:rgb(55 55 55 / .12);
+  --neutral-control-text:#252525;
+}
+html[data-mode="dark"]{
+  --neutral-glass-base:rgb(33 33 33 / .68);
+  --neutral-glass-solid:#242424;
+  --neutral-glass-rim:rgb(255 255 255 / .49);
+  --neutral-glass-edge:rgb(255 255 255 / .29);
+  --neutral-glass-sheen:rgb(255 255 255 / .19);
+  --neutral-control:#c8c8c8;
+  --neutral-on-control:#242424;
+  --neutral-control-soft:rgb(240 240 240 / .18);
+  --neutral-control-text:#f5f5f5;
+}
+@media(prefers-color-scheme:dark){
+  html[data-mode="auto"]{
+    --neutral-glass-base:rgb(33 33 33 / .68);
+    --neutral-glass-solid:#242424;
+    --neutral-glass-rim:rgb(255 255 255 / .49);
+    --neutral-glass-edge:rgb(255 255 255 / .29);
+    --neutral-glass-sheen:rgb(255 255 255 / .19);
+    --neutral-control:#c8c8c8;
+  --neutral-on-control:#242424;
+    --neutral-control-soft:rgb(240 240 240 / .18);
+    --neutral-control-text:#f5f5f5;
+  }
+}
+html:root :is(#view-today .card:not(.habit-card,.terminus,.family-task),
+             #view-alerts .v2-task:not(.family-task),.v2-cats,.v2-month,.cal-grid,.quick,.tabbar){
+  --neutral-glass-blur:10px;
+  background:
+    radial-gradient(ellipse at 12% 0%,var(--neutral-glass-sheen),transparent 64%),
+    radial-gradient(ellipse at 87% 105%,var(--neutral-glass-sheen),transparent 42%),
+    var(--neutral-glass-base)!important;
+  border-color:var(--neutral-glass-edge)!important;
+  box-shadow:
+    inset 0 1px 1px var(--neutral-glass-rim),
+    inset 0 -1px 2px var(--neutral-glass-edge),
+    0 7px 22px rgb(0 0 0 / .22)!important;
+  -webkit-backdrop-filter:grayscale(1) blur(var(--neutral-glass-blur));
+  backdrop-filter:grayscale(1) blur(var(--neutral-glass-blur));
+}
+html:root :is(.quick,.tabbar){
+  --neutral-glass-blur:14px;
+  --brand:var(--neutral-control);
+  --brand-press:var(--neutral-control);
+  --brand-soft:var(--neutral-control-soft);
+  --brand-ink:var(--neutral-control-text);
+  background:
+    linear-gradient(166deg,var(--neutral-glass-sheen),transparent 36%,transparent 68%,var(--neutral-glass-sheen)),
+    color-mix(in srgb,var(--neutral-glass-base) 82%,transparent)!important;
+}
+html:root :is(.quick .mic-btn,.quick .quick-more){
+  color:var(--neutral-control-text);
+  background:var(--neutral-control-soft);
+}
+html:root :is(.quick .mic-btn,.quick .quick-more) svg{color:currentColor}
+html:root .tabbar .tab-add{color:var(--neutral-on-control)}
+html:root #calGrid .cal-cell.sel:not(.d-done){
+  background:var(--neutral-control-soft)!important;
+}
+html:root #calGrid :is(.cal-cell.today,.cal-cell.sel){
+  --brand:var(--neutral-control);
+  --brand-ink:var(--neutral-control-text);
+  --brand-press:var(--neutral-control-text);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html:root :is(#view-today .card:not(.habit-card,.terminus,.family-task),
+               #view-alerts .v2-task:not(.family-task),.v2-cats,.v2-month,.cal-grid,.quick,.tabbar){
+    background:var(--neutral-glass-solid)!important;
+  }
+}
+html:is([data-perf="on"],[data-elder="on"]):root
+:is(#view-today .card:not(.habit-card,.terminus,.family-task),
+    #view-alerts .v2-task:not(.family-task),.v2-cats,.v2-month,.cal-grid,.quick,.tabbar){
+  background:var(--neutral-glass-solid)!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
