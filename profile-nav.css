@@ -154,3 +154,55 @@ html[data-elder="on"] #accountCard .profile-shortcut{min-height:80px}
   #accountCard .profile-shortcut{padding-inline:6px}
   #familyEntry .hub-avatar:nth-child(n+2){display:none}
 }
+
+/* 个人页：身份、统计、常用入口 */
+html:root #view-me #accountCard.profile-layout{
+  padding:16px 4px 4px;
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+}
+#view-me #accountCard.profile-layout::before,
+#view-me #accountCard.profile-layout::after{display:none}
+#accountCard.profile-layout .profile-card-top{padding:0 8px;gap:12px}
+#accountCard.profile-layout #accAvatar{
+  width:clamp(48px,16vw,68px);
+  height:clamp(48px,16vw,68px);
+  flex-shrink:0;
+}
+#accountCard.profile-layout .acc-name{font-size:clamp(18px,5vw,24px)}
+#accountCard.profile-layout .profile-stats{
+  margin:22px 0 12px;
+  padding:0 0 14px;
+}
+#accountCard.profile-layout .profile-stats div{border:0}
+#accountCard.profile-layout .profile-stats dd{font-size:clamp(22px,6vw,28px)}
+#accountCard.profile-layout .profile-shortcuts{gap:7px}
+#accountCard.profile-layout .profile-shortcut{
+  display:grid;
+  grid-template-columns:18px minmax(0,1fr);
+  grid-template-areas:"icon label" "icon detail";
+  grid-auto-rows:min-content;
+  align-content:center;
+  align-items:center;
+  column-gap:5px;
+  row-gap:4px;
+  min-height:66px;
+  padding:7px;
+  border-radius:10px;
+  background:color-mix(in srgb,var(--ink) 7%,var(--surface));
+}
+#accountCard.profile-layout .profile-shortcut-icon{grid-area:icon}
+#accountCard.profile-layout .profile-shortcut strong{grid-area:label}
+#accountCard.profile-layout .profile-shortcut small{grid-area:detail}
+#accountCard.profile-layout #familyEntryAvatars{display:none}
+#accountCard.profile-layout .profile-manage{padding:0 9px}
+html[data-elder="on"] #accountCard.profile-layout .profile-shortcut{
+  grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"icon" "label" "detail";
+  min-height:79px;
+}
+@media(max-width:350px){
+  #accountCard.profile-layout .profile-shortcut{padding-inline:5px;column-gap:3px}
+}
