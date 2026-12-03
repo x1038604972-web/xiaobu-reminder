@@ -2606,7 +2606,7 @@ html[data-mode="dark"] .xb-set .xb-actions button{background:#20241F;border-colo
   padding:10px 18px 4px;animation:xbIn .34s var(--ease)}
 .xb-hero:only-child{margin:auto 0}
 .xb-hero-img{width:118px;height:auto;margin-bottom:2px;
-  filter:drop-shadow(0 10px 22px rgba(35,32,28,.16));animation:xbFloat 3.4s ease-in-out infinite}
+  animation:xbFloat 3.4s ease-in-out infinite}
 @keyframes xbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .xb-hero-name{font-size:19px;font-weight:800;color:var(--ink);letter-spacing:1px}
 .xb-hero-sub{font-size:11px;color:var(--brand);letter-spacing:3px;margin-top:3px;font-weight:700}
@@ -4090,7 +4090,7 @@ html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
 html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
 html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
-<link rel="stylesheet" href="profile-nav.css?v=xb70">
+<link rel="stylesheet" href="profile-nav.css?v=xb71">
 </head>
 <body>
 <div class="phone">
@@ -4407,7 +4407,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261203-xb70</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261203-xb71</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4853,7 +4853,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb70"></script>
+<script src="family-groups.js?v=xb71"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -8053,7 +8053,7 @@ const GUIDE_STEPS=[
     practice(state){
       return '<p class="demo-example">我明天有哪些安排？</p>'+
         (state.asked
-          ? '<p class="demo-reply"><img src="body-320.png" alt="">明天 19:00 '+GUIDE_TASK+'，这条练习任务'+(state.done?'已经完成了。':'还没完成。')+'</p>'
+          ? '<p class="demo-reply"><img src="xiaobu-mascot-flat.png" alt="">明天 19:00 '+GUIDE_TASK+'，这条练习任务'+(state.done?'已经完成了。':'还没完成。')+'</p>'
           : '<button type="button" class="demo-try" data-guide-action="ask">试问小步</button>');
     }
   }
@@ -9758,7 +9758,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261203-xb70').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261203-xb71').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -10567,7 +10567,7 @@ try{
     box.setAttribute('aria-label', '小步助手');
     box.innerHTML =
       '<div class="xb-head">' +
-        '<div class="xb-ava" id="xbAva"><span class="xb-face"><img src="body-320.png" alt="小步"></span><i></i></div>' +
+        '<div class="xb-ava" id="xbAva"><span class="xb-face"><img src="xiaobu-mascot-flat.png" alt="小步"></span><i></i></div>' +
         '<div class="xb-id"><b>小步</b><span id="xbSub">会记事，也会替你动手</span></div>' +
         '<button class="xb-ico" id="xbSetBtn" aria-label="设置">' + ICON_GEAR + '</button>' +
         '<button class="xb-ico" id="xbClose" aria-label="关闭">✕</button>' +
@@ -10871,7 +10871,7 @@ try{
   function msgHTML(m) {
     if (m.hero) {
       return '<div class="xb-hero">' +
-        '<img class="xb-hero-img" src="body-320.png" alt="小步">' +
+        '<img class="xb-hero-img" src="xiaobu-mascot-flat.png" alt="小步">' +
         '<div class="xb-hero-name">小步</div>' +
         '<div class="xb-hero-sub">智能提醒伙伴</div>' +
         '<div class="xb-hero-tip">说出来，我就替你记住——\n也会替你把时间改好。</div>' +
@@ -10880,7 +10880,7 @@ try{
     if (m.r === 'u') return '<div class="xb-row me"><div class="xb-bb">' + esc(m.t) + '</div></div>';
     var inner = esc(m.t).replace(/\n/g, '<br>');
     if (m.card) inner += cardHTML(m.card);
-    return '<div class="xb-row"><div class="xb-mini"><span class="xb-face"><img src="body-320.png" alt=""></span></div><div class="xb-bb">' + inner + '</div></div>';
+    return '<div class="xb-row"><div class="xb-mini"><span class="xb-face"><img src="xiaobu-mascot-flat.png" alt=""></span></div><div class="xb-bb">' + inner + '</div></div>';
   }
 
   function cardHTML(c) {
@@ -10916,7 +10916,7 @@ try{
     var d = document.createElement('div');
     d.className = 'xb-row';
     d.id = 'xbTyping';
-    d.innerHTML = '<div class="xb-mini"><span class="xb-face"><img src="body-320.png" alt=""></span></div><div class="xb-typing"><i></i><i></i><i></i></div>';
+    d.innerHTML = '<div class="xb-mini"><span class="xb-face"><img src="xiaobu-mascot-flat.png" alt=""></span></div><div class="xb-typing"><i></i><i></i><i></i></div>';
     body.appendChild(d);
     body.scrollTop = body.scrollHeight;
   }

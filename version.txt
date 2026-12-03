@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb70
-cache   : xiaobu-20261203-xb70
+version : xb71
+cache   : xiaobu-20261203-xb71
 built   : 2026-12-03
-note    : 统一首页问候区各行间隔
+note    : 小步形象改为平面手绘插画

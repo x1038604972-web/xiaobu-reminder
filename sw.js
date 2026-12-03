@@ -4,11 +4,11 @@
    ─ 其他来源（CDN / Supabase）：直接透传，失败就是失败，不拿 index.html 冒充
 */
 const PREFIX = 'xiaobu-';
-const CACHE='xiaobu-20261203-xb70';
+const CACHE='xiaobu-20261203-xb71';
 const OFFLINE_HTML = './index.html';
 
-const ASSETS = ['./', './app-pattern-light.png', './app-pattern-dark.png', './profile-nav.css?v=xb70', './family-groups.js?v=xb70', './index.html', './manifest.webmanifest', './icon.svg', './ava-96.png',
-  './body-320.png', './ic-set.png', './ic-set-dark.png', './icon-192.png', './icon-512.png', './maskable-512.png', './apple-touch-icon.png', './vendor/supabase-js-2.45.4.min.js'];
+const ASSETS = ['./', './app-pattern-light.png', './app-pattern-dark.png', './profile-nav.css?v=xb71', './family-groups.js?v=xb71', './index.html', './manifest.webmanifest', './icon.svg', './ava-96.png',
+  './xiaobu-mascot-flat.png', './ic-set.png', './ic-set-dark.png', './icon-192.png', './icon-512.png', './maskable-512.png', './apple-touch-icon.png', './vendor/supabase-js-2.45.4.min.js'];
 
 const STATIC_RE = /\.(?:css|js|mjs|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|json)$/i;
 const scopeUrl = new URL(self.registration.scope);
