@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb67
-cache   : xiaobu-20261203-xb67
+version : xb68
+cache   : xiaobu-20261203-xb68
 built   : 2026-12-03
-note    : 独立系统设置、增强导航栏折射并收紧首页排版
+note    : 语音入口移入新增任务，小步悬浮按钮取代底部输入栏

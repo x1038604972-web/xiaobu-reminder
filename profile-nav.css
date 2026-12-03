@@ -1,7 +1,7 @@
 /* 悬浮导航 */
 .bottom{padding-bottom:max(8px,var(--safe-bottom))}
 .bottom > .home-ind{display:none}
-.scroll{clip-path:none;padding-bottom:calc(190px + var(--safe-bottom))}
+.scroll{clip-path:none;padding-bottom:0;scroll-padding-bottom:calc(138px + var(--safe-bottom))}
 html:root .tabbar{
   --nav-inset:6px;
   display:grid;
@@ -243,7 +243,7 @@ html[data-mode="dark"]{
   }
 }
 html:root :is(#view-today .card:not(.habit-card,.terminus,.family-task),
-             #view-alerts .v2-task:not(.family-task),.v2-cats,.v2-month,.cal-grid,#view-me .sec > .set-card:not(:where(#accountCard)),#view-settings .settings-options,.quick,.tabbar){
+             #view-alerts .v2-task:not(.family-task),.v2-cats,.v2-month,.cal-grid,#view-me .sec > .set-card:not(:where(#accountCard)),#view-settings .settings-options,.tabbar){
   --neutral-glass-blur:10px;
   background:
     radial-gradient(ellipse at 12% 0%,var(--neutral-glass-sheen),transparent 64%),
@@ -257,7 +257,7 @@ html:root :is(#view-today .card:not(.habit-card,.terminus,.family-task),
   -webkit-backdrop-filter:grayscale(1) blur(var(--neutral-glass-blur));
   backdrop-filter:grayscale(1) blur(var(--neutral-glass-blur));
 }
-html:root :is(.quick,.tabbar){
+html:root .tabbar{
   --neutral-glass-blur:14px;
   --brand:var(--neutral-control);
   --brand-press:var(--neutral-control);
@@ -267,11 +267,6 @@ html:root :is(.quick,.tabbar){
     linear-gradient(166deg,var(--neutral-glass-sheen),transparent 36%,transparent 68%,var(--neutral-glass-sheen)),
     color-mix(in srgb,var(--neutral-glass-base) 82%,transparent)!important;
 }
-html:root :is(.quick .mic-btn,.quick .quick-more){
-  color:var(--neutral-control-text);
-  background:var(--neutral-control-soft);
-}
-html:root :is(.quick .mic-btn,.quick .quick-more) svg{color:currentColor}
 html:root .tabbar .tab-add{color:var(--neutral-on-control)}
 html:root #calGrid .cal-cell.sel:not(.d-done){
   background:var(--neutral-control-soft)!important;
@@ -283,13 +278,13 @@ html:root #calGrid :is(.cal-cell.today,.cal-cell.sel){
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   html:root :is(#view-today .card:not(.habit-card,.terminus,.family-task),
-               #view-alerts .v2-task:not(.family-task),.v2-cats,.v2-month,.cal-grid,#view-me .sec > .set-card:not(:where(#accountCard)),#view-settings .settings-options,.quick,.tabbar){
+               #view-alerts .v2-task:not(.family-task),.v2-cats,.v2-month,.cal-grid,#view-me .sec > .set-card:not(:where(#accountCard)),#view-settings .settings-options,.tabbar){
     background:var(--neutral-glass-solid)!important;
   }
 }
 html:is([data-perf="on"],[data-elder="on"]):root
 :is(#view-today .card:not(.habit-card,.terminus,.family-task),
-    #view-alerts .v2-task:not(.family-task),.v2-cats,.v2-month,.cal-grid,#view-me .sec > .set-card:not(:where(#accountCard)),#view-settings .settings-options,.quick,.tabbar){
+    #view-alerts .v2-task:not(.family-task),.v2-cats,.v2-month,.cal-grid,#view-me .sec > .set-card:not(:where(#accountCard)),#view-settings .settings-options,.tabbar){
   background:var(--neutral-glass-solid)!important;
   box-shadow:none!important;
   -webkit-backdrop-filter:none;
@@ -377,9 +372,6 @@ html[data-elder="on"]:root .scroll:has(#view-me.on){background:var(--me-backdrop
   }
   .preview-indicators{justify-self:end;display:flex}
   .phone{container-type:inline-size}
-}
-html[data-dock-refraction="on"]:not([data-elder="on"],[data-perf="on"]):root :is(.quick,.tabbar){
-  backdrop-filter:url(#dockRefraction) grayscale(1) blur(3px)!important;
 }
 
 /* 四个主页面共享文字层级、页面边线和卡片间距。 */
@@ -571,3 +563,69 @@ html[data-elder="on"] #view-today{--home-support-size:var(--support-size)}
 #view-today > .sec{margin-top:var(--home-section-gap)}
 #view-today.view > .sec::before{height:3px;margin-bottom:6px}
 #view-today > .sec > .sec-head{margin-bottom:8px}
+
+/* 录入留在任务表单，小步悬浮按钮跟随主导航。 */
+html:root .scroll > :is(#view-today,#view-alerts,#view-calendar,#view-me){
+  padding-bottom:calc(138px + var(--safe-bottom));
+}
+html[data-elder="on"]:root .scroll > :is(#view-today,#view-alerts,#view-calendar,#view-me){
+  padding-bottom:calc(148px + var(--safe-bottom));
+}
+html:root .toast{bottom:calc(130px + var(--safe-bottom))!important}
+.task-title-field{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:8px;
+}
+.task-title-field > .big-input{min-inline-size:0}
+.sheet-mic,.assistant-fab{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:2px;
+  color:var(--neutral-control-text);
+  font-size:11px;
+  font-weight:700;
+  line-height:1.1;
+}
+.sheet-mic{
+  inline-size:46px;
+  block-size:46px;
+  border-radius:12px;
+  background:var(--neutral-control-soft);
+}
+.sheet-mic[hidden]{display:none}
+.sheet-mic:focus-visible,.assistant-fab:focus-visible{
+  outline:2px solid currentColor;
+  outline-offset:2px;
+}
+#voiceMask{z-index:44}
+.assistant-fab{
+  position:absolute;
+  right:12px;
+  bottom:100%;
+  margin-bottom:4px;
+  inline-size:52px;
+  block-size:52px;
+  border:1px solid var(--neutral-glass-edge);
+  border-radius:50%;
+  background:linear-gradient(155deg,var(--neutral-glass-sheen),transparent 60%),var(--neutral-glass-base);
+  box-shadow:inset 0 1px 1px var(--neutral-glass-rim),0 5px 15px rgba(0,0,0,.20);
+  -webkit-backdrop-filter:grayscale(1) blur(8px);
+  backdrop-filter:grayscale(1) blur(8px);
+}
+html:is([data-elder="on"],[data-perf="on"]) .assistant-fab{
+  background:var(--neutral-glass-solid);
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+html[data-elder="on"] :is(.sheet-mic,.assistant-fab){
+  inline-size:54px;
+  block-size:54px;
+  font-size:12px;
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .assistant-fab{background:var(--neutral-glass-solid)}
+}
