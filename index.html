@@ -4091,11 +4091,52 @@ html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
 html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
 html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
-<link rel="stylesheet" href="profile-nav.css?v=xb64">
+<link rel="stylesheet" href="profile-nav.css?v=xb65">
 </head>
 <body>
 <div class="phone">
 <div class="app">
+  <div class="preview-status" aria-hidden="true">
+    <span id="previewTime"></span>
+    <span class="preview-island"></span>
+    <span class="preview-indicators">
+      <svg viewBox="0 0 56 15" width="56" height="15" fill="currentColor">
+        <rect x="0" y="10" width="2.8" height="4" rx=".8"/><rect x="4" y="8" width="2.8" height="6" rx=".8"/>
+        <rect x="8" y="5" width="2.8" height="9" rx=".8"/><rect x="12" y="2" width="2.8" height="12" rx=".8"/>
+        <path d="M19 6a8.2 8.2 0 0 1 11 0m-9 2.5a5.2 5.2 0 0 1 7 0m-5 2.5a2.4 2.4 0 0 1 3 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="24.5" cy="13" r=".9"/>
+        <rect x="35" y="2.7" width="18" height="10" rx="2.7" fill="none" stroke="currentColor" opacity=".65"/>
+        <rect x="36.8" y="4.5" width="14.4" height="6.4" rx="1.3"/>
+        <rect x="54" y="5.9" width="1.6" height="3.7" rx=".8" opacity=".65"/>
+      </svg>
+    </span>
+  </div>
+  <svg class="glass-definitions" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="dockRefraction" x="0" y="0" width="100%" height="100%" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+        <feImage href="data:image/png;base64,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" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="lens"/>
+        <feDisplacementMap in="SourceGraphic" in2="lens" scale=".23" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+  <script>
+    (() => {
+      const desktopPreview=matchMedia('(min-width:521px) and (hover:hover) and (pointer:fine)');
+      const time=document.getElementById('previewTime');
+      const formatter=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+      function showTime(){
+        if(desktopPreview.matches)time.textContent=formatter.format(new Date());
+      }
+      showTime();
+      desktopPreview.addEventListener('change',showTime);
+      setInterval(showTime,15000);
+      // iOS browsers use WebKit; keep their existing frosted-glass fallback.
+      if(/Chrome\//.test(navigator.userAgent) && !/iPhone|iPad|iPod/.test(navigator.userAgent) &&
+          CSS.supports('backdrop-filter','url(#dockRefraction)')){
+        document.documentElement.dataset.dockRefraction='on';
+      }
+    })();
+  </script>
 
   <div class="boot-splash" id="bootSplash" role="status" aria-live="polite" aria-label="正在进入小步">
     <div class="boot-splash__glow" aria-hidden="true"></div>
@@ -4416,7 +4457,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261203-xb64</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261203-xb65</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4799,7 +4840,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb64"></script>
+<script src="family-groups.js?v=xb65"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -9718,7 +9759,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261203-xb64').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261203-xb65').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}

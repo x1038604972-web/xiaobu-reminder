@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb64
-cache   : xiaobu-20261203-xb64
+version : xb65
+cache   : xiaobu-20261203-xb65
 built   : 2026-12-03
-note    : 个人页改为中性玻璃、灰阶底纹及控件
+note    : 底栏背景折射与 iPhone 18 Pro 桌面预览
