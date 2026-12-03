@@ -4091,7 +4091,7 @@ html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
 html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
 html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
-<link rel="stylesheet" href="profile-nav.css?v=xb65">
+<link rel="stylesheet" href="profile-nav.css?v=xb66">
 </head>
 <body>
 <div class="phone">
@@ -4210,17 +4210,17 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
         <div class="summary"><span class="dot"></span><span id="summaryTxt">正在加载…</span><button class="back-today" id="backToday" type="button">回到今天</button></div>
       </div>
       <div class="sec" id="termSec" style="display:none">
-        <div class="sec-head"><span class="sec-title">终 焉 时 刻</span><span class="sec-count" id="termCount"></span></div>
+        <div class="sec-head"><span class="sec-title">终焉时刻</span><span class="sec-count" id="termCount"></span></div>
         <div id="termList"></div>
         <div class="habit-tip">一万年后的提醒，留在今天的自己手里。</div>
       </div>
       <div class="sec" id="overdueSec" style="display:none">
-        <div class="sec-head"><span class="sec-title">已 过 时 间</span><button class="mini-btn" id="postponeAll">全部推迟到今天 20:00</button></div>
+        <div class="sec-head"><span class="sec-title">已过时间</span><button class="mini-btn" id="postponeAll">全部推迟到今天 20:00</button></div>
         <div id="overdueList"></div>
       </div>
       <button type="button" class="guide-entry" id="guideEntry" data-elder-extra><span>?</span> 跟着练习 <em id="guideCount" style="font-style:normal">4</em> 步，开始用小步 <b aria-hidden="true">→</b></button>
       <div class="sec">
-        <div class="sec-head"><span class="sec-title">待 办</span><button class="mini-btn" id="batchToggle" data-elder-extra>批量</button></div>
+        <div class="sec-head"><span class="sec-title">待办</span><button class="mini-btn" id="batchToggle" data-elder-extra>批量</button></div>
         <div class="day-jump" id="dayJump"></div>
         <div id="todoList"></div>
       </div>
@@ -4263,7 +4263,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
           </section>
         </div>
       </div>
-      <div class="sec" style="margin-top:12px">
+      <div class="sec">
         <div class="cal-head">
           <div class="cal-title" id="calTitle"></div>
           <div class="cal-nav"><button id="calPrev" aria-label="上个月">‹</button><button id="calToday">今</button><button id="calNext" aria-label="下个月">›</button></div>
@@ -4332,7 +4332,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
     </section>
 
     <section class="view" id="view-me">
-      <div class="sec" style="margin-top:8px">
+      <div class="sec">
         <div class="set-card auth-only profile-layout" id="accountCard" data-account="guest">
           <div class="profile-card-top">
             <div class="acc-avatar" id="accAvatar" aria-hidden="true">游</div>
@@ -4457,7 +4457,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261203-xb65</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261203-xb66</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4840,7 +4840,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb65"></script>
+<script src="family-groups.js?v=xb66"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -9759,7 +9759,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261203-xb65').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261203-xb66').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}

@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb65
-cache   : xiaobu-20261203-xb65
+version : xb66
+cache   : xiaobu-20261203-xb66
 built   : 2026-12-03
-note    : 底栏背景折射与 iPhone 18 Pro 桌面预览
+note    : 统一四个主页面的文字层级、间距和卡片边线

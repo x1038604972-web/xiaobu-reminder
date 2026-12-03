@@ -381,3 +381,114 @@ html[data-elder="on"]:root .scroll:has(#view-me.on){background:var(--me-backdrop
 html[data-dock-refraction="on"]:not([data-elder="on"],[data-perf="on"]):root :is(.quick,.tabbar){
   backdrop-filter:url(#dockRefraction) grayscale(1) blur(3px)!important;
 }
+
+/* 四个主页面共享文字层级、页面边线和卡片间距。 */
+.scroll > .view{
+  --page-title-size:24px;
+  --card-title-size:16px;
+  --section-title-size:14px;
+  --body-size:14px;
+  --support-size:12px;
+  --card-padding:16px;
+  --card-gap:12px;
+  --section-gap:20px;
+  --card-radius:18px;
+  font-size:var(--body-size);
+  line-height:1.5;
+}
+html[data-elder="on"] .scroll > .view{
+  --page-title-size:26px;
+  --card-title-size:18px;
+  --section-title-size:17px;
+  --body-size:16px;
+  --support-size:14px;
+}
+.scroll > .view > :is(.v2-home,.v2-tasks,.v2-prog){padding-inline:0}
+.scroll > .view > .sec{margin-top:var(--section-gap)}
+#view-calendar > .sec,
+#view-me > .sec{margin-top:var(--section-gap)}
+#view-me > .sec:first-child{margin-top:0}
+.scroll > .view :is(.v2-hi,.v2-page-hi b,.cal-title){
+  font-size:var(--page-title-size);
+  line-height:1.25;
+  font-weight:750;
+  letter-spacing:normal;
+}
+#view-today .v2-hero,
+#view-alerts .v2-page-hi,
+#view-calendar .cal-head{padding-inline:0}
+#view-today .v2-home > .summary{margin-inline:0}
+#view-today .v2-sub,
+.scroll > .view :is(.set-desc,.cal-day-meta,.note-line){
+  font-size:var(--body-size);
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.scroll > .view :is(.v2-date,.v2-page-hi span,.sec-count,.v2-group-h .n,.cal-lg),
+#view-today .summary,
+#view-me #accountCard :is(.acc-sub,.profile-stats dt,.profile-shortcut small){
+  font-size:var(--support-size);
+  line-height:1.5;
+  letter-spacing:normal;
+}
+.scroll > .view :is(.sec-title,.v2-group-h,.v2-sec-head,.v2-usage-head strong){
+  font-size:var(--section-title-size);
+  font-weight:700;
+  line-height:1.375;
+  letter-spacing:normal;
+}
+.scroll > .view .sec-head{margin:0 0 var(--card-gap);padding:0}
+.scroll > .view :is(.card .title,.v2-task .tt,.set-card .set-title,.cal-day-title){
+  font-size:var(--card-title-size);
+  font-weight:700;
+  line-height:1.375;
+  letter-spacing:normal;
+  overflow-wrap:anywhere;
+}
+.scroll > .view :is(.card .meta,.v2-task .mt){gap:6px;margin-top:6px}
+.scroll > .view :is(.card .meta .tag,.v2-task .mt){
+  font-size:var(--support-size);
+  line-height:1.4;
+}
+.scroll > .view :is(.card,.v2-task,.v2-cats,.v2-month,.cal-grid,.cal-day-tasks,.set-card:not(#accountCard)){
+  box-sizing:border-box;
+  inline-size:100%;
+  margin-inline:0;
+  border-radius:var(--card-radius);
+}
+.scroll > .view :is(.card,.v2-task){
+  min-block-size:72px;
+  padding:14px var(--card-padding);
+  margin-bottom:var(--card-gap);
+}
+.scroll > .view :is(.v2-cats,.v2-month,.cal-day-tasks,.set-card:not(#accountCard)){
+  padding:var(--card-padding);
+}
+.scroll > .view .set-card:not(#accountCard){
+  min-block-size:56px;
+  margin-bottom:var(--card-gap);
+}
+#view-me #guideCard{text-align:start}
+#view-me .set-desc{display:block;margin-top:4px}
+#view-me .set-desc.dnd-desc{display:flex}
+html:root #view-me #accountCard.profile-layout{padding-inline:0}
+#view-me #accountCard .profile-shortcuts{gap:8px}
+#view-me #accountCard .profile-shortcut{min-block-size:72px}
+#view-me #accountCard .profile-shortcut strong{
+  font-size:var(--section-title-size);
+  font-weight:700;
+  line-height:1.375;
+}
+#view-me #accountCard .profile-manage{padding-inline:0}
+#view-today #guideEntry{margin-inline:0;inline-size:100%}
+#view-alerts .v2-chips{padding-inline:0}
+#view-calendar .cal-head{gap:8px;margin-inline:0}
+#view-calendar .cal-grid{padding-inline:12px!important}
+#view-calendar :is(.v2-stats-4,.v2-stats-2){grid-auto-rows:1fr}
+#view-calendar .v2-mini{min-block-size:0;min-inline-size:0}
+#view-calendar .v2-mini em{line-height:1.4;overflow-wrap:anywhere}
+@media(max-width:360px){
+  .scroll > .view{--card-padding:12px}
+  #view-me #accountCard .profile-shortcut strong{font-size:var(--support-size)}
+  #view-calendar .cal-grid{padding-inline:6px!important}
+}
