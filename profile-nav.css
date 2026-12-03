@@ -670,3 +670,20 @@ html:not([data-elder="on"]) #view-me #accountCard :is(.acc-sub,.profile-account-
 html:not([data-elder="on"]) #accountCard.profile-layout .profile-stats dd{
   font-size:clamp(20px,5.5vw,24px);
 }
+
+.assistant-fab-avatar{
+  position:relative;
+  inline-size:32px;
+  block-size:26px;
+  overflow:hidden;
+}
+.assistant-fab-avatar img{
+  position:absolute;
+  inset-block-start:-3px;
+  inset-inline-start:50%;
+  inline-size:43px;
+  max-inline-size:none;
+  block-size:auto;
+  transform:translateX(-44%);
+  pointer-events:none;
+}
