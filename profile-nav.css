@@ -243,7 +243,7 @@ html[data-mode="dark"]{
   }
 }
 html:root :is(#view-today .card:not(.habit-card,.terminus,.family-task),
-             #view-alerts .v2-task:not(.family-task),.v2-cats,.v2-month,.cal-grid,#view-me .sec > .set-card:not(#accountCard),.quick,.tabbar){
+             #view-alerts .v2-task:not(.family-task),.v2-cats,.v2-month,.cal-grid,#view-me .sec > .set-card:not(:where(#accountCard)),#view-settings .settings-options,.quick,.tabbar){
   --neutral-glass-blur:10px;
   background:
     radial-gradient(ellipse at 12% 0%,var(--neutral-glass-sheen),transparent 64%),
@@ -283,13 +283,13 @@ html:root #calGrid :is(.cal-cell.today,.cal-cell.sel){
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   html:root :is(#view-today .card:not(.habit-card,.terminus,.family-task),
-               #view-alerts .v2-task:not(.family-task),.v2-cats,.v2-month,.cal-grid,#view-me .sec > .set-card:not(#accountCard),.quick,.tabbar){
+               #view-alerts .v2-task:not(.family-task),.v2-cats,.v2-month,.cal-grid,#view-me .sec > .set-card:not(:where(#accountCard)),#view-settings .settings-options,.quick,.tabbar){
     background:var(--neutral-glass-solid)!important;
   }
 }
 html:is([data-perf="on"],[data-elder="on"]):root
 :is(#view-today .card:not(.habit-card,.terminus,.family-task),
-    #view-alerts .v2-task:not(.family-task),.v2-cats,.v2-month,.cal-grid,#view-me .sec > .set-card:not(#accountCard),.quick,.tabbar){
+    #view-alerts .v2-task:not(.family-task),.v2-cats,.v2-month,.cal-grid,#view-me .sec > .set-card:not(:where(#accountCard)),#view-settings .settings-options,.quick,.tabbar){
   background:var(--neutral-glass-solid)!important;
   box-shadow:none!important;
   -webkit-backdrop-filter:none;
@@ -323,7 +323,7 @@ html:root .app:has(#view-me.on){
   background-blend-mode:luminosity;
 }
 html[data-elder="on"]:root .scroll:has(#view-me.on){background:var(--me-backdrop)!important}
-#view-me{
+:is(#view-me,#view-settings){
   --ink:var(--me-ink);
   --ink2:var(--me-muted);
   --ink3:var(--me-muted);
@@ -492,3 +492,82 @@ html:root #view-me #accountCard.profile-layout{padding-inline:0}
   #view-me #accountCard .profile-shortcut strong{font-size:var(--support-size)}
   #view-calendar .cal-grid{padding-inline:6px!important}
 }
+
+/* 系统设置作为个人页的独立子页。 */
+.profile-toolbar{display:flex;justify-content:flex-end;margin-bottom:2px}
+.settings-icon{
+  display:grid;
+  place-items:center;
+  inline-size:44px;
+  block-size:44px;
+  padding:0;
+  flex:none;
+  border-radius:50%;
+  color:var(--ink);
+}
+.settings-icon:hover,.settings-icon:active{background:var(--neutral-control-soft)}
+.settings-icon:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.settings-icon svg{width:23px;height:23px}
+#view-me > .profile-toolbar + .sec{margin-top:0}
+.settings-open :is(#view-me,.bottom){display:none}
+.settings-open .scroll{padding-bottom:max(24px,var(--safe-bottom));scroll-padding-bottom:24px}
+.settings-header{
+  display:grid;
+  grid-template-columns:44px minmax(0,1fr) 44px;
+  align-items:center;
+  margin:0 0 12px;
+}
+.settings-header h1{
+  margin:0;
+  font-size:var(--page-title-size);
+  font-weight:750;
+  line-height:1.25;
+  text-align:center;
+}
+.settings-header h1:focus{outline:none}
+#view-settings .settings-options{color:var(--ink2)}
+#view-settings .set-row{gap:12px}
+#view-settings .set-row:last-child{border-bottom:0}
+#view-settings .seg:has(button){flex-shrink:0}
+@media(max-width:360px){
+  #view-settings .set-row{flex-wrap:wrap}
+  #view-settings .fx-seg{display:flex;flex-wrap:wrap}
+}
+
+/* 导航栏比输入栏更透明，保留明亮的轮廓与文字。 */
+html:not([data-elder="on"],[data-perf="on"]):root .bottom #mainNav{
+  background:
+    linear-gradient(166deg,color-mix(in srgb,var(--neutral-glass-sheen) 52%,transparent),transparent 45%,transparent 74%,color-mix(in srgb,var(--neutral-glass-sheen) 48%,transparent)),
+    color-mix(in srgb,var(--neutral-glass-solid) 32%,transparent)!important;
+  -webkit-backdrop-filter:grayscale(1) blur(7px);
+  backdrop-filter:grayscale(1) blur(7px);
+}
+html[data-dock-refraction="on"]:not([data-elder="on"],[data-perf="on"]):root .bottom #mainNav{
+  backdrop-filter:url(#navRefraction) grayscale(1) blur(1.5px)!important;
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html:not([data-elder="on"],[data-perf="on"]):root .bottom #mainNav{
+    background:var(--neutral-glass-solid)!important;
+  }
+}
+
+/* 首页问候区保持紧凑，并让分割线贴近下一段标题。 */
+#view-today{
+  --home-support-size:13px;
+  --home-section-gap:12px;
+}
+html[data-elder="on"] #view-today{--home-support-size:var(--support-size)}
+#view-today > .v2-home{padding-block:2px 0}
+#view-today .v2-hero{padding-block:2px 8px;gap:8px}
+#view-today .v2-hero > div{min-inline-size:0}
+#view-today .v2-hi{overflow-wrap:anywhere}
+#view-today .v2-bell{flex:none}
+#view-today :is(.v2-date,.v2-sub,.v2-home > .summary){
+  font-size:var(--home-support-size);
+  line-height:1.45;
+}
+#view-today :is(.v2-date,.v2-sub){margin-top:3px}
+#view-today .v2-home > .summary{margin-block:0}
+#view-today > .sec{margin-top:var(--home-section-gap)}
+#view-today.view > .sec::before{height:3px;margin-bottom:6px}
+#view-today > .sec > .sec-head{margin-bottom:8px}

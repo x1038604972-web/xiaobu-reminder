@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb66
-cache   : xiaobu-20261203-xb66
+version : xb67
+cache   : xiaobu-20261203-xb67
 built   : 2026-12-03
-note    : 统一四个主页面的文字层级、间距和卡片边线
+note    : 独立系统设置、增强导航栏折射并收紧首页排版
