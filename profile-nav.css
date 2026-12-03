@@ -549,17 +549,27 @@ html[data-dock-refraction="on"]:not([data-elder="on"],[data-perf="on"]):root .bo
   --home-section-gap:12px;
 }
 html[data-elder="on"] #view-today{--home-support-size:var(--support-size)}
-#view-today > .v2-home{padding-block:2px 0}
-#view-today .v2-hero{padding-block:2px 8px;gap:8px}
-#view-today .v2-hero > div{min-inline-size:0}
+#view-today > .v2-home{
+  --home-row-gap:4px;
+  display:grid;
+  row-gap:var(--home-row-gap);
+  padding-block:4px 0;
+}
+#view-today .v2-hero{padding-block:0;gap:8px}
+#view-today .v2-hero > div{
+  display:grid;
+  row-gap:var(--home-row-gap);
+  min-inline-size:0;
+}
 #view-today .v2-hi{overflow-wrap:anywhere}
 #view-today .v2-bell{flex:none}
 #view-today :is(.v2-date,.v2-sub,.v2-home > .summary){
   font-size:var(--home-support-size);
   line-height:1.45;
 }
-#view-today :is(.v2-date,.v2-sub){margin-top:3px}
-#view-today .v2-home > .summary{margin-block:0}
+#view-today :is(.v2-date,.v2-sub){margin-top:0}
+#view-today .v2-home > .summary{margin-block:0;align-items:flex-start}
+#view-today .summary .dot{margin-block-start:calc((1lh - 6px) / 2)}
 #view-today > .sec{margin-top:var(--home-section-gap)}
 #view-today.view > .sec::before{height:3px;margin-bottom:6px}
 #view-today > .sec > .sec-head{margin-bottom:8px}

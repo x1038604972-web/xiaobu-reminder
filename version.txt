@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb69
-cache   : xiaobu-20261203-xb69
+version : xb70
+cache   : xiaobu-20261203-xb70
 built   : 2026-12-03
-note    : 统一进度统计图标，缩小个人页头像和文字
+note    : 统一首页问候区各行间隔
