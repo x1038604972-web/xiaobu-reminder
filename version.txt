@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb78
-cache   : xiaobu-20261203-xb78
+version : xb79
+cache   : xiaobu-20261203-xb79
 built   : 2026-12-03
-note    : 支持四种界面语言，增强子任务勾选框描边
+note    : 启动页焕新，小步助手按界面语言回复

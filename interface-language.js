@@ -4,6 +4,12 @@
   const languages = ['zh-CN', 'en', 'ja', 'ru'];
   const rows = [
     ['语言','Language','言語','Язык'],
+    ['正在准备','Getting ready','準備中','Подготовка'],
+    ['正在进入小步','Opening Xiaobu','小歩を起動中','Запуск Xiaobu'],
+    ['说出来，就有人替你记住','Say it. Xiaobu will remember.','話せば、小歩が覚えておくよ。','Скажи, и Xiaobu запомнит.'],
+    ['改时间','Reschedule','時間を変更','Перенести'],
+    ['撤销','Undo','元に戻す','Отменить'],
+    ['确认执行','Confirm','実行する','Подтвердить'],
     ['系统设置','Settings','設定','Настройки'],
     ['返回我的','Back to Profile','プロフィールに戻る','Назад в профиль'],
     ['打开小步','Open Xiaobu','小歩を開く','Открыть Xiaobu'],
@@ -292,7 +298,8 @@
 
   function localizeText(node) {
     const element = node.parentElement;
-    if (!element || element.closest(content) || !node.data.trim()) return;
+    if (!element || !node.data.trim()) return;
+    if (element.closest(content) && !element.closest('.xb-card-b button')) return;
     update(node, 'text', node.data, value => { node.data = value; }, element);
   }
   function localizeAttributes(element) {

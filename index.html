@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>小步 · 说出来，就有人替你记住</title>
-<link rel="manifest" href="manifest.webmanifest?v=xb78">
+<link rel="manifest" href="manifest.webmanifest?v=xb79">
 <!-- 【Step1-B】supabase-js 2.45.4 自托管（MIT，见 vendor/LICENSE-supabase-js.txt），不再依赖 CDN -->
 <script defer src="vendor/supabase-js-2.45.4.min.js" onload="window.__sbSdkOk=1" onerror="window.__sbSdkFailed=1"></script>
 <link rel="icon" type="image/png" href="xiaobu-penguin-icon-192.png">
@@ -625,86 +625,91 @@ html[data-mode="dark"] .tag.lv1{background:#3A3420;color:#E6C96A}
 .guide-next{background:var(--brand);color:#FFFBF2}
 .guide-prev:active,.guide-next:active{transform:scale(.97)}
 
-/* ===== 品牌加载页（v2）===== */
-:root{
-  --boot-word:#265443;--boot-ring:rgba(47,110,82,.42);
-  --boot-glow-a:rgba(47,110,82,.19);--boot-glow-b:rgba(231,195,107,.18);
-  --boot-tex-op:.05;--boot-tex-blend:multiply;--boot-sign:rgba(119,112,100,.55);
+/* 小步启动页 */
+.boot-splash{
+  --boot-field:#f8f7f4;
+  --boot-spot:#eae7df;
+  --boot-orbit:#ece7da;
+  --boot-title:#202228;
+  --boot-caption:#535861;
+  --boot-track:#deddd8;
+  --boot-progress:#a06a26;
+  position:absolute;
+  inset:0;
+  z-index:120;
+  display:grid;
+  grid-template-rows:minmax(0,1fr) auto;
+  justify-items:center;
+  align-items:center;
+  overflow:hidden;
+  padding:var(--safe-top,0px) 24px max(32px,var(--safe-bottom,0px));
+  background:radial-gradient(ellipse at 50% 40%,var(--boot-spot),transparent 66%),var(--boot-field);
+  transition:opacity .32s var(--ease);
 }
-html[data-mode="dark"]{
-  --boot-word:#A2D5B8;--boot-ring:rgba(120,169,141,.46);
-  --boot-glow-a:rgba(95,174,134,.22);--boot-glow-b:rgba(231,195,107,.10);
-  --boot-tex-op:.11;--boot-tex-blend:screen;--boot-sign:rgba(167,158,144,.5);
+html[data-mode="dark"] .boot-splash{
+  --boot-field:#17191e;
+  --boot-spot:#222630;
+  --boot-orbit:#2a2d35;
+  --boot-title:#f7f4ee;
+  --boot-caption:#b7bcc5;
+  --boot-track:#3c4048;
+  --boot-progress:#e4ac54;
 }
-@media(prefers-color-scheme:dark){html[data-mode="auto"]{
-  --boot-word:#A2D5B8;--boot-ring:rgba(120,169,141,.46);
-  --boot-glow-a:rgba(95,174,134,.22);--boot-glow-b:rgba(231,195,107,.10);
-  --boot-tex-op:.11;--boot-tex-blend:screen;--boot-sign:rgba(167,158,144,.5);
-}}
-.boot-splash{position:absolute;inset:0;z-index:120;overflow:hidden;display:flex;flex-direction:column;align-items:center;
-  padding-top:8%;
-  background:radial-gradient(118% 78% at 50% -6%,var(--surface) 0%,var(--bg) 56%,var(--bg) 100%);
-  transition:opacity .4s var(--ease),transform .48s var(--ease);will-change:opacity,transform}
-.boot-splash.off{visibility:hidden;pointer-events:none}
-.boot-splash.done{opacity:0;transform:scale(1.035);pointer-events:none}
-.boot-splash.done .boot-stack{transform:translateY(-12px);transition:transform .4s var(--ease)}
-.boot-splash__glow{position:absolute;inset:-18%;pointer-events:none;
-  background:radial-gradient(42% 30% at 24% 20%,var(--boot-glow-a),transparent 74%),radial-gradient(38% 27% at 78% 84%,var(--boot-glow-b),transparent 74%);
-  animation:bootGlowDrift 18s ease-in-out infinite alternate}
-.boot-splash__texture{position:absolute;inset:0;pointer-events:none;opacity:var(--boot-tex-op);mix-blend-mode:var(--boot-tex-blend);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
-.boot-stack{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.boot-mark{position:relative;width:76px;height:76px;border-radius:25px;
-  background:#173F35;
-  box-shadow:0 16px 34px rgba(36,87,64,.24),0 2px 6px rgba(36,87,64,.16),inset 0 1px 0 rgba(255,255,255,.44),inset 0 -1px 2px rgba(0,0,0,.14);
-  display:flex;align-items:center;justify-content:center;animation:bootMarkIn .8s var(--spring) both;transform-origin:50% 58%}
-.boot-mark__ring{position:absolute;inset:-11px;border-radius:50%;opacity:0;
-  background:repeating-conic-gradient(from 0deg,var(--boot-ring) 0deg 2.4deg,transparent 2.4deg 10deg);
-  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 1.4px),#000 calc(100% - .7px));
-  mask:radial-gradient(farthest-side,transparent calc(100% - 1.4px),#000 calc(100% - .7px));
-  animation:bootRingIn .9s .24s var(--ease) forwards,bootRingDrift 24s linear infinite}
-.boot-mark__glyph{width:100%;height:100%;position:relative;overflow:hidden;border-radius:inherit}
-.boot-word{margin-top:28px;font-size:28px;font-weight:800;color:var(--boot-word);
-  letter-spacing:.34em;padding-left:.34em;animation:bootWordIn 1s .24s var(--ease) both}
-.boot-slogan{margin-top:14px;font-family:"STKaiti","KaiTi","Kaiti SC","Songti SC",serif;
-  font-size:15px;font-weight:700;color:var(--ink2);letter-spacing:.22em;padding-left:.22em;
-  animation:bootRiseIn .8s .46s var(--ease) both}
-.boot-meter{position:relative;z-index:1;width:188px;padding-bottom:66px;display:flex;flex-direction:column;align-items:center}
-.boot-rule{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--line) 16%,var(--line) 84%,transparent);
-  transform:scaleX(0);transform-origin:50% 50%;animation:bootRuleIn .9s .5s var(--ease) forwards}
-.boot-track{position:relative;width:148px;height:2px;border-radius:2px;background:var(--line);margin-top:22px}
-.boot-bar{position:absolute;left:0;top:0;height:2px;width:0%;border-radius:2px;
-  background:linear-gradient(90deg,var(--brand) 0%,#4C8F6F 68%,#7FB79B 100%);
-  transition:width .4s cubic-bezier(.24,.9,.3,1)}
-.boot-bar::after{content:"";position:absolute;right:-3px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;
-  background:#86BE9F;box-shadow:0 0 0 3px rgba(134,190,159,.2),0 0 10px rgba(134,190,159,.6);
-  opacity:0;transform:scale(.6);transition:opacity .3s,transform .3s var(--spring)}
-.boot-splash[data-run="1"] .boot-bar::after{opacity:1;transform:scale(1)}
-.boot-splash.done .boot-bar::after{transform:scale(1.5);opacity:0}
-.boot-readout{width:148px;margin-top:10px;text-align:right;font-variant-numeric:tabular-nums;font-feature-settings:"tnum";
-  font-size:11.5px;font-weight:800;color:var(--ink3);letter-spacing:.04em;transition:transform .3s var(--spring)}
-.boot-readout.full{transform:scale(1.06);color:var(--brand)}
-html[data-mode="dark"] .boot-readout.full{color:#9FD3B6}
-@media(prefers-color-scheme:dark){html[data-mode="auto"] .boot-readout.full{color:#9FD3B6}}
-.boot-unit{font-size:9px;font-weight:700;opacity:.55;margin-left:1px}
-.boot-hint{margin-top:12px;font-size:10.5px;color:var(--ink3);letter-spacing:.22em;padding-left:.22em;height:14px;overflow:hidden}
-.boot-hint span{display:block;animation:bootHintSwap 5.6s steps(1) infinite}
-.boot-sign{margin-top:26px;font-size:9.5px;font-weight:700;color:var(--boot-sign);letter-spacing:.3em;padding-left:.3em}
-@keyframes bootMarkIn{0%{opacity:0;transform:scale(.9) translateY(7px)}100%{opacity:1;transform:scale(1) translateY(0)}}
-@keyframes bootRingIn{to{opacity:.55}}
-@keyframes bootRingDrift{to{transform:rotate(360deg)}}
-@keyframes bootWordIn{0%{opacity:0;letter-spacing:.7em;transform:translateY(10px)}100%{opacity:1;letter-spacing:.34em;transform:translateY(0)}}
-@keyframes bootRiseIn{0%{opacity:0;transform:translateY(9px)}100%{opacity:1;transform:translateY(0)}}
-@keyframes bootRuleIn{to{transform:scaleX(1)}}
-@keyframes bootHintSwap{0%,24%{transform:translateY(0)}25%,49%{transform:translateY(-14px)}50%,74%{transform:translateY(-28px)}75%,100%{transform:translateY(-42px)}}
-@keyframes bootGlowDrift{0%{transform:translate3d(-1.6%,-1%,0) scale(1)}100%{transform:translate3d(1.6%,1.6%,0) scale(1.07)}}
-@media (prefers-reduced-motion:reduce){
-  .boot-splash *{animation:none!important;transition-duration:.01ms!important}
-  .boot-mark__ring{opacity:.5}
-  .boot-rule{transform:scaleX(1)}
-  .boot-splash.done{transform:none}
+.boot-splash.off{pointer-events:none}
+.boot-splash.off:not(.done){visibility:hidden}
+.boot-splash.done{opacity:0}
+.boot-stack{
+  display:grid;
+  justify-items:center;
+  align-content:center;
+  row-gap:8px;
+  max-inline-size:100%;
+  text-align:center;
 }
-
+.boot-mark{
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  place-items:center;
+  inline-size:clamp(100px,24vh,156px);
+  aspect-ratio:1;
+  margin-bottom:6px;
+}
+.boot-mark::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:15% 9% 9%;
+  border-radius:50%;
+  background:var(--boot-orbit);
+}
+.boot-mark__glyph{
+  display:block;
+  inline-size:100%;
+  block-size:auto;
+  animation:bootEnter .46s var(--ease) both;
+}
+.boot-word{
+  color:var(--boot-title);
+  font-size:32px;
+  line-height:1.2;
+  font-weight:750;
+  letter-spacing:.04em;
+}
+.boot-slogan{color:var(--boot-caption);font-size:13px;line-height:1.5}
+.boot-meter{display:grid;justify-items:center;gap:12px;max-inline-size:100%;text-align:center}
+.boot-track{position:relative;inline-size:112px;block-size:3px;overflow:hidden;border-radius:999px;background:var(--boot-track)}
+.boot-bar{position:absolute;inset:0 auto 0 0;inline-size:0;border-radius:inherit;background:var(--boot-progress)}
+.boot-status{color:var(--boot-caption);font-size:11px;line-height:1.4}
+@keyframes bootEnter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+  .boot-splash,.boot-splash *{animation:none!important;transition:none!important}
+}
+@media(max-height:420px){
+  .boot-splash{padding-bottom:18px}
+  .boot-mark{inline-size:88px}
+  .boot-word{font-size:26px}
+}
 
 .acc-avatar img{width:100%;height:100%;border-radius:14px;object-fit:cover}
 .cfg-field{margin-top:12px}
@@ -4097,8 +4102,8 @@ html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
 html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
 html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
-<link rel="stylesheet" href="profile-nav.css?v=xb78">
-<script src="interface-language.js?v=xb78" defer></script>
+<link rel="stylesheet" href="profile-nav.css?v=xb79">
+<script src="interface-language.js?v=xb79" defer></script>
 </head>
 <body>
 <div class="phone">
@@ -4146,26 +4151,14 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
   </script>
 
   <div class="boot-splash" id="bootSplash" role="status" aria-live="polite" aria-label="正在进入小步">
-    <div class="boot-splash__glow" aria-hidden="true"></div>
-    <div class="boot-splash__texture" aria-hidden="true"></div>
-
     <div class="boot-stack">
-      <div class="boot-mark">
-        <span class="boot-mark__ring" aria-hidden="true"></span>
-        <img class="boot-mark__glyph" src="xiaobu-penguin-icon-192.png" alt="">
-      </div>
+      <div class="boot-mark"><img class="boot-mark__glyph" src="xiaobu-penguin.png" alt=""></div>
       <div class="boot-word">小步</div>
       <div class="boot-slogan">说出来，就有人替你记住</div>
     </div>
-
     <div class="boot-meter">
-      <div class="boot-rule" aria-hidden="true"></div>
       <div class="boot-track" aria-hidden="true"><i class="boot-bar" id="bootBar"></i></div>
-      <div class="boot-readout" id="bootReadout"><span id="bootNum">0</span><span class="boot-unit">%</span></div>
-      <div class="boot-hint" aria-hidden="true">
-        <span>正在整理今天的步伐<br>校准你的提醒时间<br>把清单一张张铺好<br>就快好了</span>
-      </div>
-      <div class="boot-sign">STEP BY STEP</div>
+      <div class="boot-status">正在准备</div>
     </div>
   </div>
 
@@ -4418,7 +4411,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261203-xb78</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261203-xb79</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4876,7 +4869,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb78"></script>
+<script src="family-groups.js?v=xb79"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -7693,7 +7686,7 @@ var bootEls=null,bootTarget=0,bootShown=0,bootRaf=0,bootClosing=false,bootEnded=
 function bootRefs(){
   if(bootEls)return bootEls;
   var el=$('bootSplash');if(!el)return null;
-  bootEls={el:el,bar:$('bootBar'),num:$('bootNum'),read:$('bootReadout')};
+  bootEls={el:el,bar:$('bootBar')};
   bootMinUntil=performance.now()+1150;
   return bootEls;
 }
@@ -7705,12 +7698,9 @@ function bootSet(p){
 function bootTick(){
   var r=bootEls;if(!r||bootEnded){bootRaf=0;return}
   var gap=bootTarget-bootShown;
-  bootShown+=Math.max(.4,gap*.16);
-  if(Math.abs(gap)<.12)bootShown=bootTarget;
+  bootShown+=Math.min(gap,Math.max(.4,gap*.16));
   r.bar.style.width=bootShown.toFixed(1)+'%';
-  r.num.textContent=Math.round(bootShown);
   if(bootShown>=100){
-    r.read.classList.add('full');
     if(!bootClosing){
       bootClosing=true;
       var wait=Math.max(0,bootMinUntil-performance.now());
@@ -7732,13 +7722,12 @@ function closeBoot(){
   /* 兜底：动画帧被节流（后台标签 / 省电模式）时也不让加载层卡住 */
   setTimeout(function(){
     if(bootEnded)return;
-    if(bootShown<100){bootShown=100;r.bar.style.width='100%';r.num.textContent='100';r.read.classList.add('full');}
+    if(bootShown<100){bootShown=100;r.bar.style.width='100%';}
     bootHide();
   },700);
 }
 function bootHooks(){
   var r=bootRefs();if(!r)return;
-  r.el.dataset.run='1';
   bootSet(6);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){bootSet(34)});
   else bootSet(34);
@@ -9822,7 +9811,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261203-xb78').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261203-xb79').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -10911,11 +10900,21 @@ try{
     updateSub();
   }
 
+  const CHAT_LANGUAGES={'zh-CN':'Simplified Chinese',en:'English',ja:'Japanese',ru:'Russian'};
+  function chatLocale(){
+    let lang;
+    try{lang=localStorage.getItem('xiaobu_interface_language_v1')}catch(e){}
+    lang=lang||document.documentElement.lang;
+    return Object.hasOwn(CHAT_LANGUAGES,lang)?lang:'zh-CN';
+  }
+  function chatText(zh,en,ja,ru,locale=chatLocale()){
+    return ({en,ja,ru})[locale]||zh;
+  }
   function updateSub() {
     var sub = X$('xbSub'); if (!sub) return;
     sub.textContent = (S.ai.on && (S.ai.key || /\/v1\/chat(\?|$)/.test(String(S.ai.base || ''))))
-      ? 'AI 模式 · ' + (S.ai.model || 'deepseek-flash')
-      : '本地模式 · 会记事，也会替你动手';
+      ? chatText('AI 模式','AI mode','AIモード','Режим ИИ')+' · '+(S.ai.model || 'deepseek-flash')
+      : chatText('本地模式 · 会记事，也会替你动手','Local mode · Reminders','ローカルモード · リマインダー','Локальный режим · Напоминания');
   }
 
   /* ── 渲染 ─────────────────────────────────────────────── */
@@ -10938,7 +10937,12 @@ try{
         '<img class="xb-hero-img" src="xiaobu-penguin.png" alt="小步">' +
         '<div class="xb-hero-name">小步</div>' +
         '<div class="xb-hero-sub">智能提醒伙伴</div>' +
-        '<div class="xb-hero-tip">说出来，我就替你记住——\n也会替你把时间改好。</div>' +
+        '<div class="xb-hero-tip">' + esc(chatText(
+          '说出来，我就替你记住——\n也会替你把时间改好。',
+          'Tell me what to remember. I can help reschedule it, too.',
+          '覚えておきたいことを話してね。時間の変更もできるよ。',
+          'Скажи, о чём напомнить. Я помогу и перенести напоминание.'
+        )) + '</div>' +
         '</div>';
     }
     if (m.r === 'u') return '<div class="xb-row me"><div class="xb-bb">' + esc(m.t) + '</div></div>';
@@ -11001,7 +11005,7 @@ try{
       for (var i = S.msgs.length - 1; i >= 0; i--) {
         if (S.msgs[i].r === 'b' && S.msgs[i].t) { prev = S.msgs[i].t; break; }
       }
-      if (prev && text && prev === text && !card) text = text + '\n（嗯，这话我刚才说过——但我还在。）';
+      if (prev && text && prev === text && !card && chatLocale()==='zh-CN') text = text + '\n（嗯，这话我刚才说过——但我还在。）';
     } catch (e) {}
     push('b', text, card, familyPrivate);
     if (chips) setChips(chips);
@@ -11014,7 +11018,12 @@ try{
     S.msgs = [{ r: 'b', hero: true, t: '', card: null }];
     if (S.freshDay) {
       S.freshDay = false;
-      S.msgs.push({ r: 'b', t: '新的一天，昨天的对话我先收起来了。\n今天想记点什么？', card: null });
+      S.msgs.push({r:'b',t:chatText(
+        '新的一天，昨天的对话我先收起来了。\n今天想记点什么？',
+        'A new day! What would you like to remember today?',
+        '新しい一日だね。今日は何を覚えておこうか？',
+        'Новый день! О чём тебе сегодня напомнить?'
+      ),card:null});
     }
     saveState(); render();
     setChips(['明天 9 点提醒我交作业', '我今天还有几件事', '把喝牛奶推迟到明早 8 点', '开启适老化模式']);
@@ -11053,7 +11062,7 @@ try{
       catch (e) {
         S.busy = false;
         typing(false);
-        say('我刚才卡了一下，再说一次？');
+        say(chatText('我刚才卡了一下，再说一次？','Something went wrong. Could you try again?','うまくいかなかったよ。もう一度試してくれる？','Что-то пошло не так. Попробуй ещё раз.'));
       }
       if (S.busy && !aiReady()) S.busy = false;
     }, 240);
@@ -11614,6 +11623,12 @@ try{
   /* ── 主处理 ───────────────────────────────────────────── */
   function handle(text) {
     if(familyChatRoute(text))return;
+    const locale=chatLocale();
+    if(locale!=='zh-CN'){
+      if(aiReady())askLLM(text,locale);
+      else localChat(text,false,locale);
+      return;
+    }
     // 多件事确认中：直接说「都记下」也行
     if (S.multi && S.multi.length) {
       var mt = String(text).replace(/\s/g, '');
@@ -12582,7 +12597,8 @@ function detectIntent(text) {
   return { kind: 'chat' };
 }
 
-function fallbackReply(text, aiFailed) {
+function fallbackReply(text, aiFailed, locale=chatLocale()) {
+  if(locale!=='zh-CN'){localChat(text,aiFailed,locale);return true;}
   var it = detectIntent(text);
   if (it.kind === 'query') { answerQuery(text); return true; }
   if (it.kind === 'create' && it.draft && it.draft.ts) {
@@ -12828,6 +12844,19 @@ function answerQuery(text) {
   var important = /(重要|最要紧|关键的)/.test(t);
   var scope = queryScopeV2(t);
   if (important && !scope.keys.length && scope.unknown) scope = queryScopeV2('未来 7 天');
+  const locale=chatLocale();
+  if(locale!=='zh-CN'){
+    if(scope.unknown||!scope.keys.length){
+      say(chatText('日期没听清。','What day should I look up?','何日の予定を確認する？','На какой день посмотреть задачи?',locale));
+      return true;
+    }
+    const list=expandInstances(scope.keys).filter(task=>(!important||(task.lv||1)>=2)&&(!task.done||/(完成|做完)/.test(t)));
+    const heading=list.length
+      ?chatText('待办','Here’s what I found:','見つかった予定だよ：','Вот что я нашёл:',locale)
+      :chatText('没有安排。','No tasks in that period.','その期間に予定はないよ。','На этот период задач нет.',locale);
+    say([heading,...list.slice(0,6).map(task=>'• '+chatTaskTime(task.ts,locale)+' · '+task.title)].join('\n'));
+    return true;
+  }
 
   if (scope.unknown || !scope.keys.length) {
     say('这句里的日期我没听清。可以说「今天 / 明天 / 下周三 / 本月 / 未来三天 / 12月5日」。',
@@ -12869,7 +12898,32 @@ function answerQuery(text) {
   return true;
 }
 
-function localChat(text, aiFailed) {
+function localChat(text, aiFailed, locale=chatLocale()) {
+    if(locale!=='zh-CN'){
+      const message=String(text).trim();
+      const greetings={
+        en:/^(?:hi|hello|hey|good morning|good afternoon|good evening)[.!?,\s]*$/i,
+        ja:/^(?:おはよ(?:うございます|う)?|こんにちは|こんばんは|やあ)[！!。〜～\s]*$/,
+        ru:/^(?:привет|здравствуйте|доброе утро|добрый день|добрый вечер)[.!?,\s]*$/i
+      };
+      const thanks={en:/^(?:thanks|thank you)[.!\s]*$/i,ja:/^ありがとう(?:ございます)?[！!。\s]*$/,ru:/^спасибо[.!\s]*$/i};
+      let reply;
+      if(/what time is it|今何時|いま何時|который час|сколько времени/i.test(message)){
+        reply=new Intl.DateTimeFormat(locale,{hour:'numeric',minute:'numeric'}).format(new Date());
+      }else if(greetings[locale].test(message)){
+        reply=chatText('你好。','Hi! What’s on your mind?','こんにちは。今日はどんなことを話そうか？','Привет! О чём хочешь поговорить?',locale);
+        if(locale==='ja'&&/^おはよ/.test(message))reply='おはよう！今日はどんな一日にしたい？';
+      }else if(thanks[locale].test(message)){
+        reply=chatText('不客气。','You’re welcome!','どういたしまして！','Пожалуйста!',locale);
+      }else{
+        reply=chatText('可以用「＋」添加提醒。',
+          aiFailed?'Chat is unavailable right now. You can still add a reminder with +.':'I’m in local mode. You can add a reminder with +.',
+          aiFailed?'今はチャットサービスにつながらないよ。「＋」からリマインダーを追加できるよ。':'ローカルモードだよ。リマインダーは「＋」から追加できるよ。',
+          aiFailed?'Сейчас чат недоступен. Напоминание можно добавить кнопкой «+».':'Я в локальном режиме. Напоминание можно добавить кнопкой «+».',locale);
+      }
+      say(reply,null,[]);
+      return;
+    }
     var reply = chitchatReply(text);
     var chips = ['明天 9 点提醒我交作业', '我今天还有几件事'];
     for (var i = 0; i < TOPICS.length; i++) {
@@ -12922,12 +12976,13 @@ function localChat(text, aiFailed) {
     })()
     };
   }
-  function sysPrompt() {
+  function sysPrompt(locale=chatLocale()) {
     var s = snapshot();
     var nm = (S.mem && S.mem.name) ? S.mem.name : '';
     var notes = (S.mem && S.mem.notes && S.mem.notes.length)
       ? S.mem.notes.slice(0, 8).join('；') : '（还没记下什么）';
     return '你是「小步」，住在用户手机里的提醒伙伴，也乐意陪他聊两句。不要自称 AI 或助手，就叫小步。\n' +
+      'Reply language for this turn: '+CHAT_LANGUAGES[locale]+' ('+locale+'). Write the whole user-facing reply in this language, even if history or examples use Chinese. Do not mix languages except for names and user-authored titles. Keep JSON keys, action types, action.when and action.day in the formats below. The Chinese date examples are machine input only.\n' +
       '现在 ' + s.now + '（星期' + s.weekday + '）。\n' +
       '用户名字：' + (nm || '（还不知道）') + '\n' +
       '你记得的关于他：' + notes + '\n' +
@@ -12982,37 +13037,37 @@ function aiStreamDrop(st) {
 }
 
 /* 模型给出的结构化结果统一在这里落地（流式 / 非流式共用同一套语义） */
-function applyAIResult(obj, text) {
+function applyAIResult(obj, text, locale=chatLocale()) {
   if (obj && obj.memory && typeof obj.memory === 'string') {
     try { addMemory(obj.memory); } catch (e) {}
   }
   if (obj && obj.name && typeof obj.name === 'string' && !S.mem.name) {
     S.mem.name = String(obj.name).slice(0, 8); saveMem();
   }
-  var reply = (obj && obj.reply) || '我不太确定，再说一次？';
+  var reply = (obj && obj.reply) || chatText('我不太确定，再说一次？','Could you say that again?','もう一度言ってくれる？','Можешь повторить?',locale);
   var act = obj && obj.action;
   // 模型没给动作，但用户这句话确实是「让我记 / 查 / 让我提醒」→ 走意图闸门，而不是把模型的话直接照念
-  if (!act || !act.type || act.type === 'none') {
+  if (locale==='zh-CN' && (!act || !act.type || act.type === 'none')) {
     var _it2 = detectIntent(text);
     if (_it2.kind === 'query') { answerQuery(text); return; }
     if (_it2.kind === 'create' || _it2.kind === 'suggest') { fallbackReply(text, false); return; }
   }
   if (act && act.type && act.type !== 'none') {
     var extra = execRemote(act, reply, text);
-    if (!extra) say(reply || '已经处理好了。');
+    if (!extra) say(reply || chatText('已经处理好了。','Done.','できたよ。','Готово.',locale));
   } else {
     say(reply);
   }
 }
 
 /* 代理模式下的流式请求：SSE 逐字显示，结束后再决定是不是结构化动作 */
-function askLLMStream(text, hist, url, hdr, ctrl, timer) {
+function askLLMStream(text, hist, url, hdr, ctrl, timer, locale) {
   var st = null, acc = '';
   var body = {
     model: S.ai.model || 'deepseek-flash',
     temperature: 0.2,
     stream: true,
-    messages: [{ role: 'system', content: sysPrompt() }].concat(hist)
+    messages: [{ role: 'system', content: sysPrompt(locale) }].concat(hist)
   };
   return fetch(url, {
     method: 'POST',
@@ -13029,7 +13084,7 @@ function askLLMStream(text, hist, url, hdr, ctrl, timer) {
         return { text: t };
       });
     }
-    st = aiStreamStart();
+    if(locale==='zh-CN')st = aiStreamStart();
     var reader = r.body.getReader();
     var dec = new TextDecoder();
     var buf = '';
@@ -13060,30 +13115,31 @@ function askLLMStream(text, hist, url, hdr, ctrl, timer) {
     S.busy = false; typing(false);
     var txt = ((out && out.text) || acc || '').trim();
     if (st) aiStreamDrop(st);
-    if (!txt) { fallbackReply(text, true); return; }
+    if (!txt) { fallbackReply(text, true, locale); return; }
     var obj = normJSON(txt);
     if (!obj) {
       // 模型只说了人话（没给 JSON）：
       //  · 用户这句话确实是「让我记 / 提醒」→ 走确认卡，绝不静默建
       //  · 其它 → 就当聊天说
+      if(locale!=='zh-CN'){say(txt.slice(0,400));return;}
       var _it = detectIntent(text);
       if (_it.kind === 'query') { answerQuery(text); return; }
       if (_it.kind === 'create' || _it.kind === 'suggest') { fallbackReply(text, false); return; }
       say(txt.replace(/[`*#]/g, '').slice(0, 400));
       return;
     }
-    applyAIResult(obj, text);
+    applyAIResult(obj, text, locale);
   }).catch(function () {
     if (timer) { clearTimeout(timer); timer = null; }
     S.busy = false; typing(false);
     if (st) aiStreamDrop(st);
-    fallbackReply(text, true);
+    fallbackReply(text, true, locale);
   });
 }
 
-  function askLLM(text) {
+  function askLLM(text, locale=chatLocale()) {
     var base = (S.ai.base || '').replace(/\/+$/, '');
-    if (!/^https?:/.test(base)) { localChat(text, true); return; }
+    if (!/^https?:/.test(base)) { localChat(text, true, locale); return; }
     var hist = S.msgs.filter(function (m) { return m.t&&!m.familyPrivate; }).slice(-8).map(function (m) {
       return { role: m.r === 'u' ? 'user' : 'assistant', content: m.t };
     });
@@ -13095,14 +13151,14 @@ function askLLMStream(text, hist, url, hdr, ctrl, timer) {
     var viaProxy = /\/v1\/chat(\?|$)/.test(base);
     var url = viaProxy ? base : (base + '/chat/completions');
     var hdr = viaProxy ? { 'Content-Type': 'application/json' } : { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + S.ai.key };
-    if (viaProxy) return askLLMStream(text, hist, url, hdr, ctrl, timer);
+    if (viaProxy) return askLLMStream(text, hist, url, hdr, ctrl, timer, locale);
     return fetch(url, {
       method: 'POST',
       signal: ctrl ? ctrl.signal : undefined,
       headers: hdr,
       body: JSON.stringify(isReasoner()
-        ? { model: S.ai.model, messages: [{ role: 'system', content: sysPrompt() }].concat(hist), max_tokens: 1200 }
-        : { model: S.ai.model || 'deepseek-flash', temperature: 0.2, messages: [{ role: 'system', content: sysPrompt() }].concat(hist) })
+        ? { model: S.ai.model, messages: [{ role: 'system', content: sysPrompt(locale) }].concat(hist), max_tokens: 1200 }
+        : { model: S.ai.model || 'deepseek-flash', temperature: 0.2, messages: [{ role: 'system', content: sysPrompt(locale) }].concat(hist) })
     }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
@@ -13112,7 +13168,7 @@ function askLLMStream(text, hist, url, hdr, ctrl, timer) {
       if (!txt) throw new Error('empty');
       var obj = normJSON(txt);
       // 没按 JSON 回 → 追一次严格的；仍然不行才走兜底
-      if (!obj) return retryStrict(text, hist, txt);
+      if (!obj) return retryStrict(text, hist, txt, locale);
       return { obj: obj };
     }).then(function (res) {
       S.busy = false;
@@ -13120,7 +13176,7 @@ function askLLMStream(text, hist, url, hdr, ctrl, timer) {
       var obj = res && res.obj;
     if (!obj) {
       // 安全兜底：模型没给结构化结果 → 只可能是聊天 / 提问 / 确认卡，绝不静默建任务
-      fallbackReply(text, true);
+      fallbackReply(text, true, locale);
       return;
     }
       if (obj && obj.memory && typeof obj.memory === 'string') {
@@ -13129,11 +13185,11 @@ function askLLMStream(text, hist, url, hdr, ctrl, timer) {
       if (obj && obj.name && typeof obj.name === 'string' && !S.mem.name) {
         S.mem.name = String(obj.name).slice(0, 8); saveMem();
       }
-      var reply = (obj && obj.reply) || '我不太确定，再说一次？';
+      var reply = (obj && obj.reply) || chatText('我不太确定，再说一次？','Could you say that again?','もう一度言ってくれる？','Можешь повторить?',locale);
       var act = obj && obj.action;
       if (act && act.type && act.type !== 'none') {
         var extra = execRemote(act, reply, text);
-        if (!extra) say(reply || '已经处理好了。');
+        if (!extra) say(reply || chatText('已经处理好了。','Done.','できたよ。','Готово.',locale));
       } else {
         say(reply);
       }
@@ -13141,14 +13197,14 @@ function askLLMStream(text, hist, url, hdr, ctrl, timer) {
       if (timer) { clearTimeout(timer); timer = null; }
       S.busy = false;
       typing(false);
-      try { fallbackReply(text, true); } catch (e) { localChat(text, true); }
+      try { fallbackReply(text, true, locale); } catch (e) { localChat(text, true, locale); }
     });
   }
 
   /* 模型没吐 JSON 时，用最严格的方式再要一次 */
-  function retryStrict(text, hist, firstTxt) {
+  function retryStrict(text, hist, firstTxt, locale) {
     var base = (S.ai.base || '').replace(/\/+$/, '');
-    var msgs = [{ role: 'system', content: sysPrompt() }].concat(hist)
+    var msgs = [{ role: 'system', content: sysPrompt(locale) }].concat(hist)
       .concat([{ role: 'system', content: '你上一条没有输出合法 JSON。这次只输出一个 JSON 对象，不要解释、不要代码块。' }]);
     var ctrl = null, timer = null;
     try { ctrl = new AbortController(); timer = setTimeout(function () { ctrl.abort(); }, aiTimeout()); } catch (e) {}
@@ -13236,11 +13292,21 @@ function aiReadPending() {
 }
 function aiClearPending() { try { localStorage.removeItem(AI_PENDING_KEY); } catch (e) {} }
 
+function chatTaskTime(ts,locale=chatLocale()){
+  if(locale==='zh-CN')return ft(ts);
+  return new Intl.DateTimeFormat(locale,{month:'short',day:'numeric',hour:'numeric',minute:'numeric'}).format(new Date(ts));
+}
 function aiRequestConfirm(plan) {
   plan.id = plan.id || ('p' + Date.now());
   aiWritePending(plan);
   var lines = [];
-  lines.push(plan.op === 'delete' ? '要删掉这一条？' : (plan.op === 'update' ? '要改成这样？' : '要执行这个批量操作？'));
+  const prompts={
+    delete:chatText('要删掉这一条？','Delete this task?','このタスクを削除する？','Удалить эту задачу?'),
+    update:chatText('要改成这样？','Apply these changes?','この変更を適用する？','Применить изменения?'),
+    create:chatText('要记下这条提醒？','Save this reminder?','このリマインダーを保存する？','Сохранить это напоминание?'),
+    batch:chatText('要执行这个批量操作？','Apply these actions?','これらの操作を実行する？','Выполнить эти действия?')
+  };
+  lines.push(prompts[plan.op]||prompts.batch);
   if (plan.title) lines.push('「' + plan.title + '」');
   if (plan.before && plan.after) {
     Object.keys(plan.after).forEach(function (k) {
@@ -13248,7 +13314,7 @@ function aiRequestConfirm(plan) {
     });
   }
   say(lines.join('\n'), {
-    k: '?', title: plan.title || '待确认', meta: '确认后才会执行', id: plan.taskId || '',
+    k: '?', title: plan.title || chatText('待确认','Review action','内容を確認','Проверь действие'), meta: chatText('确认后才会执行','Nothing changes until you confirm.','確認してから実行するよ。','Действие выполнится после подтверждения.'), id: plan.taskId || '',
     acts: [{ k: 'aiok', t: '确认执行' }, { k: 'aicancel', t: '取消' }]
   });
   return plan;
@@ -13289,7 +13355,7 @@ function aiApply(plan) {
     });
     aiPersist();
     try { highlight(id) } catch (e) {}
-    say('记好了：' + aiClampTitle(d.title) + '\n' + ft(d.ts), { k: '✓', title: aiClampTitle(d.title), meta: ft(d.ts), id: id });
+    say(chatText('记好了：','Saved: ','保存したよ：','Сохранено: ') + aiClampTitle(d.title) + '\n' + chatTaskTime(d.ts), { k: '✓', title: aiClampTitle(d.title), meta: chatTaskTime(d.ts), id: id });
     setUndo(function () {
       var arr = T(), i = arr.findIndex(function (x) { return x.id === id; });
       if (i >= 0) { arr.splice(i, 1); aiPersist(); }
