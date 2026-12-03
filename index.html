@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>小步 · 说出来，就有人替你记住</title>
-<link rel="manifest" href="manifest.webmanifest?v=xb77">
+<link rel="manifest" href="manifest.webmanifest?v=xb78">
 <!-- 【Step1-B】supabase-js 2.45.4 自托管（MIT，见 vendor/LICENSE-supabase-js.txt），不再依赖 CDN -->
 <script defer src="vendor/supabase-js-2.45.4.min.js" onload="window.__sbSdkOk=1" onerror="window.__sbSdkFailed=1"></script>
 <link rel="icon" type="image/png" href="xiaobu-penguin-icon-192.png">
@@ -4097,7 +4097,8 @@ html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
 html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
 html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
-<link rel="stylesheet" href="profile-nav.css?v=xb77">
+<link rel="stylesheet" href="profile-nav.css?v=xb78">
+<script src="interface-language.js?v=xb78" defer></script>
 </head>
 <body>
 <div class="phone">
@@ -4417,7 +4418,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261203-xb77</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261203-xb78</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4437,6 +4438,15 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
         <h1 id="systemSettingsTitle" tabindex="-1">系统设置</h1>
       </header>
       <div class="set-card settings-options">
+      <div class="set-row language-setting">
+        <label class="lbl" for="interfaceLanguage">语言</label>
+        <select id="interfaceLanguage">
+          <option value="zh-CN" lang="zh-CN">中文</option>
+          <option value="en" lang="en">English</option>
+          <option value="ja" lang="ja">日本語</option>
+          <option value="ru" lang="ru">Русский</option>
+        </select>
+      </div>
       <div class="set-row">
         <div><div class="lbl">外观模式</div><div class="sub">浅色 / 深色</div></div>
         <div class="seg" id="modeSeg">
@@ -4866,7 +4876,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb77"></script>
+<script src="family-groups.js?v=xb78"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -5533,7 +5543,7 @@ function cardHTML(t,opts){
           const open=t.subsOpen!==false;
           let rows='';
           t.subs.forEach(function(s){
-            rows+='<button class="sub-row'+(s.done?' on':'')+'" data-sub-act="toggle" data-sub-id="'+attrEsc(s.id)+'" type="button">'+
+            rows+='<button class="sub-row'+(s.done?' on':'')+'" data-sub-act="toggle" data-sub-id="'+attrEsc(s.id)+'" type="button" aria-pressed="'+String(!!s.done)+'">'+
               '<i class="sub-box">'+ (s.done?'✓':'') +'</i><span class="sub-txt">'+esc(s.text)+'</span></button>';
           });
           return '<div class="subs'+(open?' open':'')+'">'+
@@ -9812,7 +9822,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261203-xb77').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261203-xb78').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}

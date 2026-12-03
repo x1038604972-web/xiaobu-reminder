@@ -820,3 +820,24 @@ html:root .card.terminus :is(.terminus-when,.title .hl){color:var(--terminus-car
 .task-meta-row > *{max-width:100%}
 .task-meta-time .cd{overflow-wrap:anywhere}
 .task-meta-details .family-source{min-width:0}
+
+.card .sub-row:not(.on) .sub-box{
+  border:2px solid #626262;
+  background:rgb(255 255 255 / .20);
+}
+html[data-mode="dark"] .card .sub-row:not(.on) .sub-box{
+  border-color:#b7b7b7;
+  background:rgb(0 0 0 / .14);
+}
+.sub-row:focus-visible .sub-box{outline:2px solid var(--brand);outline-offset:2px}
+#view-settings .language-setting select{
+  max-inline-size:100%;
+  min-height:40px;
+  padding:4px 8px;
+  border:1px solid var(--me-line);
+  border-radius:8px;
+  background:var(--neutral-glass-solid);
+  color:var(--ink);
+  font:inherit;
+}
+html:not([lang="zh-CN"]) #mainNav .tab{min-width:0;font-size:clamp(9px,2.6vw,11px)}
