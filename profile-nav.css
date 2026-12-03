@@ -1,3 +1,4 @@
+:root{--add-theme-fill:var(--brand);--add-theme-shade:var(--brand-press)}
 /* 悬浮导航 */
 .bottom{padding-bottom:max(8px,var(--safe-bottom))}
 .bottom > .home-ind{display:none}
@@ -54,8 +55,8 @@ html:root .tabbar .tab-add{
   height:44px!important;
   margin:0!important;
   border:1px solid var(--liquid-edge)!important;
-  background:linear-gradient(145deg,var(--brand),var(--brand-press))!important;
-  box-shadow:0 2px 8px color-mix(in srgb,var(--brand) 36%,transparent)!important;
+  background:linear-gradient(145deg,var(--add-theme-fill),var(--add-theme-shade))!important;
+  box-shadow:0 2px 8px color-mix(in srgb,var(--add-theme-fill) 36%,transparent)!important;
 }
 .tabbar button:focus-visible,.profile-shortcut:focus-visible,.profile-manage summary:focus-visible{
   outline:2px solid var(--brand);
@@ -142,9 +143,9 @@ html[data-elder="on"] .tab-marker{transition:none}
 .profile-manage summary::-webkit-details-marker{display:none}
 .profile-manage summary svg{width:14px;height:14px;color:var(--ink2)}
 .profile-manage[open] summary svg{transform:rotate(90deg)}
-#accountCard[data-account="guest"] summary{display:none}
-#accountCard .acc-sec:first-of-type{margin-top:6px}
-#accountCard .acc-btns button{height:auto;min-height:42px;padding:6px}
+#view-me:has(#accountCard[data-account="guest"]) .profile-manage summary{display:none}
+#view-me .profile-manage .acc-sec:first-of-type{margin-top:6px}
+#view-me .profile-manage .acc-btns button{height:auto;min-height:42px;padding:6px}
 html[data-elder="on"] #accountCard :is(.acc-sub,.profile-edit,.profile-shortcut strong,.profile-manage summary){font-size:14px}
 html[data-elder="on"] #accountCard :is(.profile-account-type,.profile-shortcut small,.profile-stats dt){font-size:12px}
 html[data-elder="on"] #accountCard .profile-shortcut{min-height:80px}
@@ -471,7 +472,7 @@ html:root #view-me #accountCard.profile-layout{padding-inline:0}
   font-weight:700;
   line-height:1.375;
 }
-#view-me #accountCard .profile-manage{padding-inline:0}
+#view-me .profile-manage{padding-inline:0}
 #view-today #guideEntry{margin-inline:0;inline-size:100%}
 #view-alerts .v2-chips{padding-inline:0}
 #view-calendar .cal-head{gap:8px;margin-inline:0}
@@ -684,6 +685,36 @@ html:not([data-elder="on"]) #accountCard.profile-layout .profile-stats dd{
   inline-size:43px;
   max-inline-size:none;
   block-size:auto;
-  transform:translateX(-44%);
+  transform:translateX(-50%);
   pointer-events:none;
 }
+
+/* 紫色家庭任务的完成状态独立于个人主题色。 */
+.card.family-task.done .check,
+.v2-task.family-task .ring.on{
+  background:#7952a7!important;
+  border-color:#7952a7!important;
+  color:#fff;
+}
+#calDayList .hist-item.family-task.on .hck{color:var(--family-accent)}
+
+/* 个人页次级标签，共用分割线上方的个人资料。 */
+#view-me .profile-toolbar{justify-content:space-between;align-items:center;gap:8px}
+.profile-tabs{display:flex;align-items:baseline;gap:14px}
+.profile-tabs button{
+  min-inline-size:44px;
+  min-block-size:44px;
+  padding:0;
+  color:var(--ink2);
+  font-size:16px;
+  line-height:1;
+}
+.profile-tabs button[aria-selected="true"]{color:var(--ink);font-size:23px;font-weight:750}
+.profile-tabs button:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:5px}
+#view-me .profile-divider{height:1px;margin-top:12px;background:var(--line)}
+#view-me .profile-panel{margin-top:12px}
+#view-me .profile-panel[hidden]{display:none}
+#view-me .profile-manage{margin:0 0 12px}
+#view-me .profile-manage summary{border-top:0}
+html[data-elder="on"] .profile-tabs button{font-size:18px}
+html[data-elder="on"] .profile-tabs button[aria-selected="true"]{font-size:24px}

@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb73
-cache   : xiaobu-20261203-xb73
+version : xb74
+cache   : xiaobu-20261203-xb74
 built   : 2026-12-03
-note    : 小步悬浮按钮改用垂耳兔头像
+note    : 企鹅形象、个人页双标签、主题按钮及灰阶材质

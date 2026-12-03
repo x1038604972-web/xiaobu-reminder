@@ -7,18 +7,18 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>小步 · 说出来，就有人替你记住</title>
-<link rel="manifest" href="manifest.webmanifest?v=xb73">
+<link rel="manifest" href="manifest.webmanifest?v=xb74">
 <!-- 【Step1-B】supabase-js 2.45.4 自托管（MIT，见 vendor/LICENSE-supabase-js.txt），不再依赖 CDN -->
 <script defer src="vendor/supabase-js-2.45.4.min.js" onload="window.__sbSdkOk=1" onerror="window.__sbSdkFailed=1"></script>
-<link rel="icon" type="image/png" href="xiaobu-rabbit-icon-192.png">
-<link rel="apple-touch-icon" href="xiaobu-rabbit-touch-180.png">
+<link rel="icon" type="image/png" href="xiaobu-penguin-icon-192.png">
+<link rel="apple-touch-icon" href="xiaobu-penguin-touch-180.png">
 <style>
 :root{
   --paper:#F6F1E8;--bg:#F6F1E8;--surface:#FFFCF6;
   --ink:#23201C;--ink2:#5B554C;--ink3:#777064;
   --line:#E5DED1;--line2:#F0EAE0;
   --brand:#2F6E52;--brand-press:#245740;--brand-soft:#E5F0EA;--brand-ink:#265443;
-  --safe:var(--brand);--safe-soft:#DCEAE3;
+  --safe:var(--brand);--safe-soft:var(--brand-soft);
   --alert:#B5453C;--alert-soft:#F6E4E0;
   --r:16px;--shadow:0 2px 14px rgba(35,32,28,.06);
   --glass-bg:rgba(255,252,246,.62);--glass-bg-2:rgba(246,241,232,.48);
@@ -36,7 +36,7 @@ html[data-mode="dark"]{
   --paper:#1B1A18;--bg:#1B1A18;--surface:#242220;
   --ink:#EFE9DE;--ink2:#B9B2A6;--ink3:#A79E90;
   --line:#332F2B;--line2:#2C2926;
-  --safe:var(--brand);--safe-soft:#203A32;
+  --safe:var(--brand);--safe-soft:var(--brand-soft);
   --alert:#E8837A;--alert-soft:#3A2624;
   --shadow:0 2px 14px rgba(0,0,0,.24);
   --glass-bg:rgba(36,34,32,.62);--glass-bg-2:rgba(27,26,24,.5);
@@ -48,7 +48,7 @@ html[data-mode="dark"]{
   --paper:#1B1A18;--bg:#1B1A18;--surface:#242220;
   --ink:#EFE9DE;--ink2:#B9B2A6;--ink3:#A79E90;
   --line:#332F2B;--line2:#2C2926;
-  --safe:var(--brand);--safe-soft:#203A32;
+  --safe:var(--brand);--safe-soft:var(--brand-soft);
   --alert:#E8837A;--alert-soft:#3A2624;
   --shadow:0 2px 14px rgba(0,0,0,.24);
   --glass-bg:rgba(36,34,32,.62);--glass-bg-2:rgba(27,26,24,.5);
@@ -187,13 +187,13 @@ html[data-mode="dark"] body,html[data-mode="auto"] body{background:var(--bg)}
 html[data-mode="dark"] .phone{box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 0 10px #0D0C0B,0 0 0 11px #262320}
 @media(prefers-color-scheme:dark){html[data-mode="auto"] .phone{box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 0 10px #0D0C0B,0 0 0 11px #262320}}
 @media(min-width:521px){
-  body{background:radial-gradient(circle at 15% 12%,rgba(47,110,82,.18),transparent 36%),radial-gradient(circle at 85% 88%,rgba(231,195,107,.2),transparent 42%),#E8E1D5}
+  body{background:radial-gradient(circle at 15% 12%,rgba(115,115,115,.12),transparent 36%),radial-gradient(circle at 85% 88%,rgba(160,160,160,.15),transparent 42%),#E8E1D5}
   .phone{background:rgba(246,241,232,.72);border:1px solid rgba(255,255,255,.66);backdrop-filter:blur(var(--glass-blur-phone)) saturate(var(--glass-sat-phone));-webkit-backdrop-filter:blur(var(--glass-blur-phone)) saturate(var(--glass-sat-phone));box-shadow:0 30px 90px rgba(35,32,28,.28),0 0 0 10px rgba(28,30,32,.94),0 0 0 11px rgba(255,255,255,.32),inset 0 1px 0 rgba(255,255,255,.75)}
-  html[data-mode="dark"] body{background:radial-gradient(circle at 15% 12%,rgba(95,174,134,.16),transparent 36%),radial-gradient(circle at 85% 88%,rgba(231,195,107,.12),transparent 42%),#11100F}
+  html[data-mode="dark"] body{background:radial-gradient(circle at 15% 12%,rgba(120,120,120,.12),transparent 36%),radial-gradient(circle at 85% 88%,rgba(105,105,105,.11),transparent 42%),#11100F}
   html[data-mode="dark"] .phone{background:rgba(27,26,24,.72);border-color:rgba(255,255,255,.18);box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 0 10px rgba(13,12,11,.96),0 0 0 11px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.16)}
 }
 @media(min-width:521px) and (prefers-color-scheme:dark){
-  html[data-mode="auto"] body{background:radial-gradient(circle at 15% 12%,rgba(95,174,134,.16),transparent 36%),radial-gradient(circle at 85% 88%,rgba(231,195,107,.12),transparent 42%),#11100F}
+  html[data-mode="auto"] body{background:radial-gradient(circle at 15% 12%,rgba(120,120,120,.12),transparent 36%),radial-gradient(circle at 85% 88%,rgba(105,105,105,.11),transparent 42%),#11100F}
   html[data-mode="auto"] .phone{background:rgba(27,26,24,.72);border-color:rgba(255,255,255,.18);box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 0 10px rgba(13,12,11,.96),0 0 0 11px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.16)}
 }
 
@@ -1098,9 +1098,9 @@ html[data-elder="on"] .modal-mark-img{width:42px;height:42px;border-radius:13px;
   --violet:#8B65C7;--amber:#E9B94F;--blue:#5797D5;--red:#E47777;
   --violet-soft:#F3EEFB;--amber-soft:#FDF5E4;--blue-soft:#EDF4FC;--red-soft:#FCEEEE;
   /* 基础 */
-  --paper:#F7F8F7;--bg:#F7F8F7;--surface:#FFFFFF;
-  --ink:#252A27;--ink2:#5F6663;--ink3:#8A918D;
-  --line:#ECEFEC;--line2:#F3F5F3;
+  --paper:#f7f7f7;--bg:#f7f7f7;--surface:#FFFFFF;
+  --ink:#252525;--ink2:#606060;--ink3:#777777;
+  --line:#e9e9e9;--line2:#f1f1f1;
   /* 形状与阴影 */
   --r-card:20px;--r-item:16px;--r-chip:999px;--r-btn:14px;
   --shadow:0 1px 2px rgba(37,42,39,.04),0 10px 28px rgba(37,42,39,.06);
@@ -1111,9 +1111,9 @@ html[data-elder="on"] .modal-mark-img{width:42px;height:42px;border-radius:13px;
   --font:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
 }
 html[data-mode="dark"]{
-  --paper:#121514;--bg:#121514;--surface:#1A1E1C;
-  --ink:#E8ECE9;--ink2:#AEB6B1;--ink3:#8A918D;
-  --line:#262B28;--line2:#1F2321;
+  --paper:#141414;--bg:#141414;--surface:#1e1e1e;
+  --ink:#ededed;--ink2:#b6b6b6;--ink3:#777777;
+  --line:#303030;--line2:#242424;
   --brand:#4FB981;--brand-press:#3E9B6A;--brand-soft:#18271F;--brand-ink:#9BD9B7;
   --violet-soft:#232030;--amber-soft:#2A2418;--blue-soft:#182430;--red-soft:#2B1D1D;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.35);
@@ -1297,12 +1297,12 @@ html:root{
   --brand:#2F9660;--brand-press:#23784B;--brand-soft:#EAF5EE;--brand-ink:#23784B;
   --violet:#8B65C7;--amber:#E9B94F;--blue:#5797D5;--red:#E47777;
   --violet-soft:#F3EEFB;--amber-soft:#FDF5E4;--blue-soft:#EDF4FC;--red-soft:#FCEEEE;
-  --paper:#F7F8F7;--bg:#F7F8F7;--surface:#FFFFFF;
-  --ink:#252A27;--ink2:#5F6663;--ink3:#8A918D;--line:#ECEFEC;--line2:#F3F5F3;
+  --paper:#f7f7f7;--bg:#f7f7f7;--surface:#FFFFFF;
+  --ink:#252525;--ink2:#606060;--ink3:#777777;--line:#e9e9e9;--line2:#f1f1f1;
 }
 html[data-mode="dark"]:root{
-  --paper:#121514;--bg:#121514;--surface:#1A1E1C;
-  --ink:#E8ECE9;--ink2:#AEB6B1;--ink3:#8A918D;--line:#262B28;--line2:#1F2321;
+  --paper:#141414;--bg:#141414;--surface:#1e1e1e;
+  --ink:#ededed;--ink2:#b6b6b6;--ink3:#777777;--line:#303030;--line2:#242424;
   --brand:#4FB981;--brand-press:#3E9B6A;--brand-soft:#18271F;--brand-ink:#9BD9B7;
   --violet-soft:#232030;--amber-soft:#2A2418;--blue-soft:#182430;--red-soft:#2B1D1D;
 }
@@ -1405,7 +1405,7 @@ html[data-elder="on"] .toast{bottom:calc(212px + env(safe-area-inset-bottom))!im
   border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow-soft);
   padding:16px 18px;
 }
-html[data-mode="dark"] .member-card{background:linear-gradient(135deg,#17231C,#1A1E1C 60%,#241F16)}
+html[data-mode="dark"] .member-card{background:linear-gradient(135deg,#17231C,#1e1e1e 60%,#241F16)}
 .member-title{font-size:14.5px;font-weight:750}
 .member-badge{background:var(--brand-soft);color:var(--brand-ink);border:0;font-weight:700}
 .member-desc{color:var(--ink2);font-size:12.5px}
@@ -1553,7 +1553,7 @@ html:root .card.terminus.done .check{
 html:root .card.terminus .tag.terminus-tag{
   background:rgba(233,185,79,.20)!important;color:#7E6113!important;border-color:rgba(233,185,79,.5)!important;
 }
-html:root .card.terminus .tag:not(.terminus-tag){background:rgba(37,42,39,.06)!important;color:#5F6663!important}
+html:root .card.terminus .tag:not(.terminus-tag){background:rgba(37,42,39,.06)!important;color:#606060!important}
 html:root .card.terminus .meta{color:#8A6B1F}
 html:root .card.terminus .postpone-btn{color:#8A6B1F!important;border-color:rgba(233,185,79,.45)!important}
 html:root .card.terminus .icon-btn.del{color:rgba(154,115,20,.6)!important}
@@ -1666,13 +1666,13 @@ html[data-mode="dark"] .cfg-field input{
   color:var(--ink)!important;
 }
 html[data-mode="dark"] .sheet textarea::placeholder,
-html[data-mode="dark"] .sheet input::placeholder{color:rgba(232,236,233,.42)!important}
+html[data-mode="dark"] .sheet input::placeholder{color:rgba(235,235,235,.55)!important}
 html[data-mode="dark"] .sheet textarea:focus,
 html[data-mode="dark"] .sheet input:focus,
 html[data-mode="dark"] .field input:focus,
 html[data-mode="dark"] .field textarea:focus{
-  border-color:rgba(79,185,129,.6)!important;
-  box-shadow:0 0 0 3px rgba(79,185,129,.16)!important;
+  border-color:color-mix(in srgb,var(--brand) 60%,transparent)!important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 16%,transparent)!important;
   outline:none!important;
 }
 /* 深色下浅色的快捷键/模板胶囊 */
@@ -1682,7 +1682,7 @@ html[data-mode="dark"] .chip.on{background:var(--brand);border-color:var(--brand
 
 /* 提醒强度选中：深色下不要再铺一块亮绿，改成淡色块 + 品牌描边 */
 html[data-mode="dark"] .lv-opt{background:var(--surface);border-color:var(--line);color:var(--ink)}
-html[data-mode="dark"] .lv-opt.on.lv1{background:rgba(79,185,129,.16);border-color:rgba(79,185,129,.65);color:var(--ink)}
+html[data-mode="dark"] .lv-opt.on.lv1{background:color-mix(in srgb,var(--brand) 16%,transparent);border-color:color-mix(in srgb,var(--brand) 65%,transparent);color:var(--ink)}
 html[data-mode="dark"] .lv-opt.on.lv2{background:rgba(87,151,213,.16);border-color:rgba(87,151,213,.6);color:var(--ink)}
 html[data-mode="dark"] .lv-opt.on.lv3{background:rgba(228,119,119,.18);border-color:rgba(228,119,119,.62);color:var(--ink)}
 html[data-mode="dark"] .lv-opt.on small{color:var(--ink2)!important;opacity:1}
@@ -1691,12 +1691,12 @@ html[data-mode="dark"] .lv-opt.on.lv2 .lv-ico{background:linear-gradient(90deg,c
 html[data-mode="dark"] .lv-opt.on.lv3 .lv-ico{background:currentColor}
 /* 什么时候提醒 / 重复：深色选中同样淡色处理 */
 html[data-mode="dark"] .when-chip.on,
-html[data-mode="dark"] .rep-chip.on{background:rgba(79,185,129,.18);border-color:rgba(79,185,129,.6);color:var(--ink)}
+html[data-mode="dark"] .rep-chip.on{background:color-mix(in srgb,var(--brand) 18%,transparent);border-color:color-mix(in srgb,var(--brand) 60%,transparent);color:var(--ink)}
 
 /* 会员弹层：深色下卡片与描边更清楚 */
 html[data-mode="dark"] .member-plan{background:var(--surface);border-color:var(--line)}
-html[data-mode="dark"] .member-plan.rec{background:rgba(79,185,129,.10);border-color:rgba(79,185,129,.55)}
-html[data-mode="dark"] .member-plan.current{box-shadow:0 0 0 2px rgba(79,185,129,.7) inset}
+html[data-mode="dark"] .member-plan.rec{background:color-mix(in srgb,var(--brand) 10%,transparent);border-color:color-mix(in srgb,var(--brand) 55%,transparent)}
+html[data-mode="dark"] .member-plan.current{box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 70%,transparent) inset}
 html[data-mode="dark"] .member-plan-tag{background:var(--brand);color:#0F1A14}
 html[data-mode="dark"] .member-plan-btn{background:var(--brand);color:#0F1A14}
 html[data-mode="dark"] .member-plan-btn.current{background:rgba(255,255,255,.08);color:var(--ink2)}
@@ -1795,7 +1795,7 @@ html:root .sw.on{
 }
 html[data-mode="dark"]:root .sw{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)!important}
 html[data-mode="dark"]:root .sw.on{
-  box-shadow:inset 0 0 0 2px #1A1E1C,inset 0 0 0 4px var(--brand),inset 0 0 0 1px rgba(255,255,255,.12)!important;
+  box-shadow:inset 0 0 0 2px #1e1e1e,inset 0 0 0 4px var(--brand),inset 0 0 0 1px rgba(255,255,255,.12)!important;
 }
 /* 适老化下色块也放大一点，指针更好点 */
 html[data-elder="on"]:root .sw{width:30px!important;height:30px!important}
@@ -1813,7 +1813,7 @@ html:root .sw.on::after{
   text-shadow:0 1px 2px rgba(0,0,0,.28);
   border:0!important;
 }
-html[data-mode="dark"]:root .sw.on{box-shadow:inset 0 0 0 2px #1A1E1C,inset 0 0 0 1px rgba(255,255,255,.14)!important}
+html[data-mode="dark"]:root .sw.on{box-shadow:inset 0 0 0 2px #1e1e1e,inset 0 0 0 1px rgba(255,255,255,.14)!important}
 html[data-elder="on"]:root .sw.on::after{font-size:14px}
 
 
@@ -1854,8 +1854,8 @@ html[data-mode="dark"] .modal::-webkit-scrollbar-thumb{background:rgba(255,255,2
 /* 深色下「轻提醒」等选中项：不要整块亮绿（元素可能只有 .on 没有 .lv1） */
 html[data-mode="dark"] .lv-opt.on,
 html[data-mode="dark"] .lv-opt.on.lv1{
-  background:rgba(79,185,129,.16)!important;
-  border-color:rgba(79,185,129,.62)!important;
+  background:var(--brand-soft)!important;
+  border-color:var(--brand)!important;
   color:var(--ink)!important;
 }
 html[data-mode="dark"] .lv-opt.on small{color:var(--ink2)!important;opacity:1!important}
@@ -1863,7 +1863,7 @@ html[data-mode="dark"] .lv-opt.on b{color:var(--ink)!important}
 html[data-mode="dark"] .lv-opt.on .lv-ico{border-color:currentColor!important;background:transparent!important}
 @media(prefers-color-scheme:dark){
   html[data-mode="auto"] .lv-opt.on,html[data-mode="auto"] .lv-opt.on.lv1{
-    background:rgba(79,185,129,.16)!important;border-color:rgba(79,185,129,.62)!important;color:var(--ink)!important;
+    background:color-mix(in srgb,var(--brand) 16%,transparent)!important;border-color:color-mix(in srgb,var(--brand) 62%,transparent)!important;color:var(--ink)!important;
   }
   html[data-mode="auto"] .lv-opt.on small{color:var(--ink2)!important}
 }
@@ -2328,7 +2328,7 @@ html[data-mode="dark"] #calGrid .cal-cell.sel .cal-num{color:var(--brand-ink)!im
 /* 选中态底色统一成浅品牌色，字色加深，避免叠在「错过」红底上看不清 */
 #calGrid .cal-cell.sel:not(.d-done){background:var(--brand-soft)!important}
 #calGrid .cal-cell.sel:not(.d-done):not(.d-today) .cal-num{color:var(--brand-press,#23784B)!important}
-html[data-mode="dark"] #calGrid .cal-cell.sel:not(.d-done){background:rgba(79,185,129,.18)!important}
+html[data-mode="dark"] #calGrid .cal-cell.sel:not(.d-done){background:color-mix(in srgb,var(--brand) 18%,transparent)!important}
 
 
 /* ═══ 完成卡文字：去掉白描边（暗色下会变成一圈发光的边），改用随主题变化的柔和投影 ═══ */
@@ -2456,7 +2456,7 @@ html[data-perf="on"] .xb{box-shadow:0 -8px 30px rgba(35,32,28,.18)}
 }
 .xb-ava svg{width:21px;height:21px}
 .xb-ava i{position:absolute;right:-2px;bottom:-2px;width:10px;height:10px;border-radius:50%;
-  background:#57C98A;border:2px solid var(--surface)}
+  background:var(--brand);border:2px solid var(--surface)}
 .xb-ava.busy i{background:#E9B44A;animation:xbPulse 1s infinite}
 @keyframes xbPulse{0%,100%{opacity:1}50%{opacity:.35}}
 .xb-id{flex:1;min-width:0}
@@ -2571,30 +2571,30 @@ html[data-elder="on"] .xb-card-b button{font-size:13px;padding:7px 13px}
 
 /* ── 深色模式对比度修正 ── */
 html[data-mode="dark"] .xb-chip,
-html[data-mode="dark"] .xb-card-b button{color:#CFE6DA;border-color:#3C4C44;background:#20241F}
+html[data-mode="dark"] .xb-card-b button{color:#dddddd;border-color:#494949;background:#252525}
 html[data-mode="dark"] .xb-chip:active{background:#26302A}
-html[data-mode="dark"] .xb-bb{background:#21251F;border-color:#333A31}
+html[data-mode="dark"] .xb-bb{background:#252525;border-color:#363636}
 html[data-mode="dark"] .xb-bb em,
-html[data-mode="dark"] .xb-card-t{color:#EAF3EC}
-html[data-mode="dark"] .xb-card{background:#1B1F1A;border-color:#39443B}
-html[data-mode="dark"] .xb-card-b button.p{background:var(--brand);color:#0E1512;border-color:transparent}
-html[data-mode="dark"] .xb-row.me .xb-bb{color:#0E1512;font-weight:600}
-html[data-mode="dark"] .xb-input input{background:#20241F;border-color:#39443B;color:#EFE9DE}
-html[data-mode="dark"] .xb-mic{background:#20241F;border-color:#39443B;color:#CFE6DA}
-html[data-mode="dark"] .xb-ico{background:#20241F;border-color:#39443B;color:#CFE6DA}
+html[data-mode="dark"] .xb-card-t{color:#eeeeee}
+html[data-mode="dark"] .xb-card{background:#202020;border-color:#3e3e3e}
+html[data-mode="dark"] .xb-card-b button.p{background:var(--brand);color:#131313;border-color:transparent}
+html[data-mode="dark"] .xb-row.me .xb-bb{color:#131313;font-weight:600}
+html[data-mode="dark"] .xb-input input{background:#252525;border-color:#3e3e3e;color:#EFE9DE}
+html[data-mode="dark"] .xb-mic{background:#252525;border-color:#3e3e3e;color:#dddddd}
+html[data-mode="dark"] .xb-ico{background:#252525;border-color:#3e3e3e;color:#dddddd}
 html[data-mode="dark"] .xb-set{background:var(--surface)}
-html[data-mode="dark"] .xb-field input{background:#20241F;border-color:#39443B;color:#EFE9DE}
-html[data-mode="dark"] .xb-seg{background:#20241F;border-color:#39443B}
+html[data-mode="dark"] .xb-field input{background:#252525;border-color:#3e3e3e;color:#EFE9DE}
+html[data-mode="dark"] .xb-seg{background:#252525;border-color:#3e3e3e}
 html[data-mode="dark"] .xb-seg button{color:#A9BDB0}
-html[data-mode="dark"] .xb-set .xb-actions button{background:#20241F;border-color:#39443B;color:#EFE9DE}
+html[data-mode="dark"] .xb-set .xb-actions button{background:#252525;border-color:#3e3e3e;color:#EFE9DE}
 
 @media (prefers-color-scheme:dark){
   html[data-mode="auto"] .xb-chip,
-  html[data-mode="auto"] .xb-card-b button{color:#CFE6DA;border-color:#3C4C44;background:#20241F}
-  html[data-mode="auto"] .xb-bb{background:#21251F;border-color:#333A31}
-  html[data-mode="auto"] .xb-card{background:#1B1F1A;border-color:#39443B}
-  html[data-mode="auto"] .xb-input input{background:#20241F;border-color:#39443B;color:#EFE9DE}
-  html[data-mode="auto"] .xb-ico,html[data-mode="auto"] .xb-mic{background:#20241F;border-color:#39443B;color:#CFE6DA}
+  html[data-mode="auto"] .xb-card-b button{color:#dddddd;border-color:#494949;background:#252525}
+  html[data-mode="auto"] .xb-bb{background:#252525;border-color:#363636}
+  html[data-mode="auto"] .xb-card{background:#202020;border-color:#3e3e3e}
+  html[data-mode="auto"] .xb-input input{background:#252525;border-color:#3e3e3e;color:#EFE9DE}
+  html[data-mode="auto"] .xb-ico,html[data-mode="auto"] .xb-mic{background:#252525;border-color:#3e3e3e;color:#dddddd}
 }
 
 /* ── 欢迎卡（角色上场） ─────────────────────────── */
@@ -3661,22 +3661,22 @@ html[data-elder="on"] .demo-mask button{font-size:15px;min-height:48px}
 /* 液态玻璃材质。保留各组件已有的圆角、布局和状态色。 */
 :root{
   --liquid-front:rgba(255,255,255,.66);
-  --liquid-back:rgba(248,253,250,.34);
+  --liquid-back:rgba(248,248,248,.34);
   --liquid-glint:rgba(255,255,255,.86);
   --liquid-edge:rgba(255,255,255,.78);
-  --liquid-shadow:rgba(32,59,47,.13);
+  --liquid-shadow:rgba(0,0,0,.13);
   --liquid-tint:transparent;
   --liquid-surface:linear-gradient(145deg,var(--liquid-front),var(--liquid-back) 67%,var(--liquid-front));
   --liquid-reflection:radial-gradient(ellipse at 9% 0%,var(--liquid-glint),transparent 58%);
   --liquid-rim:inset 0 1px 1px var(--liquid-glint),inset 0 -1px 1px var(--liquid-edge);
-  --liquid-card-filter:blur(14px) saturate(155%);
-  --liquid-panel-filter:blur(25px) saturate(165%);
+  --liquid-card-filter:blur(14px) grayscale(1);
+  --liquid-panel-filter:blur(25px) grayscale(1);
 }
 html[data-mode="dark"]{
-  --liquid-front:rgba(28,40,36,.86);
-  --liquid-back:rgba(19,28,25,.65);
-  --liquid-glint:rgba(194,234,218,.13);
-  --liquid-edge:rgba(212,245,232,.17);
+  --liquid-front:rgba(34,34,34,.86);
+  --liquid-back:rgba(25,25,25,.65);
+  --liquid-glint:rgba(255,255,255,.13);
+  --liquid-edge:rgba(255,255,255,.17);
   --liquid-shadow:rgba(0,0,0,.34);
 }
 html[data-perf="on"]{
@@ -3687,6 +3687,7 @@ html[data-perf="on"]{
 }
 .app{
   background:var(--bg) url(app-pattern-light.png) repeat 0 0 / 264px 246px;
+  background-blend-mode:luminosity;
 }
 html[data-mode="dark"] .app{background-image:url(app-pattern-dark.png)}
 @media(prefers-color-scheme:dark){
@@ -3792,16 +3793,16 @@ html:root :is(.sheet .save,.sheet .lv-opt.on,.acc-primary){
 html[data-elder="on"] .elder-description{display:inline}
 html[data-elder="on"] .standard-elder-description{display:none}
 html[data-elder="on"]{
-  --elder-bg:#f2f5f3;
+  --elder-bg:#f3f3f3;
   --elder-panel:#fff;
-  --elder-line:#b6c5be;
-  --elder-muted:#46554d;
+  --elder-line:#bdbdbd;
+  --elder-muted:#515151;
 }
 html[data-elder="on"][data-mode="dark"]{
-  --elder-bg:#141d19;
-  --elder-panel:#202d26;
-  --elder-line:#52645a;
-  --elder-muted:#c6d3cb;
+  --elder-bg:#171717;
+  --elder-panel:#282828;
+  --elder-line:#666666;
+  --elder-muted:#d0d0d0;
 }
 html[data-elder="on"] :is(.phone,.scroll){background:var(--elder-bg)!important}
 html[data-elder="on"]:root :is(.sheet,.voice-panel,.modal,.sum-card,.xb,.xb-set,.demo-mask,
@@ -4086,7 +4087,7 @@ html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
 html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
 html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
-<link rel="stylesheet" href="profile-nav.css?v=xb73">
+<link rel="stylesheet" href="profile-nav.css?v=xb74">
 </head>
 <body>
 <div class="phone">
@@ -4140,7 +4141,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
     <div class="boot-stack">
       <div class="boot-mark">
         <span class="boot-mark__ring" aria-hidden="true"></span>
-        <img class="boot-mark__glyph" src="xiaobu-rabbit-icon-192.png" alt="">
+        <img class="boot-mark__glyph" src="xiaobu-penguin-icon-192.png" alt="">
       </div>
       <div class="boot-word">小步</div>
       <div class="boot-slogan">说出来，就有人替你记住</div>
@@ -4158,7 +4159,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
   </div>
 
   <div class="welcome" id="welcome">
-    <img class="welcome-mark" src="xiaobu-rabbit-icon-192.png" alt="小步">
+    <img class="welcome-mark" src="xiaobu-penguin-icon-192.png" alt="小步">
     <h1>小步</h1>
     <div class="ws">说出来，就有人替你记住<br>用邮箱注册，事项会按账号保存在这台设备上</div>
     <button class="wbtn" style="background:var(--brand);color:#FFFBF2" id="loginEmail"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>邮箱注册 / 登录</button>
@@ -4322,6 +4323,10 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 
     <section class="view" id="view-me">
       <div class="profile-toolbar">
+        <div class="profile-tabs" role="tablist" aria-label="个人页">
+          <button type="button" id="profileHomeTab" role="tab" aria-selected="true" aria-controls="profileHomePanel">主页</button>
+          <button type="button" id="profileDataTab" role="tab" aria-selected="false" aria-controls="profileDataPanel" tabindex="-1">数据</button>
+        </div>
         <button class="settings-icon" id="openSystemSettings" type="button" aria-label="系统设置" title="系统设置">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4l.6 2.3 2 .9 2.1-1.2 2.3 2.3-1.2 2.1.9 2L23 12l-.8 3.3-2.4.3-1.4 1.7.5 2.3-2.9 1.7-1.8-1.6h-2.4L10 21.3l-2.9-1.7.5-2.3-1.4-1.7-2.4-.3L3 12l2.3-.6.9-2L5 7.3 7.3 5l2.1 1.2.6-3.2Z" transform="translate(1 0) scale(.93)"/><circle cx="12" cy="11.4" r="3.1"/></svg>
         </button>
@@ -4356,21 +4361,10 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
               <strong>家庭组</strong><small id="familyEntrySummary">家人待办</small>
             </button>
           </div>
-          <details class="profile-manage" id="accManage" open>
-            <summary><span id="accManageLabel">账号管理</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary>
-            <div class="acc-sec" id="accCloudSec">
-              <div class="acc-sec-label" id="accCloudLabel">云端账号 · 邮箱登录</div>
-              <div class="acc-btns" id="accCloudBtns"></div>
-              <div class="acc-note" id="accCloudNote" hidden></div>
-            </div>
-            <div class="acc-sec" id="accLocalSec">
-              <div class="acc-sec-label">本地账号 · 只在这台设备</div>
-              <div class="acc-btns" id="accBtns"></div>
-            </div>
-            <button class="wcfg" id="cfgEntry" style="padding:8px 0 0">配置真实登录（GitHub / 邮箱）→</button>
-          </details>
         </div>
-        <div class="section-band" aria-hidden="true"></div>
+      </div>
+      <div class="profile-divider" aria-hidden="true"></div>
+      <div class="sec profile-panel" id="profileHomePanel" role="tabpanel" aria-labelledby="profileHomeTab">
         <div class="set-card" id="notifyCard">
           <div class="set-title">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
@@ -4391,13 +4385,29 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
           <span class="set-title">新手导览<svg class="chev" style="margin-left:auto" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span>
           <span class="set-desc" id="guideCardDesc">4 步动态演示，随时可以重看</span>
         </button>
+        <button type="button" class="elder-more" data-elder-more="view-me" aria-expanded="false">更多个人选项</button>
+      </div>
+      <div class="sec profile-panel" id="profileDataPanel" role="tabpanel" aria-labelledby="profileDataTab" hidden>
+        <details class="profile-manage auth-only" id="accManage" open>
+          <summary><span id="accManageLabel">账号管理</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary>
+          <div class="acc-sec" id="accCloudSec">
+            <div class="acc-sec-label" id="accCloudLabel">云端账号 · 邮箱登录</div>
+            <div class="acc-btns" id="accCloudBtns"></div>
+            <div class="acc-note" id="accCloudNote" hidden></div>
+          </div>
+          <div class="acc-sec" id="accLocalSec">
+            <div class="acc-sec-label">本地账号 · 只在这台设备</div>
+            <div class="acc-btns" id="accBtns"></div>
+          </div>
+          <button class="wcfg" id="cfgEntry" style="padding:8px 0 0">配置真实登录（GitHub / 邮箱）→</button>
+        </details>
         <div class="set-card" data-set>
           <div class="set-title">关于你的数据<svg class="chev" style="margin-left:auto" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
           <div class="set-desc">所有事项只保存在这台设备上，不会上传。</div>
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261203-xb73</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261203-xb74</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4407,7 +4417,6 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
             <input type="file" id="importFile" accept=".json,application/json" style="display:none">
           </div>
         </div>
-        <button type="button" class="elder-more" data-elder-more="view-me" aria-expanded="false">更多个人选项</button>
       </div>
     </section>
     <section class="view" id="view-settings" aria-labelledby="systemSettingsTitle">
@@ -4473,7 +4482,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 
   <div class="bottom">
     <button class="assistant-fab" id="xiaobuBtn" type="button" aria-label="打开小步" title="小步">
-      <span class="assistant-fab-avatar"><img src="xiaobu-rabbit.png" alt=""></span>
+      <span class="assistant-fab-avatar"><img src="xiaobu-penguin.png" alt=""></span>
       <span>小步</span>
     </button>
     <nav class="tabbar" id="mainNav" aria-label="主导航">
@@ -4843,7 +4852,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb73"></script>
+<script src="family-groups.js?v=xb74"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -5714,7 +5723,7 @@ function v2DayBuckets(k){
 function v2CatIcon(glyph){
   const paths={
     '◇':'M3 11l9-7 9 7M6 10v10h12V10m-8 10v-5h4v5',
-    '!':'M12 7v5l3 2 M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
+    '!':'M5 21V4m0 1c5-4 9 4 14 0v10c-5 4-9-4-14 0',
     '•':'M9 5h10M9 12h10M9 19h10M4 5h.01M4 12h.01M4 19h.01',
     '○':'M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9m-8 12a2 2 0 0 0 4 0',
     '✦':'M12 3l1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8L12 3Zm6 16h4m-2-2v4',
@@ -6256,7 +6265,7 @@ function renderSystemPreview(level){
   $('reminderStage').classList.remove('reminder-card');
   $('reminderPreviewHint').textContent=item.detail;
   sample.innerHTML='<article class="system-notice reminder-card" data-level="'+level+'" data-reminder-level="'+level+'">'+
-    '<div class="system-notice-head"><img src="xiaobu-rabbit-icon-192.png" alt="">小步 <span class="system-notice-level">'+item.label+'</span><time>现在</time></div>'+
+    '<div class="system-notice-head"><img src="xiaobu-penguin-icon-192.png" alt="">小步 <span class="system-notice-level">'+item.label+'</span><time>现在</time></div>'+
     '<h3>记得喝水</h3><p>'+item.effect+'</p></article>';
 }
 async function sendSystemPreview(){
@@ -8043,7 +8052,7 @@ const GUIDE_STEPS=[
     practice(state){
       return '<p class="demo-example">我明天有哪些安排？</p>'+
         (state.asked
-          ? '<p class="demo-reply"><img src="xiaobu-rabbit.png" alt="">明天 19:00 '+GUIDE_TASK+'，这条练习任务'+(state.done?'已经完成了。':'还没完成。')+'</p>'
+          ? '<p class="demo-reply"><img src="xiaobu-penguin.png" alt="">明天 19:00 '+GUIDE_TASK+'，这条练习任务'+(state.done?'已经完成了。':'还没完成。')+'</p>'
           : '<button type="button" class="demo-try" data-guide-action="ask">试问小步</button>');
     }
   }
@@ -8815,6 +8824,27 @@ window.addEventListener('popstate',syncSettingsScreen);
 syncSettingsScreen();
 $('profileTasks').onclick=()=>v2GoTab('alerts','all');
 $('profileProgress').onclick=()=>v2GoTab('calendar');
+const profileTabs=[...document.querySelectorAll('.profile-tabs [role="tab"]')];
+function selectProfileTab(selected){
+  profileTabs.forEach(tab=>{
+    const active=tab===selected;
+    tab.setAttribute('aria-selected',String(active));
+    tab.tabIndex=active?0:-1;
+    $(tab.getAttribute('aria-controls')).hidden=!active;
+  });
+}
+profileTabs.forEach((tab,index)=>{
+  tab.onclick=()=>selectProfileTab(tab);
+  tab.onkeydown=e=>{
+    const keys={ArrowLeft:1-index,ArrowRight:1-index,Home:0,End:profileTabs.length-1};
+    if(!Object.hasOwn(keys,e.key))return;
+    e.preventDefault();
+    const next=profileTabs[keys[e.key]];
+    selectProfileTab(next);
+    next.focus();
+  };
+});
+
 
 /* ══════════════════════════════════════════════════════════
    小步习惯：把「一步一步」变成看得见的格子
@@ -9748,7 +9778,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261203-xb73').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261203-xb74').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -10557,7 +10587,7 @@ try{
     box.setAttribute('aria-label', '小步助手');
     box.innerHTML =
       '<div class="xb-head">' +
-        '<div class="xb-ava" id="xbAva"><span class="xb-face"><img src="xiaobu-rabbit.png" alt="小步"></span><i></i></div>' +
+        '<div class="xb-ava" id="xbAva"><span class="xb-face"><img src="xiaobu-penguin.png" alt="小步"></span><i></i></div>' +
         '<div class="xb-id"><b>小步</b><span id="xbSub">会记事，也会替你动手</span></div>' +
         '<button class="xb-ico" id="xbSetBtn" aria-label="设置">' + ICON_GEAR + '</button>' +
         '<button class="xb-ico" id="xbClose" aria-label="关闭">✕</button>' +
@@ -10861,7 +10891,7 @@ try{
   function msgHTML(m) {
     if (m.hero) {
       return '<div class="xb-hero">' +
-        '<img class="xb-hero-img" src="xiaobu-rabbit.png" alt="小步">' +
+        '<img class="xb-hero-img" src="xiaobu-penguin.png" alt="小步">' +
         '<div class="xb-hero-name">小步</div>' +
         '<div class="xb-hero-sub">智能提醒伙伴</div>' +
         '<div class="xb-hero-tip">说出来，我就替你记住——\n也会替你把时间改好。</div>' +
@@ -10870,7 +10900,7 @@ try{
     if (m.r === 'u') return '<div class="xb-row me"><div class="xb-bb">' + esc(m.t) + '</div></div>';
     var inner = esc(m.t).replace(/\n/g, '<br>');
     if (m.card) inner += cardHTML(m.card);
-    return '<div class="xb-row"><div class="xb-mini"><span class="xb-face"><img src="xiaobu-rabbit.png" alt=""></span></div><div class="xb-bb">' + inner + '</div></div>';
+    return '<div class="xb-row"><div class="xb-mini"><span class="xb-face"><img src="xiaobu-penguin.png" alt=""></span></div><div class="xb-bb">' + inner + '</div></div>';
   }
 
   function cardHTML(c) {
@@ -10906,7 +10936,7 @@ try{
     var d = document.createElement('div');
     d.className = 'xb-row';
     d.id = 'xbTyping';
-    d.innerHTML = '<div class="xb-mini"><span class="xb-face"><img src="xiaobu-rabbit.png" alt=""></span></div><div class="xb-typing"><i></i><i></i><i></i></div>';
+    d.innerHTML = '<div class="xb-mini"><span class="xb-face"><img src="xiaobu-penguin.png" alt=""></span></div><div class="xb-typing"><i></i><i></i><i></i></div>';
     body.appendChild(d);
     body.scrollTop = body.scrollHeight;
   }
@@ -13482,8 +13512,8 @@ function execRemote(a, modelReply, userText) {
       tag: 'task-' + (t.id || 'x'),
       renotify: true,
       requireInteraction: lv === 3,
-      icon: 'xiaobu-rabbit-icon-192.png',
-      badge: 'xiaobu-rabbit.png',
+      icon: 'xiaobu-penguin-icon-192.png',
+      badge: 'xiaobu-penguin.png',
       silent: lv === 1,
       data: { id: t.id, ts: t.ts },
       actions: [
