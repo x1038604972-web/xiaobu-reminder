@@ -243,7 +243,7 @@ html[data-mode="dark"]{
   }
 }
 html:root :is(#view-today .card:not(.habit-card,.terminus,.family-task),
-             #view-alerts .v2-task:not(.family-task),.v2-cats,.v2-month,.cal-grid,.quick,.tabbar){
+             #view-alerts .v2-task:not(.family-task),.v2-cats,.v2-month,.cal-grid,#view-me .sec > .set-card:not(#accountCard),.quick,.tabbar){
   --neutral-glass-blur:10px;
   background:
     radial-gradient(ellipse at 12% 0%,var(--neutral-glass-sheen),transparent 64%),
@@ -283,15 +283,64 @@ html:root #calGrid :is(.cal-cell.today,.cal-cell.sel){
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   html:root :is(#view-today .card:not(.habit-card,.terminus,.family-task),
-               #view-alerts .v2-task:not(.family-task),.v2-cats,.v2-month,.cal-grid,.quick,.tabbar){
+               #view-alerts .v2-task:not(.family-task),.v2-cats,.v2-month,.cal-grid,#view-me .sec > .set-card:not(#accountCard),.quick,.tabbar){
     background:var(--neutral-glass-solid)!important;
   }
 }
 html:is([data-perf="on"],[data-elder="on"]):root
 :is(#view-today .card:not(.habit-card,.terminus,.family-task),
-    #view-alerts .v2-task:not(.family-task),.v2-cats,.v2-month,.cal-grid,.quick,.tabbar){
+    #view-alerts .v2-task:not(.family-task),.v2-cats,.v2-month,.cal-grid,#view-me .sec > .set-card:not(#accountCard),.quick,.tabbar){
   background:var(--neutral-glass-solid)!important;
   box-shadow:none!important;
   -webkit-backdrop-filter:none;
   backdrop-filter:none;
+}
+
+
+/* 个人页使用灰阶底纹、文字和控件，沿用同一套玻璃材质。 */
+:root{
+  --me-backdrop:#f3f3f3;
+  --me-ink:#222;
+  --me-muted:#525252;
+  --me-line:rgb(0 0 0 / .17);
+}
+html[data-mode="dark"]{
+  --me-backdrop:#141414;
+  --me-ink:#f3f3f3;
+  --me-muted:#b7b7b7;
+  --me-line:rgb(255 255 255 / .21);
+}
+@media(prefers-color-scheme:dark){
+  html[data-mode="auto"]{
+    --me-backdrop:#141414;
+    --me-ink:#f3f3f3;
+    --me-muted:#b7b7b7;
+    --me-line:rgb(255 255 255 / .21);
+  }
+}
+html:root .app:has(#view-me.on){
+  background-color:var(--me-backdrop);
+  background-blend-mode:luminosity;
+}
+html[data-elder="on"]:root .scroll:has(#view-me.on){background:var(--me-backdrop)!important}
+#view-me{
+  --ink:var(--me-ink);
+  --ink2:var(--me-muted);
+  --ink3:var(--me-muted);
+  --line:var(--me-line);
+  --line2:var(--neutral-control-soft);
+  --liquid-edge:var(--me-line);
+  --brand:var(--neutral-control);
+  --brand-ink:var(--neutral-control-text);
+  --brand-press:var(--neutral-control);
+  --brand-soft:var(--neutral-control-soft);
+  --family-accent:var(--me-muted);
+  color:var(--me-ink);
+  accent-color:var(--neutral-control);
+}
+#view-me #accountCard.profile-layout .profile-shortcut{
+  background:color-mix(in srgb,var(--me-ink) 7%,var(--neutral-glass-solid));
+}
+#view-me .acc-primary{
+  color:var(--neutral-on-control);
 }
