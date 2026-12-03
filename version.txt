@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb81
-cache   : xiaobu-20261203-xb81
+version : xb82
+cache   : xiaobu-20261203-xb82
 built   : 2026-12-03
-note    : 企鹅启动动画，走到中央转身挥手
+note    : 启动页内嵌圆润手写字体
