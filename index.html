@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>小步 · 说出来，就有人替你记住</title>
-<link rel="manifest" href="manifest.webmanifest?v=xb74">
+<link rel="manifest" href="manifest.webmanifest?v=xb75">
 <!-- 【Step1-B】supabase-js 2.45.4 自托管（MIT，见 vendor/LICENSE-supabase-js.txt），不再依赖 CDN -->
 <script defer src="vendor/supabase-js-2.45.4.min.js" onload="window.__sbSdkOk=1" onerror="window.__sbSdkFailed=1"></script>
 <link rel="icon" type="image/png" href="xiaobu-penguin-icon-192.png">
@@ -3686,7 +3686,8 @@ html[data-perf="on"]{
   --liquid-back:color-mix(in srgb,var(--surface) 83%,transparent);
 }
 .app{
-  background:var(--bg) url(app-pattern-light.png) repeat 0 0 / 264px 246px;
+  --app-pattern-height:246px;
+  background:var(--bg) url(app-pattern-light.png) repeat 0 0 / 264px var(--app-pattern-height);
   background-blend-mode:luminosity;
 }
 html[data-mode="dark"] .app{background-image:url(app-pattern-dark.png)}
@@ -3694,6 +3695,15 @@ html[data-mode="dark"] .app{background-image:url(app-pattern-dark.png)}
   html[data-mode="auto"] .app{background-image:url(app-pattern-dark.png)}
 }
 html[data-elder="on"] .app{background-image:none}
+@keyframes appPatternRise{
+  from{background-position:0 0}
+  to{background-position:0 calc(-1 * var(--app-pattern-height))}
+}
+@media(prefers-reduced-motion:no-preference){
+  html[data-background-motion="on"]:not([data-perf="on"],[data-elder="on"]) .app{
+    animation:appPatternRise 72s linear infinite;
+  }
+}
 :root{--section-band:color-mix(in srgb,var(--ink) 9%,var(--bg))}
 html[data-mode="dark"]{--section-band:color-mix(in srgb,#000 39%,var(--bg))}
 @media(prefers-color-scheme:dark){
@@ -4087,7 +4097,7 @@ html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
 html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
 html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
-<link rel="stylesheet" href="profile-nav.css?v=xb74">
+<link rel="stylesheet" href="profile-nav.css?v=xb75">
 </head>
 <body>
 <div class="phone">
@@ -4407,7 +4417,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261203-xb74</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261203-xb75</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4449,6 +4459,10 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
         <div class="seg" id="perfSeg">
           <button data-perf="auto" class="on">自动</button><button data-perf="on">开启</button><button data-perf="off">关闭</button>
         </div>
+      </div>
+      <div class="set-row">
+        <div><label class="lbl" for="backgroundMotion">动态背景</label><div class="sub" id="backgroundMotionHelp">图标缓慢上移，性能优先时保持静止</div></div>
+        <input type="checkbox" role="switch" id="backgroundMotion" class="background-motion-switch" aria-describedby="backgroundMotionHelp" checked>
       </div>
       <div class="set-row" style="display:block">
         <div><div class="lbl">完成粒子效果</div><div class="sub">完成任务时的动画</div></div>
@@ -4852,7 +4866,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb74"></script>
+<script src="family-groups.js?v=xb75"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -7576,6 +7590,7 @@ function initTheme(){
 
 const STYLE_KEY='qingji_visual_style_v1';
 const PERF_KEY='qingji_perf_mode_v1';
+const BACKGROUND_MOTION_KEY='qingji_background_motion_v1';
 const ELDER_KEY='qingji_elder_mode_v1';
 const VISUAL_STYLES={original:'原版',liquid:'液态玻璃',frosted:'磨砂'};
 let visualStyle='liquid',perfMode='auto',elderMode='off';
@@ -7629,6 +7644,16 @@ function initVisualStyle(){
     try{localStorage.setItem(STYLE_KEY,JSON.stringify({style:visualStyle}))}catch(x){}
     applyVisualStyle();toast('视觉风格已换为 '+VISUAL_STYLES[visualStyle]);
   };
+  const backgroundMotion=$('backgroundMotion');
+  try{backgroundMotion.checked=localStorage.getItem(BACKGROUND_MOTION_KEY)!=='off'}catch(e){}
+  const syncBackgroundMotion=()=>{
+    document.documentElement.dataset.backgroundMotion=backgroundMotion.checked?'on':'off';
+  };
+  backgroundMotion.onchange=()=>{
+    syncBackgroundMotion();
+    try{localStorage.setItem(BACKGROUND_MOTION_KEY,document.documentElement.dataset.backgroundMotion)}catch(e){}
+  };
+  syncBackgroundMotion();
   const pseg=$('perfSeg');
   if(pseg)pseg.onclick=e=>{
     const b=e.target.closest('button');if(!b)return;
@@ -9778,7 +9803,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261203-xb74').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261203-xb75').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}

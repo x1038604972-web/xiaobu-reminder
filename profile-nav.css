@@ -718,3 +718,34 @@ html:not([data-elder="on"]) #accountCard.profile-layout .profile-stats dd{
 #view-me .profile-manage summary{border-top:0}
 html[data-elder="on"] .profile-tabs button{font-size:18px}
 html[data-elder="on"] .profile-tabs button[aria-selected="true"]{font-size:24px}
+
+#view-settings .background-motion-switch{
+  appearance:none;
+  display:grid;
+  align-items:center;
+  justify-items:start;
+  flex:none;
+  width:46px;
+  height:28px;
+  padding:0 3px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--neutral-control-soft);
+  cursor:pointer;
+}
+#view-settings .background-motion-switch::before{
+  content:"";
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:var(--ink2);
+}
+#view-settings .background-motion-switch:checked{background:var(--neutral-control)}
+#view-settings .background-motion-switch:checked::before{
+  justify-self:end;
+  background:var(--neutral-on-control);
+}
+#view-settings .background-motion-switch:focus-visible{
+  outline:2px solid var(--ink);
+  outline-offset:3px;
+}
