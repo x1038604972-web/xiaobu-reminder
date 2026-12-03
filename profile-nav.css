@@ -244,7 +244,7 @@ html[data-mode="dark"]{
   }
 }
 html:root :is(#view-today .card:not(.habit-card,.terminus,.family-task),
-             #view-alerts .v2-task:not(.family-task),.v2-cats,.v2-month,.cal-grid,#view-me .sec > .set-card:not(:where(#accountCard)),#view-settings .settings-options,.tabbar){
+             #view-alerts .v2-task:not(.family-task,.terminus-task),.v2-cats,.v2-month,.cal-grid,#view-me .sec > .set-card:not(:where(#accountCard)),#view-settings .settings-options,.tabbar){
   --neutral-glass-blur:10px;
   background:
     radial-gradient(ellipse at 12% 0%,var(--neutral-glass-sheen),transparent 64%),
@@ -279,13 +279,13 @@ html:root #calGrid :is(.cal-cell.today,.cal-cell.sel){
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   html:root :is(#view-today .card:not(.habit-card,.terminus,.family-task),
-               #view-alerts .v2-task:not(.family-task),.v2-cats,.v2-month,.cal-grid,#view-me .sec > .set-card:not(:where(#accountCard)),#view-settings .settings-options,.tabbar){
+               #view-alerts .v2-task:not(.family-task,.terminus-task),.v2-cats,.v2-month,.cal-grid,#view-me .sec > .set-card:not(:where(#accountCard)),#view-settings .settings-options,.tabbar){
     background:var(--neutral-glass-solid)!important;
   }
 }
 html:is([data-perf="on"],[data-elder="on"]):root
 :is(#view-today .card:not(.habit-card,.terminus,.family-task),
-    #view-alerts .v2-task:not(.family-task),.v2-cats,.v2-month,.cal-grid,#view-me .sec > .set-card:not(:where(#accountCard)),#view-settings .settings-options,.tabbar){
+    #view-alerts .v2-task:not(.family-task,.terminus-task),.v2-cats,.v2-month,.cal-grid,#view-me .sec > .set-card:not(:where(#accountCard)),#view-settings .settings-options,.tabbar){
   background:var(--neutral-glass-solid)!important;
   box-shadow:none!important;
   -webkit-backdrop-filter:none;
@@ -749,3 +749,57 @@ html[data-elder="on"] .profile-tabs button[aria-selected="true"]{font-size:24px}
   outline:2px solid var(--ink);
   outline-offset:3px;
 }
+
+
+/* 企鹅配色：卡面以低饱和底色为主，类别色集中在标记。 */
+:root{
+  --habit-card-fill:#e8eff5;
+  --habit-card-accent:#497396;
+  --family-bg:#eeeaf4;
+  --family-glass:var(--family-bg);
+  --family-label:#e4dcec;
+  --family-edge:#c9bcd7;
+  --terminus-card-fill:#f5eddb;
+  --terminus-card-accent:#8a6c35;
+}
+html[data-mode="dark"]{
+  --habit-card-fill:#232d38;
+  --habit-card-accent:#87afd0;
+  --family-bg:#2c2637;
+  --family-glass:var(--family-bg);
+  --family-label:#42364f;
+  --family-edge:#5b4c6a;
+  --terminus-card-fill:#362d1f;
+  --terminus-card-accent:#d5b77d;
+}
+:is(.habit,.card.habit-card){
+  --task-type-fill:var(--habit-card-fill);
+  --task-type-accent:var(--habit-card-accent);
+}
+.family-task{
+  --task-type-fill:var(--family-bg);
+  --task-type-accent:var(--family-accent);
+}
+:is(.card.terminus,.v2-task.terminus-task){
+  --task-type-fill:var(--terminus-card-fill);
+  --task-type-accent:var(--terminus-card-accent);
+}
+html:root :is(.habit,.card.habit-card,.card.terminus,.v2-task.terminus-task,.card.family-task,.v2-task.family-task,.xb-card.family-task,#calDayList .family-task),
+html[data-mode="dark"]:root :is(.card.habit-card,.card.terminus){
+  background:
+    linear-gradient(145deg,color-mix(in srgb,var(--neutral-glass-sheen) 35%,transparent),transparent 72%),
+    color-mix(in srgb,var(--task-type-fill) 92%,transparent)!important;
+  border-color:color-mix(in srgb,var(--task-type-accent) 34%,var(--task-type-fill))!important;
+  box-shadow:inset 0 1px 0 var(--neutral-glass-sheen),0 5px 14px rgb(0 0 0 / .12)!important;
+  -webkit-backdrop-filter:grayscale(1) blur(9px);
+  backdrop-filter:grayscale(1) blur(9px);
+}
+html:is([data-elder="on"],[data-perf="on"]):root
+:is(.habit,.card.habit-card,.card.terminus,.v2-task.terminus-task,.card.family-task,.v2-task.family-task,.xb-card.family-task,#calDayList .family-task){
+  background:var(--task-type-fill)!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+html:root .card.terminus::after{content:none}
+html:root .card.terminus :is(.terminus-when,.title .hl){color:var(--terminus-card-accent)!important}

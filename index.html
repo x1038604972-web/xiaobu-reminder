@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>小步 · 说出来，就有人替你记住</title>
-<link rel="manifest" href="manifest.webmanifest?v=xb75">
+<link rel="manifest" href="manifest.webmanifest?v=xb76">
 <!-- 【Step1-B】supabase-js 2.45.4 自托管（MIT，见 vendor/LICENSE-supabase-js.txt），不再依赖 CDN -->
 <script defer src="vendor/supabase-js-2.45.4.min.js" onload="window.__sbSdkOk=1" onerror="window.__sbSdkFailed=1"></script>
 <link rel="icon" type="image/png" href="xiaobu-penguin-icon-192.png">
@@ -4097,7 +4097,7 @@ html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
 html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
 html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
-<link rel="stylesheet" href="profile-nav.css?v=xb75">
+<link rel="stylesheet" href="profile-nav.css?v=xb76">
 </head>
 <body>
 <div class="phone">
@@ -4417,7 +4417,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261203-xb75</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261203-xb76</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4866,7 +4866,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb75"></script>
+<script src="family-groups.js?v=xb76"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -5821,7 +5821,7 @@ function renderTasksV2(){
       const lvCls=t.lv===3?'hi':(t.lv===2?'mid':'low');
       const when=t.special==='terminus'?('公元 '+terminusYear(t.ts)+' 年'):fullTime(t.ts);
       const extra=(kind==='doing'?'<i class="hi">已过时间</i>':'');
-      return '<div class="v2-task'+(familySourceId(t)?' family-task':'')+'" data-v2id="'+attrEsc(t.id)+'" data-v2state="'+kind+'">'+ring+
+      return '<div class="v2-task'+(familySourceId(t)?' family-task':'')+(t.special==='terminus'?' terminus-task':'')+'" data-v2id="'+attrEsc(t.id)+'" data-v2state="'+kind+'">'+ring+
         '<div class="main"><div class="tt">'+esc(t.title)+'</div>'+
         '<div class="mt"><i>'+esc(when)+'</i><i class="'+lvCls+'">'+lvName+'</i>'+(t.subs&&t.subs.length?('<i>子任务 '+(t.subs.filter(function(x){return x.done}).length)+'/'+t.subs.length+'</i>'):'')+extra+familySourceTag(t)+'</div>'+
         '</div></div>';
@@ -9803,7 +9803,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261203-xb75').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261203-xb76').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}

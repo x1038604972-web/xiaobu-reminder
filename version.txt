@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb75
-cache   : xiaobu-20261203-xb75
+version : xb76
+cache   : xiaobu-20261203-xb76
 built   : 2026-12-03
-note    : 背景图标缓慢向上移动，可在系统设置关闭
+note    : 习惯、家庭提醒和终焉时刻采用统一的企鹅配色
