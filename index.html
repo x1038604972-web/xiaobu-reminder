@@ -7,7 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>小步 · 说出来，就有人替你记住</title>
-<link rel="manifest" href="manifest.webmanifest?v=xb80">
+<link rel="manifest" href="manifest.webmanifest?v=xb81">
+<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb81" media="(prefers-reduced-motion:no-preference)">
 <!-- 【Step1-B】supabase-js 2.45.4 自托管（MIT，见 vendor/LICENSE-supabase-js.txt），不再依赖 CDN -->
 <script defer src="vendor/supabase-js-2.45.4.min.js" onload="window.__sbSdkOk=1" onerror="window.__sbSdkFailed=1"></script>
 <link rel="icon" type="image/png" href="xiaobu-penguin-icon-192.png">
@@ -689,6 +690,16 @@ html[data-mode="dark"] .boot-splash{
   block-size:auto;
   animation:bootEnter .46s var(--ease) both;
 }
+.boot-walk{
+  position:absolute;
+  inset-block-start:0;
+  left:50%;
+  transform:translateX(-50%);
+  pointer-events:none;
+}
+.boot-splash.walk-playing:not(.walk-landed) .boot-mark__glyph{visibility:hidden}
+.boot-splash.walk-playing .boot-mark::before{opacity:var(--boot-orbit-opacity,0)}
+.boot-splash.walk-playing :is(.boot-word,.boot-slogan){opacity:var(--boot-word-opacity,0)}
 .boot-word{
   color:var(--boot-title);
   font-size:32px;
@@ -4102,8 +4113,9 @@ html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
 html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
 html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
-<link rel="stylesheet" href="profile-nav.css?v=xb80">
-<script src="interface-language.js?v=xb80" defer></script>
+<link rel="stylesheet" href="profile-nav.css?v=xb81">
+<script src="interface-language.js?v=xb81" defer></script>
+<script src="boot-walk.js?v=xb81" defer></script>
 </head>
 <body>
 <div class="phone">
@@ -4152,7 +4164,10 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 
   <div class="boot-splash" id="bootSplash" role="status" aria-live="polite" aria-label="正在进入小步">
     <div class="boot-stack">
-      <div class="boot-mark"><img class="boot-mark__glyph" src="xiaobu-penguin.png" alt=""></div>
+      <div class="boot-mark">
+        <img class="boot-mark__glyph" src="xiaobu-penguin.png" alt="">
+        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb81" aria-hidden="true" hidden></canvas>
+      </div>
       <div class="boot-word">小步</div>
       <div class="boot-slogan">说出来，就有人替你记住</div>
     </div>
@@ -4411,7 +4426,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261203-xb80</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261203-xb81</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4869,7 +4884,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb80"></script>
+<script src="family-groups.js?v=xb81"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -7724,13 +7739,23 @@ function closeBoot(){
     if(bootEnded)return;
     if(bootShown<100){bootShown=100;r.bar.style.width='100%';}
     bootHide();
-  },700);
+  },Math.max(700,bootMinUntil-performance.now()+360));
 }
 function bootHooks(){
   var r=bootRefs();if(!r)return;
   bootSet(6);
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){bootSet(34)});
-  else bootSet(34);
+  function bootDomReady(){
+    bootSet(34);
+    if(!window.playXiaobuBoot)return;
+    window.playXiaobuBoot(r.el,function(duration){
+      var now=performance.now();
+      if(bootClosing||bootEnded||now>=bootMinUntil)return false;
+      bootMinUntil=now+duration;
+      return true;
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bootDomReady,{once:true});
+  else bootDomReady();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){bootSet(58)}).catch(function(){});
   window.addEventListener('load',function(){bootSet(92)});
   requestAnimationFrame(function(){requestAnimationFrame(function(){bootSet(84)})});
@@ -9811,7 +9836,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261203-xb80').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261203-xb81').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
