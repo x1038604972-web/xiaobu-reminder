@@ -4,10 +4,10 @@
    ─ 其他来源（CDN / Supabase）：直接透传，失败就是失败，不拿 index.html 冒充
 */
 const PREFIX = 'xiaobu-';
-const CACHE='xiaobu-20261203-xb68';
+const CACHE='xiaobu-20261203-xb69';
 const OFFLINE_HTML = './index.html';
 
-const ASSETS = ['./', './app-pattern-light.png', './app-pattern-dark.png', './profile-nav.css?v=xb68', './family-groups.js?v=xb68', './index.html', './manifest.webmanifest', './icon.svg', './ava-96.png',
+const ASSETS = ['./', './app-pattern-light.png', './app-pattern-dark.png', './profile-nav.css?v=xb69', './family-groups.js?v=xb69', './index.html', './manifest.webmanifest', './icon.svg', './ava-96.png',
   './body-320.png', './ic-set.png', './ic-set-dark.png', './icon-192.png', './icon-512.png', './maskable-512.png', './apple-touch-icon.png', './vendor/supabase-js-2.45.4.min.js'];
 
 const STATIC_RE = /\.(?:css|js|mjs|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|json)$/i;

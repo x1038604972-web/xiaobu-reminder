@@ -629,3 +629,34 @@ html[data-elder="on"] :is(.sheet-mic,.assistant-fab){
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .assistant-fab{background:var(--neutral-glass-solid)}
 }
+
+/* 进度页统计与任务分类统一为白色线形图标。 */
+#view-calendar .progress-stat-icon{
+  width:24px;
+  height:24px;
+  padding:3px;
+  margin-bottom:2px;
+  color:#fff;
+  background:#545454;
+  border-radius:50%;
+}
+html[data-mode="dark"] #view-calendar .progress-stat-icon{background:none}
+@media(prefers-color-scheme:dark){
+  html[data-mode="auto"] #view-calendar .progress-stat-icon{background:none}
+}
+
+/* 保留个人页的位置与列数，仅缩小常规模式下的头像和文字。 */
+html:not([data-elder="on"]) #accountCard.profile-layout #accAvatar{
+  width:clamp(42px,13vw,54px);
+  height:clamp(42px,13vw,54px);
+  font-size:14px;
+}
+html:not([data-elder="on"]) #accountCard.profile-layout .acc-name{
+  font-size:clamp(17px,4.7vw,20px);
+}
+html:not([data-elder="on"]) #view-me #accountCard :is(.acc-sub,.profile-account-type,.profile-edit,.profile-stats dt){
+  font-size:11px;
+}
+html:not([data-elder="on"]) #accountCard.profile-layout .profile-stats dd{
+  font-size:clamp(20px,5.5vw,24px);
+}

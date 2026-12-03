@@ -3818,7 +3818,7 @@ html[data-elder="on"]:root :is(.sheet,.voice-panel,.modal,.sum-card,.xb,.xb-set,
 html[data-elder="on"]:root :is(.phone,.sheet,.voice-panel,.modal,.sum-card,.xb,.xb-set,.demo-mask,
   .card:not(.terminus),.set-card,.cal-grid,.cal-day-tasks,.v2-card,.v2-stat,.v2-mini,.member-card,.quick,.tabbar)::before,
 html[data-elder="on"] :is(.card,.v2-card,.member-card,.quick,.tabbar)::after{display:none!important}
-html[data-elder="on"] :is(.v2-quote,.v2-sub,.summary .dot,.v2-walk,.v2-stat .v2-ic,.v2-mini .v2-ic,
+html[data-elder="on"] :is(.v2-quote,.v2-sub,.summary .dot,.v2-walk,.v2-stat .v2-ic,.v2-mini .progress-stat-icon,
   .habit-tip,.member-eyebrow,.member-plan-tag,.xb-hero img,.xb-hero-sub,.demo-progress){display:none!important}
 html[data-elder="on"]:root :is(.v2-date,.v2-prog-k,.v2-prog-v,.v2-prog-v b,.v2-prog-v span,.v2-prog-meta,.v2-stat em,.v2-mini em){color:var(--ink)!important;text-shadow:none!important}
 html[data-elder="on"] :is(.acc-sub,.set-desc,.set-row .sub,.xb-id span,.voice-hint,.field-label,.cal-legend){color:var(--elder-muted)}
@@ -4090,7 +4090,7 @@ html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
 html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
 html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
-<link rel="stylesheet" href="profile-nav.css?v=xb68">
+<link rel="stylesheet" href="profile-nav.css?v=xb69">
 </head>
 <body>
 <div class="phone">
@@ -4243,10 +4243,10 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
           </div>
           <div class="v2-bar"><i id="v2MonthBar"></i></div>
           <div class="v2-stats v2-stats-4" data-elder-extra>
-            <div class="v2-mini"><span class="v2-ic done"></span><b id="v2MDone">0</b><em>已完成</em></div>
-            <div class="v2-mini"><span class="v2-ic clock"></span><b id="v2MDoing">0</b><em>进行中</em></div>
-            <div class="v2-mini"><span class="v2-ic circle"></span><b id="v2MTodo">0</b><em>待办</em></div>
-            <div class="v2-mini"><span class="v2-ic spark"></span><b id="v2MStreak">1</b><em>连续天数</em></div>
+            <div class="v2-mini"><svg class="progress-stat-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z M8 12l2.6 2.6L16 9"/></svg><b id="v2MDone">0</b><em>已完成</em></div>
+            <div class="v2-mini"><svg class="progress-stat-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2 M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg><b id="v2MDoing">0</b><em>进行中</em></div>
+            <div class="v2-mini"><svg class="progress-stat-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-8-8m4 1h.01m3 3h.01"/></svg><b id="v2MTodo">0</b><em>待办</em></div>
+            <div class="v2-mini"><svg class="progress-stat-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8L12 3Zm6 16h4m-2-2v4"/></svg><b id="v2MStreak">1</b><em>连续天数</em></div>
           </div>
           <div class="v2-stats v2-stats-2" data-elder-extra>
             <div class="v2-mini"><b id="v2MWeek">0</b><em>本周完成</em></div>
@@ -4407,7 +4407,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261203-xb68</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261203-xb69</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4853,7 +4853,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb68"></script>
+<script src="family-groups.js?v=xb69"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -9758,7 +9758,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261203-xb68').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261203-xb69').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
