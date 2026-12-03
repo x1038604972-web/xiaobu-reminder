@@ -27,7 +27,7 @@ window.familyHub=(()=>{
   function avatar(index){return '<span class="acc-avatar hub-avatar" data-hub-avatar="'+index+'" aria-hidden="true"></span>'}
   function paintEntry(){
     const item=group()||groups[0],summary=$('familyEntrySummary'),faces=$('familyEntryAvatars');
-    summary.textContent=item?item.name+' · '+item.open_count+' 件待完成':'查看家人待办和添加记录';
+      summary.textContent=item?item.name+' · '+item.open_count+' 件待完成':'家人待办';
     const people=item?asList(item.members):[];
     faces.innerHTML=people.slice(0,3).map((_,i)=>avatar(i)).join('');
     paintAvatars(faces,people);

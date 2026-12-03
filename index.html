@@ -4072,6 +4072,7 @@ html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
 html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
 html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
+<link rel="stylesheet" href="profile-nav.css?v=xb58">
 </head>
 <body>
 <div class="phone">
@@ -4288,29 +4289,49 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 
     <section class="view" id="view-me">
       <div class="sec" style="margin-top:8px">
-        <div class="set-card auth-only" id="accountCard">
-          <div class="acc-head">
-            <div class="acc-avatar" id="accAvatar">游</div>
-            <div style="flex:1"><div class="acc-name" id="accName">本地模式</div><div class="acc-sub" id="accSub">数据只存在这台设备</div></div>
+        <div class="set-card auth-only" id="accountCard" data-account="guest">
+          <div class="profile-card-top">
+            <div class="acc-avatar" id="accAvatar" aria-hidden="true">游</div>
+            <div class="profile-identity">
+              <div class="profile-name"><div class="acc-name" id="accName">本地模式</div><span class="profile-account-type" id="accType" hidden></span></div>
+              <div class="acc-sub" id="accSub">数据只存在这台设备</div>
+            </div>
+            <div id="accProfileActions"></div>
           </div>
-          <div class="acc-sec" id="accCloudSec">
-            <div class="acc-sec-label" id="accCloudLabel">云端账号 · 邮箱注册 / 登录（Supabase）</div>
-            <div class="acc-btns" id="accCloudBtns"></div>
-            <div class="acc-note" id="accCloudNote" hidden></div>
+          <dl class="profile-stats">
+            <div><dt>未完成任务</dt><dd id="profilePending">0</dd></div>
+            <div><dt>本周完成</dt><dd id="profileWeek">0</dd></div>
+            <div><dt>连续使用</dt><dd><span id="profileStreak">1</span><small> 天</small></dd></div>
+          </dl>
+          <div class="profile-shortcuts" aria-label="常用入口">
+            <button type="button" class="profile-shortcut" id="profileTasks">
+              <svg class="profile-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="m9 12 2 2 4-4"/></svg>
+              <strong>我的任务</strong><small>查看待办</small>
+            </button>
+            <button type="button" class="profile-shortcut" id="profileProgress">
+              <svg class="profile-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v14h16M9 15v-3m4 3V8m4 7V5"/></svg>
+              <strong>进度</strong><small>日历与统计</small>
+            </button>
+            <button type="button" class="profile-shortcut" id="familyEntry">
+              <svg class="profile-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-7 9 7M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg>
+              <span class="hub-avatars" id="familyEntryAvatars" aria-hidden="true"></span>
+              <strong>家庭组</strong><small id="familyEntrySummary">家人待办</small>
+            </button>
           </div>
-          <div class="acc-sec" id="accLocalSec">
-            <div class="acc-sec-label">本地账号 · 只在这台设备</div>
-            <div class="acc-btns" id="accBtns"></div>
-          </div>
-          <button class="wcfg" id="cfgEntry" style="padding:8px 0 0">配置真实登录（GitHub / 邮箱）→</button>
+          <details class="profile-manage" id="accManage" open>
+            <summary><span id="accManageLabel">账号管理</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary>
+            <div class="acc-sec" id="accCloudSec">
+              <div class="acc-sec-label" id="accCloudLabel">云端账号 · 邮箱登录</div>
+              <div class="acc-btns" id="accCloudBtns"></div>
+              <div class="acc-note" id="accCloudNote" hidden></div>
+            </div>
+            <div class="acc-sec" id="accLocalSec">
+              <div class="acc-sec-label">本地账号 · 只在这台设备</div>
+              <div class="acc-btns" id="accBtns"></div>
+            </div>
+            <button class="wcfg" id="cfgEntry" style="padding:8px 0 0">配置真实登录（GitHub / 邮箱）→</button>
+          </details>
         </div>
-        <button type="button" class="set-card clickable" id="familyEntry">
-          <span class="hub-entry-row">
-            <span class="set-title">家庭组</span>
-            <span class="hub-avatars" id="familyEntryAvatars" aria-hidden="true"></span>
-          </span>
-          <span class="set-desc" id="familyEntrySummary">查看家人待办和添加记录</span>
-        </button>
         <div class="member-card" id="memberCard" data-elder-extra>
           <div class="member-top">
             <div class="member-title">小步会员</div>
@@ -4399,7 +4420,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261201-xb57</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261203-xb58</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4421,16 +4442,16 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
       <button class="mic-btn" id="micBtn" aria-label="语音录入"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3M8 21h8"/></svg><em>说话</em></button>
       <button class="quick-more" id="xiaobuBtn" aria-label="小步"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01M9 17h6"/></svg><em>小步</em></button>
     </div>
-    <div class="tabbar">
-      <button class="tab on" data-tab="today"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/></svg>首页</button>
+    <nav class="tabbar" id="mainNav" aria-label="主导航">
+      <span class="tab-marker" aria-hidden="true"></span>
+      <button class="tab on" data-tab="today" aria-current="page"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/></svg>首页</button>
       <button class="tab" data-tab="alerts"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2.2"/></svg>任务</button>
       <button class="tab-add" id="quickAdd" aria-label="新增任务">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg>
       </button>
       <button class="tab" data-tab="calendar"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><rect x="7" y="12" width="3" height="4" rx="1"/><rect x="12" y="9" width="3" height="7" rx="1"/><rect x="17" y="6" width="3" height="10" rx="1"/></svg>进度</button>
       <button class="tab" data-tab="me"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0115 0"/></svg>我的</button>
-    </div>
-    <div class="home-ind"></div>
+    </nav>
   </div>
 
   <div class="sheet-mask" id="lateMask"></div>
@@ -4834,7 +4855,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb57"></script>
+<script src="family-groups.js?v=xb58"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -5860,9 +5881,14 @@ function renderProgressV2(){
   $('v2MDone').textContent=done;
   $('v2MDoing').textContent=doing;
   $('v2MTodo').textContent=todo;
-  $('v2MStreak').textContent=(meta&&meta.streak)||1;
+  const streak=(meta&&meta.streak)||1;
+  $('v2MStreak').textContent=streak;
   const weekStart=new Date();weekStart.setHours(0,0,0,0);weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));
-  $('v2MWeek').textContent=tasks.filter(function(t){return t.done&&t.ts>=weekStart.getTime()}).length;
+  const weekDone=tasks.filter(t=>t.done&&t.ts>=weekStart.getTime()).length;
+  $('v2MWeek').textContent=weekDone;
+  $('profileWeek').textContent=weekDone;
+  $('profileStreak').textContent=streak;
+  $('profilePending').textContent=tasks.filter(t=>!t.done).length;
   try{
     $('v2MHabit').textContent=habits.reduce(function(a,h){
       return a+Object.keys(h.days||{}).filter(function(k){
@@ -6972,20 +6998,27 @@ function renderAccount(){
   const name=a?accountDisplayName(a):'本地模式';
   paintAccountAvatar($('accAvatar'),a?name:'游',isCloud?a.cloudAvatar:a?.avatar);
   $('accName').textContent=name;
-  $('accSub').textContent=isCloud
-    ? ('云端账号 · '+(a.email||'')+' · 可用云端备份迁移待办和习惯')
-    : (a?('本地账号 · '+tasks.length+' 条任务 · 数据只在这个浏览器'):'数据只存在这台设备');
+  $('accType').hidden=!a;
+  $('accType').textContent=isCloud?'云端账号':'本地账号';
+  $('accSub').textContent=isCloud?(a.email||'已登录'):'数据保存在这台设备';
+  const card=$('accountCard'),kind=isCloud?'cloud':(a?'local':'guest');
+  if(card.dataset.account!==kind){
+    $('accManage').open=!a;
+    card.dataset.account=kind;
+  }
+  $('accManageLabel').textContent=isCloud?'账号与云端备份':'账号管理';
+  $('accProfileActions').innerHTML=a?'<button type="button" class="profile-edit" id="accEditProfile">编辑资料</button>':'';
 
   const cloudBtns=$('accCloudBtns'),cloudNote=$('accCloudNote'),cloudLabel=$('accCloudLabel'),localSec=$('accLocalSec');
   if(isCloud){
-    if(cloudLabel)cloudLabel.textContent='云端账号 · 邮箱（Supabase）';
-    if(cloudBtns)cloudBtns.innerHTML='<button class="acc-primary" id="accEditProfile">编辑资料</button><button class="acc-ghost" id="accPass">修改密码</button><button class="acc-ghost" id="accLogout">退出云端账号</button><button class="acc-ghost" id="accBackupUpload">上传本机备份</button><button class="acc-ghost" id="accBackupDownload">恢复云端备份</button>';
+    if(cloudLabel)cloudLabel.hidden=true;
+    if(cloudBtns)cloudBtns.innerHTML='<button class="acc-ghost" id="accBackupUpload">上传本机备份</button><button class="acc-ghost" id="accBackupDownload">恢复云端备份</button><button class="acc-ghost" id="accPass">修改密码</button><button class="acc-ghost" id="accLogout">退出云端账号</button>';
     if(cloudNote){cloudNote.hidden=true;cloudNote.textContent=''}
     if(localSec)localSec.style.display='none';
     $('accBtns').innerHTML='';
   }else{
     if(localSec)localSec.style.display='';
-    if(cloudLabel)cloudLabel.textContent='云端账号 · 邮箱注册 / 登录（Supabase）';
+    if(cloudLabel){cloudLabel.hidden=false;cloudLabel.textContent='云端账号 · 邮箱注册 / 登录'}
     if(cloudEntryAvailable()){
       if(cloudBtns)cloudBtns.innerHTML='<button class="acc-primary" id="accCloudRegister">邮箱注册</button><button class="acc-ghost" id="accCloudLogin">邮箱登录</button>';
       if(cloudNote){cloudNote.hidden=true;cloudNote.textContent=''}
@@ -6997,7 +7030,7 @@ function renderAccount(){
       }
     }
     $('accBtns').innerHTML=a
-      ?'<button class="acc-primary" id="accEditProfile">编辑资料</button><button class="acc-ghost" id="accSwitch">切换账号</button><button class="acc-ghost" id="accLogout">退出登录</button>'
+      ?'<button class="acc-ghost" id="accSwitch">切换账号</button><button class="acc-ghost" id="accLogout">退出登录</button>'
       :'<button class="acc-primary" id="accRegister">本地注册</button><button class="acc-ghost" id="accLogin">本地登录</button>';
   }
 
@@ -8896,14 +8929,23 @@ $('noteToggle').onclick=()=>{
 };
 let activeTab='today';
 const tabOrder=['today','alerts','calendar','me'];
-document.querySelectorAll('.tab').forEach(tab=>tab.onclick=()=>{
+const mainNav=$('mainNav');
+const navTabs=mainNav.querySelectorAll('.tab');
+navTabs.forEach(tab=>tab.onclick=()=>{
   const next=tab.dataset.tab;
   if(next==='today'){try{applyHeroArt(true)}catch(e){}}
   if(next===activeTab)return;
   if(next==='today')setTimeout(syncFamilyInbox,0);
   const forward=tabOrder.indexOf(next)>tabOrder.indexOf(activeTab);
   const oldView=$('view-'+activeTab),newView=$('view-'+next);
-  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===tab));
+  navTabs.forEach(t=>{
+    t.classList.toggle('on',t===tab);
+    if(t===tab)t.setAttribute('aria-current','page');
+    else t.removeAttribute('aria-current');
+  });
+  // 第三列为新增任务，选中胶囊只跟随四个页面。
+  const index=tabOrder.indexOf(next);
+  mainNav.style.setProperty('--nav-index',index<2?index:index+1);
   document.querySelectorAll('.view').forEach(v=>{v.classList.remove('on','slide-r','slide-l')});
   newView.classList.add('on',forward?'slide-r':'slide-l');
   oldView.classList.remove('slide-r','slide-l');
@@ -8913,6 +8955,8 @@ document.querySelectorAll('.tab').forEach(tab=>tab.onclick=()=>{
   if(next==='me'){refreshNotifyStatus();initDnd();renderAccount()}
   if(next==='alerts'){try{renderHabits()}catch(e){}}
 });
+$('profileTasks').onclick=()=>v2GoTab('alerts','all');
+$('profileProgress').onclick=()=>v2GoTab('calendar');
 
 /* ══════════════════════════════════════════════════════════
    小步习惯：把「一步一步」变成看得见的格子
@@ -9845,7 +9889,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261201-xb57').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261203-xb58').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}

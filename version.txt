@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb57
-cache   : xiaobu-20261201-xb57
-built   : 2026-12-01
-note    : 修复聊天识别和终焉圆圈，支持发起人编辑和删除家庭提醒
+version : xb58
+cache   : xiaobu-20261203-xb58
+built   : 2026-12-03
+note    : 悬浮底栏与滑动选中效果，重排个人卡片、使用统计和账号入口
