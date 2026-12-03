@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>小步 · 说出来，就有人替你记住</title>
-<link rel="manifest" href="manifest.webmanifest?v=xb76">
+<link rel="manifest" href="manifest.webmanifest?v=xb77">
 <!-- 【Step1-B】supabase-js 2.45.4 自托管（MIT，见 vendor/LICENSE-supabase-js.txt），不再依赖 CDN -->
 <script defer src="vendor/supabase-js-2.45.4.min.js" onload="window.__sbSdkOk=1" onerror="window.__sbSdkFailed=1"></script>
 <link rel="icon" type="image/png" href="xiaobu-penguin-icon-192.png">
@@ -4097,7 +4097,7 @@ html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
 html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
 html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
-<link rel="stylesheet" href="profile-nav.css?v=xb76">
+<link rel="stylesheet" href="profile-nav.css?v=xb77">
 </head>
 <body>
 <div class="phone">
@@ -4417,7 +4417,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261203-xb76</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261203-xb77</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4866,7 +4866,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb76"></script>
+<script src="family-groups.js?v=xb77"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -5489,6 +5489,10 @@ function renderTop(){
   $('summaryTxt').innerHTML=sumTxt;
   if($('backToday'))$('backToday').style.display='none';
 }
+function taskMetaRows(timing,details){
+  return (timing?'<div class="task-meta-row task-meta-time">'+timing+'</div>':'')+
+    '<div class="task-meta-row task-meta-details">'+details+'</div>';
+}
 function cardHTML(t,opts){
   opts=opts||{};
   const over=!t.done&&isOver(t.ts);
@@ -5500,6 +5504,13 @@ function cardHTML(t,opts){
   const terminus=t.special==='terminus';
   const cd=terminus?'':(!t.done&&!over?'<span class="cd'+(diff<3600000?' soon':'')+'">· '+countdown(t.ts)+'</span>':'');
   const nextTip=(opts.next&&!t.done&&!over)?'<span class="next-flag">下一条</span>':'';
+  const timing=terminus
+    ?'<span class="terminus-when">公元 '+terminusYear(t.ts)+' 年 · 距今 10000 年</span>'
+    :'<span class="tag'+(over?' over':'')+'" data-act="'+(over?'postpone-one':'noop')+'">'+(over?'已过 · ':'')+fullTime(t.ts)+'</span>'+cd;
+  const level=LV[t.lv]||LV[1];
+  const category=terminus?'<span class="tag terminus-tag">✦ 终焉</span>':'';
+  const elapsed=terminus?'<span class="terminus-days">第 '+Math.max(1,Math.floor((Date.now()-(t.created||Date.now()))/86400000)+1)+' 天</span>':'';
+  const details=category+'<span class="tag '+level.c+'">'+level.n+'</span>'+familySourceTag(t)+(terminus?elapsed:rep+unhandled)+nextTip;
   const sel=batchMode&&selected.has(t.id);
   const left=batchMode
     ?'<button class="check ios-host" style="'+(sel?'background:var(--brand);border-color:var(--brand)':'')+'" data-act="select" aria-label="选择"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFBF2" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>'+iosTickHTML()+'</button>'
@@ -5515,11 +5526,7 @@ function cardHTML(t,opts){
     (t.done?'':'<div class="swipe-actions"><button class="sw-done ios-host" data-act="check">✓<span>完成</span>'+iosTickHTML()+'</button><button class="sw-later" data-act="swipe-later">⏱<span>推迟</span></button><button class="sw-del" data-act="del">✕<span>删除</span></button></div>')+
     '<div class="body-shift" style="display:flex;gap:13px;align-items:flex-start;width:100%">'+left+
     '<div class="body" data-act="open"><div class="title">'+esc(t.title)+'</div>'+
-    '<div class="meta">'+nextTip+(terminus
-      ? '<span class="tag terminus-tag">✦ 终焉</span><span class="terminus-when">公元 '+terminusYear(t.ts)+' 年 · 距今 10000 年</span>'+
-        '<span class="terminus-days">第 '+Math.max(1,Math.floor((Date.now()-(t.created||Date.now()))/86400000)+1)+' 天</span>'
-      : '<span class="tag'+(over?' over':'')+'" data-act="'+(over?'postpone-one':'noop')+'">'+(over?'已过 · ':'')+fullTime(t.ts)+'</span>'+rep+unhandled+cd)+
-    '<span class="tag '+(LV[t.lv]||LV[1]).c+'">'+(LV[t.lv]||LV[1]).n+'</span>'+familySourceTag(t)+'</div>'+
+    '<div class="meta task-meta">'+taskMetaRows(timing,details)+'</div>'+
     ((t.subs&&t.subs.length)
       ? (function(){
           const doneN=t.subs.filter(function(s){return s.done}).length;
@@ -5820,10 +5827,12 @@ function renderTasksV2(){
       const lvName=(LV[t.lv]||LV[1]).n;
       const lvCls=t.lv===3?'hi':(t.lv===2?'mid':'low');
       const when=t.special==='terminus'?('公元 '+terminusYear(t.ts)+' 年'):fullTime(t.ts);
-      const extra=(kind==='doing'?'<i class="hi">已过时间</i>':'');
+      const extra=kind==='doing'?'<i class="hi">已过时间</i>':'';
+      const subtasks=t.subs&&t.subs.length?'<i>子任务 '+t.subs.filter(s=>s.done).length+'/'+t.subs.length+'</i>':'';
+      const details='<i class="'+lvCls+'">'+lvName+'</i>'+familySourceTag(t)+subtasks+extra;
       return '<div class="v2-task'+(familySourceId(t)?' family-task':'')+(t.special==='terminus'?' terminus-task':'')+'" data-v2id="'+attrEsc(t.id)+'" data-v2state="'+kind+'">'+ring+
         '<div class="main"><div class="tt">'+esc(t.title)+'</div>'+
-        '<div class="mt"><i>'+esc(when)+'</i><i class="'+lvCls+'">'+lvName+'</i>'+(t.subs&&t.subs.length?('<i>子任务 '+(t.subs.filter(function(x){return x.done}).length)+'/'+t.subs.length+'</i>'):'')+extra+familySourceTag(t)+'</div>'+
+        '<div class="mt task-meta">'+taskMetaRows('<i>'+esc(when)+'</i>',details)+'</div>'+
         '</div></div>';
     }).join('');
     return '<div class="v2-group" data-v2group="'+g.k+'">'+
@@ -8923,13 +8932,13 @@ function habitDoneToday(){const k=habitKey();return habits.filter(function(h){re
 /* 今日页里的习惯卡片：蓝底 + 「小步习惯」标签 */
 function habitCardHTML(h,done){
   const st=habitStreak(h);
-  const meta=(done?'<span class="tag habit-tag">小步习惯</span>':'<span class="tag habit-tag">小步习惯</span>')+
+  const meta='<span class="tag habit-tag">小步习惯</span>'+
     (st?'<span class="habit-streak">连续 '+st+' 天</span>':'<span class="habit-streak off">今天还没走</span>');
   return '<div class="card habit-card'+(done?' done':'')+'" data-habit="'+h.id+'">'+
     '<button class="check habit-check'+(done?' on':'')+'" data-habit-act="toggle" aria-label="'+(done?'取消打卡':'打卡')+'" type="button">'+
       '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFBF2" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>'+
     '</button>'+
-    '<div class="body"><div class="title">'+esc(h.title)+'</div><div class="meta">'+meta+'</div></div>'+
+    '<div class="body"><div class="title">'+esc(h.title)+'</div><div class="meta task-meta">'+taskMetaRows('',meta)+'</div></div>'+
     '</div>';
 }
 
@@ -9803,7 +9812,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261203-xb76').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261203-xb77').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}

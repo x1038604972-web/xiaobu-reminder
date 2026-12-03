@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb76
-cache   : xiaobu-20261203-xb76
+version : xb77
+cache   : xiaobu-20261203-xb77
 built   : 2026-12-03
-note    : 习惯、家庭提醒和终焉时刻采用统一的企鹅配色
+note    : 卡片按时间、类别及状态、操作分行排列

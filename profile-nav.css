@@ -803,3 +803,20 @@ html:is([data-elder="on"],[data-perf="on"]):root
 }
 html:root .card.terminus::after{content:none}
 html:root .card.terminus :is(.terminus-when,.title .hl){color:var(--terminus-card-accent)!important}
+
+/* 任务卡标签按阅读顺序分行，每行在窄屏内独立换行。 */
+.scroll > .view :is(.card .task-meta,.v2-task .task-meta){
+  flex-direction:column;
+  align-items:stretch;
+  gap:5px;
+}
+.task-meta-row{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:4px 6px;
+  min-width:0;
+}
+.task-meta-row > *{max-width:100%}
+.task-meta-time .cd{overflow-wrap:anywhere}
+.task-meta-details .family-source{min-width:0}
