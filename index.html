@@ -3688,11 +3688,28 @@ html[data-perf="on"]{
   --liquid-back:color-mix(in srgb,var(--surface) 83%,transparent);
 }
 .app{
-  background:
-    radial-gradient(ellipse at 5% 16%,color-mix(in srgb,var(--brand) 19%,transparent),transparent 58%),
-    radial-gradient(ellipse at 100% 62%,color-mix(in srgb,var(--brand) 13%,transparent),transparent 54%),
-    radial-gradient(ellipse at 24% 100%,rgba(221,173,94,.13),transparent 51%),var(--bg);
+  background:var(--bg) url(app-pattern-light.png) repeat 0 0 / 264px 246px;
 }
+html[data-mode="dark"] .app{background-image:url(app-pattern-dark.png)}
+@media(prefers-color-scheme:dark){
+  html[data-mode="auto"] .app{background-image:url(app-pattern-dark.png)}
+}
+html[data-elder="on"] .app{background-image:none}
+:root{--section-band:color-mix(in srgb,var(--ink) 9%,var(--bg))}
+html[data-mode="dark"]{--section-band:color-mix(in srgb,#000 39%,var(--bg))}
+@media(prefers-color-scheme:dark){
+  html[data-mode="auto"]{--section-band:color-mix(in srgb,#000 39%,var(--bg))}
+}
+:is(#view-today > .sec,#view-calendar > .sec,#view-alerts > .sec,#v2Groups > .v2-group + .v2-group)::before,
+.section-band{
+  content:"";
+  display:block;
+  height:5px;
+  margin:0 0 12px;
+  background:var(--section-band);
+}
+html[data-elder="on"]{--section-band:var(--elder-line)}
+.section-band{margin-top:12px}
 html:root :is(.card,.v2-card,.v2-task,.set-card,.member-card,.habit,.cal-grid,.xb-card,.sum-card,.voice-room),
 html:root #view-alerts .set-card{
   background:var(--liquid-reflection),linear-gradient(var(--liquid-tint),var(--liquid-tint)),var(--liquid-surface);
@@ -4071,7 +4088,7 @@ html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
 html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
 html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
-<link rel="stylesheet" href="profile-nav.css?v=xb60">
+<link rel="stylesheet" href="profile-nav.css?v=xb61">
 </head>
 <body>
 <div class="phone">
@@ -4331,6 +4348,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
             <button class="wcfg" id="cfgEntry" style="padding:8px 0 0">配置真实登录（GitHub / 邮箱）→</button>
           </details>
         </div>
+        <div class="section-band" aria-hidden="true"></div>
         <div class="set-card" data-set>
           <div class="set-title">系统设置<svg class="chev" style="margin-left:auto" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
           <div class="set-detail">
@@ -4411,7 +4429,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261203-xb60</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261203-xb61</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4794,7 +4812,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb60"></script>
+<script src="family-groups.js?v=xb61"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -9736,7 +9754,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if('serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261203-xb60').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261203-xb61').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}

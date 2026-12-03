@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb60
-cache   : xiaobu-20261203-xb60
+version : xb61
+cache   : xiaobu-20261203-xb61
 built   : 2026-12-03
-note    : 调整个人卡片头像区、横排统计和三列快捷入口
+note    : 深浅色图标底纹与功能分区隔断
