@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb79
-cache   : xiaobu-20261203-xb79
+version : xb80
+cache   : xiaobu-20261203-xb80
 built   : 2026-12-03
-note    : 启动页焕新，小步助手按界面语言回复
+note    : 动态背景图标上移速度略微加快

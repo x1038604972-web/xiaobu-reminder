@@ -4,10 +4,10 @@
    ─ 其他来源（CDN / Supabase）：直接透传，失败就是失败，不拿 index.html 冒充
 */
 const PREFIX = 'xiaobu-';
-const CACHE='xiaobu-20261203-xb79';
+const CACHE='xiaobu-20261203-xb80';
 const OFFLINE_HTML = './index.html';
 
-const ASSETS = ['./', './app-pattern-light.png', './app-pattern-dark.png', './profile-nav.css?v=xb79', './family-groups.js?v=xb79', './interface-language.js?v=xb79', './index.html', './manifest.webmanifest?v=xb79', './ava-96.png',
+const ASSETS = ['./', './app-pattern-light.png', './app-pattern-dark.png', './profile-nav.css?v=xb80', './family-groups.js?v=xb80', './interface-language.js?v=xb80', './index.html', './manifest.webmanifest?v=xb80', './ava-96.png',
   './xiaobu-penguin.png', './ic-set.png', './ic-set-dark.png', './xiaobu-penguin-icon-192.png', './xiaobu-penguin-icon-512.png', './xiaobu-penguin-maskable-512.png', './xiaobu-penguin-touch-180.png', './vendor/supabase-js-2.45.4.min.js'];
 
 const STATIC_RE = /\.(?:css|js|mjs|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|json)$/i;
