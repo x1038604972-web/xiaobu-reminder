@@ -189,7 +189,6 @@
     ['勿扰时段','Do not disturb','おやすみ時間','Не беспокоить','방해 금지 시간'],
     ['开启后，时段内只静默记录，不弹窗','Silence alerts during this period.','設定時間中は通知を表示しません。','Не показывать уведомления в этот период.','설정한 시간에는 알림을 조용히 기록해요.'],
     ['新手导览','Getting started','はじめてガイド','Знакомство','처음 사용 가이드'],
-    ['4 步动态演示，随时可以重看','A four-step walkthrough you can replay.','4ステップのガイドをいつでも見直せます。','Обучение в четыре шага можно повторить.','4단계 가이드를 언제든지 다시 볼 수 있어요.'],
     ['关于你的数据','About your data','データについて','О ваших данных','내 데이터 정보'],
     ['所有事项只保存在这台设备上，不会上传。','Tasks stay on this device and are not uploaded.','タスクは端末内に保存され、送信されません。','Задачи хранятся на устройстве и не отправляются.','모든 할 일은 이 기기에만 저장돼요.'],
     ['版本','Version','バージョン','Версия','버전'],
@@ -250,13 +249,48 @@
     ['小步的心理活动','Xiaobu’s thoughts','小歩の心の声','Мысли Xiaobu','샤오부의 속마음'],
     ['正在打开小步的房间…','Opening Xiaobu’s room…','小歩の部屋を開いています…','Открываем комнату Xiaobu…','샤오부의 방을 여는 중…'],
     ['房间暂时打不开，点「对话记录」可继续聊天。','The room couldn’t open. You can continue in Chat history.','部屋を開けませんでした。「会話履歴」から会話を続けられます。','Комната недоступна. Продолжите общение в истории чата.','방을 열 수 없어요. 「대화 기록」에서 계속 이야기할 수 있어요.'],
+    ['第一步','First step','最初の一歩','Первый шаг','첫걸음'],
+    ['走完 1 件','Complete 1 task','1件完了','Выполнить 1 задачу','할 일 1건 완료'],
+    ['走十步','Ten steps','十歩','Десять шагов','열 걸음'],
+    ['累计 10 件','Complete 10 tasks','合計10件完了','Выполнить 10 задач','누적 10건 완료'],
+    ['连走 3 天','Three days in a row','3日連続','Три дня подряд','3일 연속'],
+    ['早起的人','Early bird','早起きさん','Ранняя пташка','아침형 펭귄'],
+    ['早上完成 5 件','Complete 5 tasks in the morning','朝に5件完了','Выполнить 5 задач утром','아침에 5건 완료'],
+    ['错过','Missed','未達成','Пропущено','놓침'],
+    ['当天全部完成','All tasks completed that day','その日の予定をすべて完了','Все задачи за день выполнены','이날 할 일 모두 완료'],
+    ['这一天还没有安排','Nothing scheduled for this day','この日の予定はありません','На этот день ничего не запланировано','이날은 아직 일정이 없어요'],
+    ['全部推迟到今天 20:00','Snooze all until 20:00 today','すべて今日の20:00まで延期','Отложить всё до 20:00 сегодня','모두 오늘 20:00까지 미루기'],
+    ['今天没有要走的步了','No more tasks today','今日はもう予定がありません','На сегодня дел больше нет','오늘 남은 할 일이 없어요'],
+    ['想到什么，就说出来','Say whatever comes to mind','思いついたことを話してみよう','Скажите, что приходит в голову','생각나는 일이 있으면 말해 주세요'],
+    ['要不要加一件','Want to add a task?','予定を追加しますか？','Добавить задачу?','할 일을 하나 추가해 볼까요?'],
+    ['↓ 点下方 ＋ 或输入栏记下第一件','↓ Tap ＋ or use the input to add your first task','↓ 下の＋か入力欄から最初の予定を追加','↓ Нажмите ＋ или воспользуйтесь полем ввода','↓ 아래의 ＋ 또는 입력란에서 첫 할 일을 추가하세요'],
+    ['记下第一件','Add your first task','最初の予定を追加','Добавить первую задачу','첫 할 일 추가하기'],
+    ['今天还没走','Not checked in today','今日は未記録','Сегодня ещё нет отметки','오늘은 아직 기록하지 않았어요'],
+    ['取消打卡','Undo check-in','記録を取り消す','Отменить отметку','기록 취소'],
+    ['打卡','Check in','記録する','Отметить','기록하기'],
+    ['今天打卡','Check in for today','今日の分を記録','Отметить сегодня','오늘 기록하기'],
+    ['点一下改名','Tap to rename','タップして名前を変更','Нажмите, чтобы переименовать','눌러서 이름 바꾸기'],
+    ['删除习惯','Delete habit','習慣を削除','Удалить привычку','습관 삭제'],
+    ['加上','Add','追加','Добавить','추가'],
+    ['格子是本周一到周日。当天点一下就打卡；过了那天没打会变红并锁定，不能补。连续 3 / 7 / 21 / 30 天会有徽章。','The boxes run from Monday to Sunday. Tap today’s box to check in. Missed days turn red and can’t be changed. Earn badges for 3, 7, 21, or 30 days in a row.','マスは月曜から日曜までです。当日のマスをタップして記録します。未記録のまま過ぎた日は赤くなり、後から記録できません。3・7・21・30日続けるとバッジがもらえます。','Клетки идут с понедельника по воскресенье. Нажмите на клетку текущего дня, чтобы отметиться. Пропущенные дни краснеют и блокируются. За серии в 3, 7, 21 и 30 дней дают значки.','월요일부터 일요일까지 표시돼요. 오늘 칸을 누르면 기록돼요. 놓친 날은 빨간색으로 바뀌고 나중에 기록할 수 없어요. 3일, 7일, 21일, 30일 연속으로 기록하면 배지를 받아요.'],
+    ['今天没有要提醒的','No reminders today','今日の通知はありません','На сегодня напоминаний нет','오늘은 알림이 없어요'],
+    ['这天没有要提醒的','No reminders for this day','この日の通知はありません','На этот день напоминаний нет','이날은 알림이 없어요'],
+    ['可以安心做点别的','You’re free to do something else','安心してほかのことに取りかかれます','Можно спокойно заняться другими делами','마음 놓고 다른 일을 해도 좋아요'],
+    ['轻提醒显示在顶部，普通提醒居中弹出，重要提醒突出显示并更频繁地补提醒。','Gentle reminders appear at the top. Standard reminders pop up in the center. Important reminders stand out and repeat more often.','軽い通知は上部に、通常の通知は中央に表示されます。重要な通知は強調され、繰り返し通知の間隔も短くなります。','Мягкие напоминания появляются сверху, обычные — в центре. Важные напоминания выделяются и повторяются чаще.','가벼운 알림은 상단에, 일반 알림은 화면 가운데에 표시돼요. 중요한 알림은 눈에 띄게 표시되고 더 자주 반복돼요.'],
+    ['每天一小步，才有资格谈远方','Small steps take you far','毎日の小さな一歩が大きな前進に','Маленькие шаги ведут далеко','매일의 작은 걸음이 쌓여 멀리 갈 수 있어요'],
+    ['先挑一个开始，连续几天就能看见格子被填满','Choose a habit and watch the boxes fill up','まずは一つ選び、記録でマスを埋めてみよう','Выберите привычку и заполняйте клетки день за днём','하나를 골라 며칠 기록하면 칸이 채워져요'],
+    ['件','tasks','件','задач','건'],
+    ['天','days','日','дн.','일'],
+    ['共','Total','合計','Всего','총'],
+    ['别处','Other days','ほかの日','В другие дни','다른 날'],
+    ['件重要已提前显示','important tasks shown early','件の重要な予定を先に表示','важных задач показано заранее','건의 중요한 할 일을 미리 표시'],
   ];
 
   const koreanOnly = {
     '换个动作':'다른 동작 보기', '查看提醒':'알림 보기', '发送':'보내기', '语音':'음성', '语音输入':'음성 입력', '设置':'설정',
     '常用入口':'바로 가기', '新习惯名称':'새 습관 이름', '想坚持什么？比如 喝水':'어떤 습관을 들이고 싶나요? 예: 물 마시기',
     '暂无任务':'아직 할 일이 없어요', '今天清空了':'오늘 할 일을 모두 마쳤어요',
-    '今天清空了 · 别的日子还有':'오늘 할 일을 마쳤어요 · 다른 날에 남은 할 일', '件':'건',
+    '今天清空了 · 别的日子还有':'오늘 할 일을 마쳤어요 · 다른 날에 남은 할 일',
     '数据保存在这台设备':'데이터는 이 기기에 저장돼요', '已登录':'로그인됨',
     '创建账号':'계정 만들기', '登录小步':'샤오부에 로그인', '用邮箱注册，完成邮箱验证后就能登录。':'이메일로 가입하고 인증을 완료하면 로그인할 수 있어요.',
     '使用已验证的邮箱和密码登录。':'인증한 이메일과 비밀번호로 로그인하세요.', '已有账号？':'이미 계정이 있나요?', '还没有账号？':'아직 계정이 없나요?',
@@ -274,6 +308,26 @@
   };
 
   const dictionary = new Map(rows.map(row => [row[0], row]));
+  const stockHabitNames = {
+    '喝水':['Drink water','水を飲む','Пить воду','물 마시기'],
+    '走 2000 步':['Walk 2,000 steps','2,000歩歩く','Пройти 2 000 шагов','2,000걸음 걷기'],
+    '读 10 分钟':['Read for 10 minutes','10分読書する','Читать 10 минут','10분 동안 책 읽기'],
+    '拉伸一下':['Stretch','ストレッチする','Потянуться','스트레칭하기'],
+  };
+  const stockHabitSelector = '.habit-name,.habit-card .title,.habit-sug-btn';
+  const countLabels = [
+    [/^(\d+) 步动态演示，随时可以重看$/, '{1}-step walkthrough you can replay.', '{1}ステップのガイドをいつでも見直せます。', 'Можно повторить обучающий показ ({1} шагов).', '{1}단계 가이드를 언제든 다시 볼 수 있어요.'],
+    [/^完成（本月 (\d+) 天）$/, 'Done ({1} d this month)', '完了（今月{1}日）', 'Выполнено ({1} дн. в этом месяце)', '완료 (이번 달 {1}일)'],
+    [/^连续 (\d+) 天$/, '{1}-day streak', '{1}日連続', '{1} дн. подряд', '{1}일 연속'],
+    [/^最长 (\d+) 天$/, 'Best: {1} d', '最長{1}日', 'Рекорд: {1} дн.', '최장 {1}일'],
+    [/^本周 (\d+\/\d+)$/, 'This week {1}', '今週 {1}', 'На неделе {1}', '이번 주 {1}'],
+    [/^(\d+\s*\/\s*\d+) 都走完了$/, '{1} · All done', '{1}・すべて完了', '{1} · Всё готово', '{1} 모두 완료'],
+    [/^(\d+) 件未完成 · 共 (\d+) 件$/, 'Open: {1} · Total: {2}', '未完了{1}件・全{2}件', 'Открыто: {1} · Всего: {2}', '미완료 {1}건 · 총 {2}건'],
+    [/^这天的 (\d+) 件事都完成了$/, 'All tasks completed ({1})', 'この日の{1}件をすべて完了', 'Все задачи за день выполнены ({1})', '이날 할 일 {1}건 모두 완료'],
+    [/^(\d{1,2})月(\d{1,2})日要提醒的$/, 'Reminders for {1}/{2}', '{1}月{2}日の通知', 'Напоминания на {2}.{1}', '{1}월 {2}일 알림'],
+    [/^(\d+) 个习惯待打卡$/, 'Habit check-ins due: {1}', '未記録の習慣{1}件', 'Привычек к отметке: {1}', '기록할 습관 {1}개'],
+    [/^(\d+) (?:件|条)$/, '{1}', '{1}件', '{1}', '{1}건'],
+  ];
   const picker = document.getElementById('interfaceLanguage');
   const saved = new WeakMap();
   const attrs = ['aria-label', 'placeholder', 'title'];
@@ -284,15 +338,46 @@
     if (languages.includes(choice)) language = choice;
   } catch {}
 
-  function translate(text, element) {
+  function countLabel(text, index) {
+    for (const [pattern, ...translations] of countLabels) {
+      const match = text.match(pattern);
+      if (match) return translations[index - 1].replace(/\{(\d+)\}/g, (_, number) => match[number]);
+    }
+  }
+
+  function translate(text, element, slot) {
     const index = languages.indexOf(language);
     if (!index) return text;
+    if (slot === 'text' && element.matches(stockHabitSelector)) {
+      const source = text.replace(/^走\s*2000\s*步$/, '走 2000 步');
+      return Object.hasOwn(stockHabitNames, source) ? stockHabitNames[source][index - 1] : text;
+    }
     const exact = dictionary.get(text);
     if (exact) return exact[index];
     if (language === 'ko' && Object.hasOwn(koreanOnly, text)) return koreanOnly[text];
     if (language === 'ko' && element.id === 'accAvatar' && text === '游') return '게';
+    if (element.id === 'summaryTxt' && /[，·]/u.test(text)) {
+      return text.split(/([，·])/u).map(part => {
+        if (part === '，') return index === 2 ? '、' : ', ';
+        const fragment = part.trim();
+        const translated = dictionary.get(fragment)?.[index] ?? countLabel(fragment, index);
+        return translated === undefined ? part : part.replace(fragment, () => translated);
+      }).join('');
+    }
+    const count = countLabel(text, index);
+    if (count !== undefined) return count;
     const relative = text.match(/^(今天|明天|后天)(\s+\d{1,2}:\d{2})$/);
     if (relative) return dictionary.get(relative[1])[index] + relative[2];
+    if (element.closest('.task-meta-time')) {
+      const timing = text.match(/^(已过 · )?(?:(今天|明天|后天)|(?:(\d{4})年)?(\d{1,2})月(\d{1,2})日) (\d{1,2}:\d{2})$/u);
+      if (timing) {
+        const [, overdue, relativeDay, year, month, date, time] = timing;
+        const dateLabel = relativeDay ? dictionary.get(relativeDay)[index] : new Intl.DateTimeFormat(language, {
+          year: year ? 'numeric' : undefined, month:'short', day:'numeric'
+        }).format(new Date(Number(year || new Date().getFullYear()), Number(month)-1, Number(date)));
+        return (overdue ? dictionary.get('已过')[index] + ' · ' : '') + dateLabel + ' ' + time;
+      }
+    }
     if (element.id === 'sumTitle') {
       const overdue = text.match(/^有 (\d+) 件已经过时间了$/);
       if (overdue) {
@@ -328,9 +413,12 @@
       const month = text.match(/^(\d{4})\s*年\s*(\d{1,2})\s*月$/);
       if (month) return new Intl.DateTimeFormat(language, {year:'numeric',month:'long'}).format(new Date(Number(month[1]), Number(month[2])-1, 1));
     }
-    if (element.id === 'v2Date') {
+    if (element.id === 'v2Date' || element.id === 'calDayTitle') {
       const day = text.match(/^(\d{1,2})月(\d{1,2})日\s*·\s*星期[日一二三四五六]$/);
-      if (day) return new Intl.DateTimeFormat(language, {month:'short',day:'numeric',weekday:'short'}).format(new Date(new Date().getFullYear(), Number(day[1])-1, Number(day[2])));
+      if (day) {
+        const date = element.dataset.date ? new Date(element.dataset.date + 'T12:00:00') : new Date(new Date().getFullYear(), Number(day[1])-1, Number(day[2]));
+        return new Intl.DateTimeFormat(language, {month:'short',day:'numeric',weekday:element.id === 'calDayTitle' ? 'long' : 'short'}).format(date);
+      }
     }
     return text;
   }
@@ -342,7 +430,7 @@
     const previous = slots[slot];
     const source = previous && current === previous.applied ? previous.source : current;
     const value = source.trim();
-    const translated = translate(value, element);
+    const translated = translate(value, element, slot);
     const applied = translated === value ? source : source.replace(value, () => translated);
     slots[slot] = {source, applied};
     if (current !== applied) write(applied);
@@ -351,7 +439,7 @@
   function localizeText(node) {
     const element = node.parentElement;
     if (!element || !node.data.trim()) return;
-    if (element.closest(content) && !element.closest('.xb-card-b button')) return;
+    if (element.closest(content) && !element.closest('.xb-card-b button') && !element.matches(stockHabitSelector)) return;
     update(node, 'text', node.data, value => { node.data = value; }, element);
   }
   function localizeAttributes(element) {

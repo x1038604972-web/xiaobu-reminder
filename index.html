@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>小步 · 说出来，就有人替你记住</title>
-<link rel="manifest" href="manifest.webmanifest?v=xb90">
-<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb90" media="(prefers-reduced-motion:no-preference)">
+<link rel="manifest" href="manifest.webmanifest?v=xb91">
+<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb91" media="(prefers-reduced-motion:no-preference)">
 <!-- 【Step1-B】supabase-js 2.45.4 自托管（MIT，见 vendor/LICENSE-supabase-js.txt），不再依赖 CDN -->
 <script defer src="vendor/supabase-js-2.45.4.min.js" onload="window.__sbSdkOk=1" onerror="window.__sbSdkFailed=1"></script>
 <link rel="icon" type="image/png" href="xiaobu-penguin-icon-192.png">
@@ -2762,7 +2762,7 @@ html[data-elder="on"] .terminus-days{font-size:12px}
 /* ── 1. 触控目标：小于 36px 的一律放大 ───────────────── */
 .seg button{min-height:32px;padding-top:4px;padding-bottom:4px}
 #calPrev,#calNext{min-width:34px;min-height:34px;display:inline-flex;align-items:center;justify-content:center}
-#calToday{min-height:34px;padding:0 12px}
+#calToday{width:auto;min-width:32px;min-height:34px;padding:0 12px;white-space:nowrap;flex-shrink:0}
 #batchLater,#batchDel,#batchCancel{min-height:34px;padding:0 12px}
 .mini-btn{min-height:34px;padding:8px 14px;display:inline-flex;align-items:center}
 .note-toggle{min-height:34px;display:inline-flex;align-items:center}
@@ -4121,16 +4121,16 @@ html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
 html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
 html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
-<link rel="stylesheet" href="profile-nav.css?v=xb90">
-<link rel="stylesheet" href="reminder-penguin.css?v=xb90">
-<script src="interface-language.js?v=xb90" defer></script>
-<script src="boot-walk.js?v=xb90" defer></script>
-<script src="reminder-penguin.js?v=xb90" defer></script>
-<link rel="stylesheet" href="penguin-onboarding.css?v=xb90">
-<script src="penguin-onboarding.js?v=xb90" defer></script>
-<link rel="stylesheet" href="registration.css?v=xb90">
-<script src="registration.js?v=xb90" defer></script>
-<link rel="stylesheet" href="assistant-room/room.css?v=xb90">
+<link rel="stylesheet" href="profile-nav.css?v=xb91">
+<link rel="stylesheet" href="reminder-penguin.css?v=xb91">
+<script src="interface-language.js?v=xb91" defer></script>
+<script src="boot-walk.js?v=xb91" defer></script>
+<script src="reminder-penguin.js?v=xb91" defer></script>
+<link rel="stylesheet" href="penguin-onboarding.css?v=xb91">
+<script src="penguin-onboarding.js?v=xb91" defer></script>
+<link rel="stylesheet" href="registration.css?v=xb91">
+<script src="registration.js?v=xb91" defer></script>
+<link rel="stylesheet" href="assistant-room/room.css?v=xb91">
 </head>
 <body>
 <div class="phone">
@@ -4181,7 +4181,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
     <div class="boot-stack">
       <div class="boot-mark">
         <img class="boot-mark__glyph" src="xiaobu-penguin.png" alt="">
-        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb90" aria-hidden="true" hidden></canvas>
+        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb91" aria-hidden="true" hidden></canvas>
       </div>
       <div class="boot-word">小步</div>
       <div class="boot-slogan">说出来，就有人替你记住</div>
@@ -4290,7 +4290,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
       <div class="sec">
         <div class="cal-head">
           <div class="cal-title" id="calTitle"></div>
-          <div class="cal-nav"><button id="calPrev" aria-label="上个月">‹</button><button id="calToday">今</button><button id="calNext" aria-label="下个月">›</button></div>
+          <div class="cal-nav"><button id="calPrev" aria-label="上个月">‹</button><button id="calToday" aria-label="回到今天">今</button><button id="calNext" aria-label="下个月">›</button></div>
         </div>
         <div class="cal-grid" id="calGrid"></div>
         <div class="cal-legend" id="calLegend"></div>
@@ -4320,7 +4320,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
       </div>
       <div class="sec" id="habitSec" data-elder-extra>
         <div class="sec-head">
-          <span class="sec-title">小 步 习 惯</span>
+          <span class="sec-title">小步习惯</span>
           <span class="sec-count" id="habitCount"></span>
         </div>
         <div class="habit-list" id="habitList"></div>
@@ -4334,7 +4334,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
       </div>
 
       <div class="sec">
-        <div class="sec-head"><span class="sec-title">今 天 要 提 醒 的</span><span class="sec-count" id="alertCount"></span></div>
+        <div class="sec-head"><span class="sec-title">今天要提醒的</span><span class="sec-count" id="alertCount"></span></div>
         <div id="alertList"></div>
       </div>
 
@@ -4430,7 +4430,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261204-xb90</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261204-xb91</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4907,7 +4907,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb90"></script>
+<script src="family-groups.js?v=xb91"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -5689,7 +5689,7 @@ function render(){
   }).sort((a,b)=>a.ts-b.ts);
   try{
     const at=$('alertCount').closest('.sec').querySelector('.sec-title');
-    if(at)at.textContent=isTodayView?'今 天 要 提 醒 的':((+vk.slice(5,7))+'月'+(+vk.slice(8,10))+'日 要 提 醒 的');
+    if(at)at.textContent=isTodayView?'今天要提醒的':((+vk.slice(5,7))+'月'+(+vk.slice(8,10))+'日要提醒的');
   }catch(e){}
   $('alertCount').textContent=soon.length?soon.length+' 条':'';
   $('alertList').innerHTML=soon.length?soon.map(cardHTML).join('')
@@ -7262,6 +7262,7 @@ function renderCalDay(){
   const dt=new Date(key+'T00:00:00');
   const list=tasks.filter(t=>dayKey(t.ts)===key).sort((a,b)=>a.ts-b.ts);
   const left=list.filter(t=>!t.done).length;
+  $('calDayTitle').dataset.date=key;
   $('calDayTitle').textContent=(dt.getMonth()+1)+'月'+dt.getDate()+'日 · 星期'+'日一二三四五六'[dt.getDay()];
   $('calDayMeta').hidden=!list.length;
   $('calDayMeta').textContent=left+' 件未完成 · 共 '+list.length+' 件';
@@ -9915,7 +9916,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if(!window.xiaobuTourPractice&&'serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261204-xb90').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261204-xb91').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -11167,7 +11168,7 @@ try{
     if(window.xiaobuTourPractice){
       setTimeout(function () { if(S.open) X$('xbText').focus({preventScroll:true}); }, 320);
     }else if(!X$('xb').dataset.roomMounted){
-      assistantRoomModule??=import('./assistant-room/room.js?v=xb90');
+      assistantRoomModule??=import('./assistant-room/room.js?v=xb91');
       assistantRoomModule.then(({mountAssistantRoom})=>{
         if(S.open)mountAssistantRoom(window.XiaoBu);
       }).catch(()=>{
