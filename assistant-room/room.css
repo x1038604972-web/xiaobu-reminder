@@ -1,0 +1,155 @@
+.xb.room-preview {
+  overflow:hidden;
+  background:#f1cc9e;
+}
+.room-preview > .xb-head {
+  position:relative;
+  z-index:2;
+  background:var(--surface);
+}
+.room-preview > .xb-body,.room-preview > .xb-chips { display:none }
+.xb:not(.room-preview) .xb-id .room-caption,.room-preview #xbSub { display:none }
+.room-preview .room-stage {
+  position:relative;
+  flex:1 1 auto;
+  min-height:0;
+  overflow:hidden;
+  isolation:isolate;
+  background:#f4d2ad;
+}
+.room-preview .room-map {
+  position:absolute;
+  inset:0 auto auto 0;
+  width:940px;
+  height:1672px;
+  transform-origin:top left;
+  pointer-events:none;
+}
+.room-preview :is(.room-backdrop,.room-motion-layer) {
+  position:absolute;
+  display:block;
+}
+.room-preview .room-backdrop { inset:0;width:100%;height:100%;max-width:none }
+.room-preview .room-stage .xb-input {
+  position:absolute;
+  z-index:4;
+  left:50%;
+  bottom:max(13px,env(safe-area-inset-bottom));
+  transform:translateX(-50%);
+  width:calc(100% - 36px);
+  max-width:409px;
+  padding:5px;
+  border:1px solid #a9794d63;
+  border-radius:20px;
+  gap:5px;
+  background:#fff8eccc;
+  box-shadow:0 5px 16px #734c3027;
+  backdrop-filter:blur(8px);
+}
+.room-preview .xb-input input {
+  height:43px;
+  min-width:0;
+  background:#fffdf7;
+  border-color:#d6c3aa;
+  color:#34281d;
+  padding-inline:10px;
+  font-size:16px;
+}
+.room-preview .xb-input input::placeholder { color:#665747;font-size:13px }
+.room-preview .xb-input :is(.xb-mic,.xb-send) { width:43px;height:43px;flex:0 0 43px }
+.xb .room-switch {
+  flex:none;
+  min-height:34px;
+  padding:3px 8px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--surface);
+  color:var(--brand-ink);
+  font-size:12px;
+  font-weight:650;
+}
+.xb .room-stage[hidden],.room-preview .room-room-status[hidden] { display:none }
+.room-preview .room-response-options {
+  display:flex;
+  gap:5px;
+  margin-top:7px;
+  padding-bottom:3px;
+  overflow:auto;
+}
+.room-preview .room-response-options button {
+  min-height:36px;
+  background:#edf4e8;
+  color:#245b42;
+}
+.room-preview .room-bubble {
+  position:absolute;
+  z-index:3;
+  width:max-content;
+  max-width:min(75%,297px);
+  padding:10px 13px;
+  border:1px solid #906f51a0;
+  border-radius:17px;
+  background:#fffbee;
+  color:#38291c;
+  box-shadow:0 5px 17px #74533133;
+}
+.room-preview .room-bubble:not([hidden]) { animation:room-bubble-enter .32s cubic-bezier(.22,1,.36,1) both }
+.room-preview .room-bubble::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  bottom:-6px;
+  left:calc(var(--room-tail-x,50%) - 5px);
+  width:10px;
+  height:10px;
+  transform:rotate(45deg);
+  background:#fffbee;
+  border-right:1px solid #906f51a0;
+  border-bottom:1px solid #906f51a0;
+}
+.room-preview .room-bubble[data-above="false"]::after {
+  top:-6px;
+  bottom:auto;
+  transform:rotate(225deg);
+}
+.room-preview .room-spoken {
+  max-height:min(160px,30vh);
+  margin:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+  font-family:"Xiaobu Dialogue Round","Xiaobu Startup Round",ui-rounded,"Microsoft YaHei",sans-serif;
+  font-size:15px;
+  line-height:1.6;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.room-preview .room-bubble .xb-card { background:#fffdf5;color:#38291c }
+.room-preview .room-bubble .xb-card-m { color:#665747 }
+.room-preview .room-bubble [hidden] { display:none }
+.room-preview .room-room-status {
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-content:center;
+  padding:16px;
+  text-align:center;
+  color:#593f2d;
+  font-size:14px;
+}
+@keyframes room-bubble-enter {
+  from { opacity:0;transform:translateY(4px) }
+  to { opacity:1;transform:translateY(0) }
+}
+@media (max-width:340px) {
+  .room-preview > .xb-head { gap:6px;padding-inline:10px }
+  .room-preview .room-stage .xb-input { width:calc(100% - 18px) }
+}
+@media (max-width:520px) {
+  .xb.room-preview {
+    bottom:var(--room-keyboard-inset,0px);
+    height:calc(88% - var(--room-keyboard-inset,0px));
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .room-preview .room-bubble:not([hidden]) { animation:none }
+}

@@ -4,13 +4,14 @@
    ─ 其他来源（CDN / Supabase）：直接透传，失败就是失败，不拿 index.html 冒充
 */
 const PREFIX = 'xiaobu-';
-const CACHE='xiaobu-20261204-xb86';
+const CACHE='xiaobu-20261204-xb87';
 const OFFLINE_HTML = './index.html';
 
-const ASSETS = ['./', './app-pattern-light.png', './app-pattern-dark.png', './profile-nav.css?v=xb86', './family-groups.js?v=xb86', './interface-language.js?v=xb86', './boot-walk.js?v=xb86', './xiaobu-boot-walk.webp?v=xb86', './index.html', './manifest.webmanifest?v=xb86', './ava-96.png',
-  './reminder-penguin.css?v=xb86', './reminder-penguin.js?v=xb86',
-  './penguin-onboarding.css?v=xb86', './penguin-onboarding.js?v=xb86', './penguin-tour.js?v=xb86',
-  './registration.css?v=xb86', './registration.js?v=xb86',
+const ASSETS = ['./', './app-pattern-light.png', './app-pattern-dark.png', './profile-nav.css?v=xb87', './family-groups.js?v=xb87', './interface-language.js?v=xb87', './boot-walk.js?v=xb87', './xiaobu-boot-walk.webp?v=xb87', './index.html', './manifest.webmanifest?v=xb87', './ava-96.png',
+  './reminder-penguin.css?v=xb87', './reminder-penguin.js?v=xb87',
+  './penguin-onboarding.css?v=xb87', './penguin-onboarding.js?v=xb87', './penguin-tour.js?v=xb87',
+  './registration.css?v=xb87', './registration.js?v=xb87',
+  './assistant-room/room.css?v=xb87', './assistant-room/room.js?v=xb87', './assistant-room/motion.js?v=xb87',
   './vendor/xiaolai/dialogue.css',
   './xiaobu-penguin.png', './ic-set.png', './ic-set-dark.png', './xiaobu-penguin-icon-192.png', './xiaobu-penguin-icon-512.png', './xiaobu-penguin-maskable-512.png', './xiaobu-penguin-touch-180.png', './vendor/supabase-js-2.45.4.min.js'];
 

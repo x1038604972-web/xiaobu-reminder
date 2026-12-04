@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb86
-cache   : xiaobu-20261204-xb86
+version : xb87
+cache   : xiaobu-20261204-xb87
 built   : 2026-12-04
-note    : 移除个人页系统通知卡片，通知预览并入三级提醒
+note    : 小步房间、三种日常动作和房间对白
