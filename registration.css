@@ -1,0 +1,319 @@
+.registration-root {
+  color-scheme: light;
+  --join-paper: #f6f1e8;
+  --join-surface: #fffcf6;
+  --join-ink: #23201c;
+  --join-muted: #5b554c;
+  --join-line: #ded8cc;
+  --join-brand: #2f6e52;
+  --join-deep: #245740;
+  --join-mint: #e5f0ea;
+  --join-error: #a43832;
+  --app-pattern-height: 246px;
+  --join-hand: "Xiaobu Dialogue Round", "Microsoft YaHei", sans-serif;
+  --join-pattern: url("app-pattern-light.png");
+  --join-wash: linear-gradient(158deg, #e8f0e5bd 4%, #dce9dbb3 100%);
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--join-ink);
+}
+
+.registration-root [hidden] { display: none !important }
+.registration-root[open] {
+  display: grid;
+  place-items: safe center;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 32px;
+  background: radial-gradient(ellipse at 18% 2%, #fffdf5, transparent 57%), var(--join-paper);
+}
+.registration-root :where(button, input) { font: inherit }
+.registration-root button { cursor: pointer }
+.registration-root button:focus-visible { outline: 2px solid var(--join-brand); outline-offset: 3px }
+.registration-card {
+  display: grid;
+  grid-template-columns: minmax(310px,.88fr) minmax(400px,1.12fr);
+  width: min(100%, 960px);
+  min-height: 610px;
+  overflow: hidden;
+  border: 1px solid #e5ded1;
+  border-radius: 32px;
+  background: var(--join-surface) var(--join-pattern) repeat 0 0 / 264px var(--app-pattern-height);
+  background-blend-mode: luminosity;
+  box-shadow: 0 24px 70px #40312912;
+}
+.registration-welcome {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 32px 36px;
+  background: var(--join-wash);
+}
+.registration-brand {
+  color: var(--join-deep);
+  font: 750 31px/1.15 var(--join-hand);
+  letter-spacing: .08em;
+}
+.registration-mascot-scene {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 1;
+  width: 100%;
+  min-height: 360px;
+  padding-top: 56px;
+}
+.registration-mascot-scene::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(100%, 298px);
+  aspect-ratio: 1;
+  border: 1px solid #92b39a67;
+  border-radius: 50%;
+  background: radial-gradient(circle at 47% 32%, #f6f8eb 5%, #edf4e7 65%, #e7eee0 100%);
+  box-shadow: 0 0 0 14px #f5f9ec55, 0 0 0 15px #f4f8eea0;
+}
+.registration-mascot-scene img {
+  display: block;
+  width: min(79%, 255px);
+  height: auto;
+  margin-top: 18px;
+  transform: rotate(3deg);
+}
+.registration-speech {
+  position: absolute;
+  top: 19%;
+  left: 1%;
+  z-index: 1;
+  margin: 0;
+  padding: 12px 17px;
+  border: 1px solid #c1d3c1;
+  border-radius: 18px;
+  background: #f9fcf3;
+  color: var(--join-deep);
+  font: 400 18px/1.4 var(--join-hand);
+  box-shadow: 0 6px 16px #273f2810;
+  max-inline-size: 100%;
+}
+.registration-speech::after {
+  content: "";
+  position: absolute;
+  right: 22px;
+  bottom: -6px;
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  border: solid #c1d3c1;
+  border-width: 0 1px 1px 0;
+  background: inherit;
+}
+.registration-account {
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  padding: 45px clamp(28px, 5.7vw, 80px);
+}
+.registration-account-content { width: min(100%, 382px); margin-inline: auto }
+.registration-root :is(h1, h2) { margin: 0; color: var(--join-ink); letter-spacing: -.04em }
+.registration-root :is(h1, h2):focus { outline: none }
+.registration-root h1 { font-size: clamp(31px, 4.1vw, 38px); line-height: 1.16 }
+.registration-root h2 { font-size: 30px; line-height: 1.25 }
+.registration-intro, .registration-result-copy { margin: 12px 0 0; color: var(--join-muted); font-size: 14px; line-height: 1.7 }
+.registration-fields { display: grid; gap: 16px; margin-top: 28px }
+.registration-field { display: grid; gap: 7px; min-width: 0 }
+.registration-field label { color: var(--join-ink); font-size: 14px; font-weight: 690 }
+.registration-field input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 51px;
+  padding: 0 14px;
+  border: 1px solid var(--join-line);
+  border-radius: 13px;
+  outline: 0;
+  background: #fffdf8;
+  color: var(--join-ink);
+  font-size: 16px;
+  transition: border-color .16s, box-shadow .16s;
+}
+.registration-field input::placeholder { color: #746e64; opacity: 1; font-size: 14px }
+.registration-field input:focus { border-color: var(--join-brand); box-shadow: 0 0 0 3px #2f6e521d }
+.registration-field input[aria-invalid="true"] { border-color: var(--join-error) }
+.registration-password-control { position: relative }
+.registration-password-control input { padding-right: 64px }
+.registration-password-toggle {
+  position: absolute;
+  inset: 4px 4px 4px auto;
+  min-width: 54px;
+  padding-inline: 8px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--join-deep);
+  font-size: 13px;
+  font-weight: 680;
+}
+.registration-password-toggle:hover { background: var(--join-mint) }
+.registration-field-error { margin: 0; color: var(--join-error); font-size: 13px; line-height: 1.4 }
+.registration-primary {
+  width: 100%;
+  min-height: 51px;
+  margin-top: 24px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--join-brand);
+  color: #fffdf5;
+  font-weight: 710;
+  font-size: 15px;
+}
+.registration-primary:hover { background: var(--join-deep) }
+.registration-alternatives {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  margin-top: 15px;
+  color: var(--join-muted);
+  font-size: 14px;
+}
+.registration-alternatives p { margin: 0 }
+.registration-text-action {
+  min-height: 40px;
+  padding: 4px 5px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--join-deep);
+  font-weight: 700;
+}
+.registration-text-action:hover { text-decoration: underline; text-underline-offset: 3px }
+.registration-guest { min-height: 44px; color: var(--join-muted); font-size: 13px; font-weight: 550 }
+.registration-result { overflow-wrap: anywhere }
+.registration-result h2:focus { outline: none }
+.registration-result-address {
+  margin-top: 19px;
+  padding: 12px 14px;
+  border: 1px solid #dbe7dc;
+  border-radius: 12px;
+  background: #ecf4ea;
+  color: var(--join-deep);
+  font-weight: 650;
+}
+@media (max-width: 720px) {
+  .registration-root[open] { align-items: start; padding: 0; background: var(--join-surface) }
+  .registration-card {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, 480px);
+    min-height: 100svh;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    align-content: start;
+  }
+  .registration-welcome { height: 218px; padding: 25px 28px; }
+  .registration-brand { font-size: 28px }
+  .registration-mascot-scene {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 45%;
+    align-items: center;
+    justify-items: end;
+    min-height: 0;
+    padding: 34px 22px 0;
+  }
+  .registration-mascot-scene::before {
+    position: absolute;
+    right: 6%;
+    bottom: -36px;
+    width: 192px;
+  }
+  .registration-mascot-scene img {
+    grid-column: 2;
+    grid-row: 1;
+    width: min(100%, 158px);
+    margin: 18px 0 0;
+  }
+  .registration-speech {
+    position: relative;
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    top: auto;
+    left: auto;
+    margin-top: 39px;
+    padding: 10px 13px;
+    font-size: clamp(15px, 4.35vw, 18px);
+    inline-size: max-content;
+    max-inline-size: calc(100% + 20px);
+  }
+  .registration-speech-greeting { display: block }
+  .registration-speech::after {
+    top: 50%;
+    right: -6px;
+    bottom: auto;
+    transform: translateY(-50%) rotate(45deg);
+    border-width: 1px 1px 0 0;
+  }
+  .registration-account {
+    position: relative;
+    margin-top: -15px;
+    padding: 30px clamp(22px, 7.25vw, 34px) 24px;
+    border-radius: 25px 25px 0 0;
+    background: linear-gradient(var(--join-surface) 15px, transparent 46px);
+  }
+  .registration-fields { margin-top: 24px }
+}
+@media (max-width: 350px) {
+  .registration-welcome { height: 192px; padding: 21px 22px }
+  .registration-mascot-scene { padding-inline: 17px }
+  .registration-mascot-scene::before { width: 155px; bottom: -25px }
+  .registration-speech { margin-top: 32px; padding-inline: 9px; font-size: 14px }
+  .registration-account { padding-top: 25px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-background-motion="on"]:not([data-perf="on"],[data-elder="on"]) .registration-card { animation: appPatternRise 60s linear infinite }
+}
+@media (prefers-reduced-motion: reduce) {
+  .registration-root *, .registration-root *::before, .registration-root *::after { transition: none }
+}
+.registration-root::backdrop { background: var(--join-paper) }
+.registration-root input { background: var(--join-field,#fffdf8) }
+.registration-root [aria-busy="true"] button:disabled { opacity:.66; cursor:wait }
+.registration-status { margin:12px 0 0; font-size:13px; line-height:1.5 }
+.registration-status:not([data-error]) { color:var(--join-muted) }
+.registration-verification-actions { display:grid; justify-items:center; gap:5px }
+html[data-elder="on"] .registration-card { background-image:none }
+html[data-mode="dark"] .registration-root {
+  color-scheme:dark;
+  --join-paper:#1b1a18;
+  --join-surface:#242220;
+  --join-field:#2b2925;
+  --join-ink:#efe9de;
+  --join-muted:#c7c0b6;
+  --join-line:#59524a;
+  --join-brand:#2f6e52;
+  --join-deep:#a4d6b9;
+  --join-mint:#34483e;
+  --join-error:#ffada2;
+  --join-pattern:url("app-pattern-dark.png");
+}
+html[data-mode="dark"] .registration-root[open] {
+  background:radial-gradient(ellipse at 18% 2%, #312e28, transparent 57%),var(--join-paper);
+}
+html[data-mode="dark"] .registration-card { border-color:#423d36 }
+html[data-mode="dark"] .registration-brand { color:#285742 }
+html[data-mode="dark"] .registration-speech { color:#245740 }
+html[data-mode="dark"] .registration-primary:hover { background:#245740 }
+html[data-mode="dark"] .registration-result-address { color:#245740 }

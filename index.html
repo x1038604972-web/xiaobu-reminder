@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>小步 · 说出来，就有人替你记住</title>
-<link rel="manifest" href="manifest.webmanifest?v=xb84">
-<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb84" media="(prefers-reduced-motion:no-preference)">
+<link rel="manifest" href="manifest.webmanifest?v=xb85">
+<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb85" media="(prefers-reduced-motion:no-preference)">
 <!-- 【Step1-B】supabase-js 2.45.4 自托管（MIT，见 vendor/LICENSE-supabase-js.txt），不再依赖 CDN -->
 <script defer src="vendor/supabase-js-2.45.4.min.js" onload="window.__sbSdkOk=1" onerror="window.__sbSdkFailed=1"></script>
 <link rel="icon" type="image/png" href="xiaobu-penguin-icon-192.png">
@@ -4124,13 +4124,15 @@ html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
 html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
 html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
-<link rel="stylesheet" href="profile-nav.css?v=xb84">
-<link rel="stylesheet" href="reminder-penguin.css?v=xb84">
-<script src="interface-language.js?v=xb84" defer></script>
-<script src="boot-walk.js?v=xb84" defer></script>
-<script src="reminder-penguin.js?v=xb84" defer></script>
-<link rel="stylesheet" href="penguin-onboarding.css?v=xb84">
-<script src="penguin-onboarding.js?v=xb84" defer></script>
+<link rel="stylesheet" href="profile-nav.css?v=xb85">
+<link rel="stylesheet" href="reminder-penguin.css?v=xb85">
+<script src="interface-language.js?v=xb85" defer></script>
+<script src="boot-walk.js?v=xb85" defer></script>
+<script src="reminder-penguin.js?v=xb85" defer></script>
+<link rel="stylesheet" href="penguin-onboarding.css?v=xb85">
+<script src="penguin-onboarding.js?v=xb85" defer></script>
+<link rel="stylesheet" href="registration.css?v=xb85">
+<script src="registration.js?v=xb85" defer></script>
 </head>
 <body>
 <div class="phone">
@@ -4181,7 +4183,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
     <div class="boot-stack">
       <div class="boot-mark">
         <img class="boot-mark__glyph" src="xiaobu-penguin.png" alt="">
-        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb84" aria-hidden="true" hidden></canvas>
+        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb85" aria-hidden="true" hidden></canvas>
       </div>
       <div class="boot-word">小步</div>
       <div class="boot-slogan">说出来，就有人替你记住</div>
@@ -4441,7 +4443,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261204-xb84</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261204-xb85</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4916,7 +4918,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb84"></script>
+<script src="family-groups.js?v=xb85"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -7852,9 +7854,8 @@ async function connectSbClient(){
   try{if(sbSdkMissing())await retrySbSdk();loadSbConfig()}catch(e){}
   return sb;
 }
-async function readyEmailClient(){
+async function readyEmailClient(error=$('emailErr')){
   if(sb)return true;
-  const error=$('emailErr');
   error.textContent='正在连接账号服务…';
   if(await connectSbClient())return true;
   error.textContent=isWeChatUA()
@@ -8028,6 +8029,10 @@ function emailFormatError(e){
 let resetMode='recovery';        /* recovery=邮件链接进入 | change=已登录修改 */
 function openResetSheet(mode){
   resetMode=mode||'recovery';
+  if(resetMode==='recovery'){
+    window.xiaobuRegistration?.close();
+    $('welcome').classList.remove('on');
+  }
   $('resetTitle').textContent=resetMode==='change'?'修改密码':'设置新密码';
   $('resetNote').textContent=resetMode==='change'
     ? '改完立即生效，下次用新密码登录。密码只发给 Supabase，不会存在本机。'
@@ -8080,6 +8085,11 @@ function openEmail(mode){
   });
 }
 function closeEmail(){familyLoginIntent=false;$('emailMask').classList.remove('on');$('emailSheet').classList.remove('on')}
+function requestEmailAuth(mode,email,password){
+  return mode==='register'?sb.auth.signUp({email,password,options:{
+    emailRedirectTo:sbRedirectUrl(),data:{xiaobu_onboarding:'pending'}
+  }}):sb.auth.signInWithPassword({email,password});
+}
 async function submitEmail(){
   const button=$('emailSubmit');
   if(button.disabled)return;
@@ -8129,13 +8139,7 @@ async function submitEmail(){
     if(resumeFamily)openFamilyDialog();
   };
   const fail=(e)=>{if(btn)btn.disabled=false;$('emailErr').textContent=sbErrText(e)};
-  if(emailMode==='register'){
-    sb.auth.signUp({email:email,password:pass,options:{
-      emailRedirectTo:sbRedirectUrl(),data:{xiaobu_onboarding:'pending'}
-    }}).then(done).catch(fail);
-  }else{
-    sb.auth.signInWithPassword({email:email,password:pass}).then(done).catch(fail);
-  }
+  requestEmailAuth(emailMode,email,pass).then(done).catch(fail);
 }
 function showWelcome(){
   let welcomed=false;try{welcomed=localStorage.getItem(WELCOME_KEY)==='1'}catch(e){}
@@ -8143,6 +8147,7 @@ function showWelcome(){
 }
 function finishWelcome(){
   $('welcome').classList.remove('on');
+  window.xiaobuRegistration?.close();
   try{localStorage.setItem(WELCOME_KEY,'1')}catch(e){}
   scheduleGuide(false);
 }
@@ -9926,7 +9931,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if(!window.xiaobuTourPractice&&'serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261204-xb84').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261204-xb85').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -13956,5 +13961,57 @@ window.XiaoBu._p1 = {
 })();
 /* ==== XIAOBU JS END ==== */
 </script>
+<dialog class="registration-root" id="registrationWelcome" aria-labelledby="join-page-title">
+<section class="registration-card">
+  <aside class="registration-welcome" aria-label="小步">
+    <div class="registration-brand" aria-hidden="true">小步</div>
+    <div class="registration-mascot-scene">
+      <p class="registration-speech"><span class="registration-speech-greeting">咕咕嘎嘎，</span>说出来，我替你记住。</p>
+      <img width="384" height="384" src="xiaobu-penguin.png" alt="">
+    </div>
+  </aside>
+  <section class="registration-account" aria-labelledby="join-page-title">
+    <div class="registration-account-content">
+      <div id="join-account-entry">
+        <h1 id="join-page-title" tabindex="-1" autofocus>创建账号</h1>
+        <p class="registration-intro" id="join-page-intro">用邮箱注册，完成邮箱验证后就能登录。</p>
+        <form id="join-account-form" novalidate>
+          <div class="registration-fields">
+            <div class="registration-field">
+              <label for="join-email">邮箱</label>
+              <input id="join-email" type="email" name="email" placeholder="例如 name@example.com" autocomplete="email" required aria-describedby="join-email-error">
+              <p id="join-email-error" class="registration-field-error" aria-live="polite" hidden></p>
+            </div>
+            <div class="registration-field">
+              <label for="join-password">密码</label>
+              <div class="registration-password-control">
+                <input id="join-password" type="password" name="password" placeholder="至少 6 位" autocomplete="new-password" minlength="6" maxlength="64" required aria-describedby="join-password-error">
+                <button id="join-password-toggle" class="registration-password-toggle" type="button" aria-controls="join-password" aria-label="显示密码">显示</button>
+              </div>
+              <p id="join-password-error" class="registration-field-error" aria-live="polite" hidden></p>
+            </div>
+          </div>
+          <p id="join-auth-status" class="registration-field-error registration-status" role="status" hidden></p>
+          <button class="registration-primary" id="join-submit" type="submit">注册</button>
+        </form>
+        <div class="registration-alternatives">
+          <p><span id="join-mode-hint">已有账号？</span><button id="join-change-mode" class="registration-text-action" type="button">登录</button></p>
+          <button id="join-forgot" class="registration-text-action" type="button" hidden>忘记密码？</button>
+          <button id="join-guest" class="registration-text-action registration-guest" type="button">先体验小步</button>
+        </div>
+      </div>
+      <section class="registration-result" id="join-result" aria-labelledby="join-result-title" hidden>
+        <h2 id="join-result-title" tabindex="-1"></h2>
+        <p id="join-result-copy" class="registration-result-copy"></p>
+        <div class="registration-result-address" id="join-result-address" hidden></div>
+        <div class="registration-verification-actions">
+          <button class="registration-primary" id="join-result-login" type="button">返回登录</button>
+          <button class="registration-text-action" id="join-result-back" type="button">修改邮箱</button>
+        </div>
+      </section>
+    </div>
+  </section>
+</section>
+</dialog>
 </body>
 </html>

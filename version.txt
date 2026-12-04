@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb84
-cache   : xiaobu-20261204-xb84
+version : xb85
+cache   : xiaobu-20261204-xb85
 built   : 2026-12-04
-note    : 注册后企鹅开场、五步隔离导览与小步对白手写字体
+note    : 全新企鹅注册页及首页同款动态背景
