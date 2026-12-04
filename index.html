@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>小步 · 说出来，就有人替你记住</title>
-<link rel="manifest" href="manifest.webmanifest?v=xb83">
-<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb83" media="(prefers-reduced-motion:no-preference)">
+<link rel="manifest" href="manifest.webmanifest?v=xb84">
+<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb84" media="(prefers-reduced-motion:no-preference)">
 <!-- 【Step1-B】supabase-js 2.45.4 自托管（MIT，见 vendor/LICENSE-supabase-js.txt），不再依赖 CDN -->
 <script defer src="vendor/supabase-js-2.45.4.min.js" onload="window.__sbSdkOk=1" onerror="window.__sbSdkFailed=1"></script>
 <link rel="icon" type="image/png" href="xiaobu-penguin-icon-192.png">
@@ -4124,11 +4124,13 @@ html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
 html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
 html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
-<link rel="stylesheet" href="profile-nav.css?v=xb83">
-<link rel="stylesheet" href="reminder-penguin.css?v=xb83">
-<script src="interface-language.js?v=xb83" defer></script>
-<script src="boot-walk.js?v=xb83" defer></script>
-<script src="reminder-penguin.js?v=xb83" defer></script>
+<link rel="stylesheet" href="profile-nav.css?v=xb84">
+<link rel="stylesheet" href="reminder-penguin.css?v=xb84">
+<script src="interface-language.js?v=xb84" defer></script>
+<script src="boot-walk.js?v=xb84" defer></script>
+<script src="reminder-penguin.js?v=xb84" defer></script>
+<link rel="stylesheet" href="penguin-onboarding.css?v=xb84">
+<script src="penguin-onboarding.js?v=xb84" defer></script>
 </head>
 <body>
 <div class="phone">
@@ -4179,7 +4181,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
     <div class="boot-stack">
       <div class="boot-mark">
         <img class="boot-mark__glyph" src="xiaobu-penguin.png" alt="">
-        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb83" aria-hidden="true" hidden></canvas>
+        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb84" aria-hidden="true" hidden></canvas>
       </div>
       <div class="boot-word">小步</div>
       <div class="boot-slogan">说出来，就有人替你记住</div>
@@ -4439,7 +4441,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261203-xb83</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261204-xb84</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4616,7 +4618,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
   <div class="reminder-banner penguin-reminder penguin-banner" id="lightReminder" hidden>
     <div class="penguin-speech">
       <div class="penguin-speaker" aria-hidden="true"></div>
-      <div class="reminder-banner-info penguin-bubble" role="status"><small class="penguin-label">轻提醒</small><span class="penguin-catchphrase" lang="zh-CN">咕咕嘎嘎，</span><strong id="lightReminderTitle"></strong></div>
+      <div class="reminder-banner-info penguin-bubble" role="status"><small class="penguin-label">轻提醒</small><span class="penguin-catchphrase" data-reminder-dialogue lang="zh-CN">咕咕嘎嘎，</span><strong id="lightReminderTitle"></strong></div>
     </div>
     <button class="reminder-banner-action" id="lightReminderOpen" type="button">查看</button>
     <button class="reminder-dismiss" id="lightReminderClose" type="button" aria-label="关闭轻提醒">×</button>
@@ -4734,8 +4736,8 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
     <div class="penguin-speech">
       <div class="penguin-speaker" aria-hidden="true"></div>
       <div class="penguin-bubble">
-        <p class="penguin-catchphrase" lang="zh-CN">咕咕嘎嘎，</p>
-        <h2 id="familyNoticeTitle">家人给你添加了提醒</h2>
+        <p class="penguin-catchphrase" data-reminder-dialogue lang="zh-CN">咕咕嘎嘎，</p>
+        <h2 id="familyNoticeTitle" data-reminder-dialogue>家人给你添加了提醒</h2>
         <ul class="family-notices" id="familyNoticeList"></ul>
       </div>
     </div>
@@ -4773,7 +4775,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
           <div class="modal-lv" id="modalLv">轻提醒</div>
           <button type="button" id="reminderDismiss" class="reminder-dismiss" aria-label="关闭提示，保留后续提醒" hidden>×</button>
         </div>
-        <p class="penguin-catchphrase" lang="zh-CN">咕咕嘎嘎，</p>
+        <p class="penguin-catchphrase" data-reminder-dialogue lang="zh-CN">咕咕嘎嘎，</p>
         <h3 id="modalTitle"></h3>
         <div class="modal-time"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="modalTime"></span></div>
         <div class="modal-note" id="modalNote" style="display:none"></div>
@@ -4795,8 +4797,8 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
       <div class="penguin-speaker" aria-hidden="true"></div>
       <div class="penguin-bubble">
         <div class="modal-top"><div class="modal-lv">过时间了</div></div>
-        <p class="penguin-catchphrase" lang="zh-CN">咕咕嘎嘎，</p>
-        <h3 id="sumTitle"></h3>
+        <p class="penguin-catchphrase" data-reminder-dialogue lang="zh-CN">咕咕嘎嘎，</p>
+        <h3 id="sumTitle" data-reminder-dialogue></h3>
         <div class="sum-list" id="sumList"></div>
       </div>
     </div>
@@ -4890,7 +4892,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
     <div class="wave" id="voiceWave"></div>
     <div class="voice-text placeholder" id="voiceText">点击麦克风开始说话</div>
     <div class="voice-parsed" id="voiceParsed" style="display:none"></div>
-    <div class="voice-hint" id="voiceHint">说完整一句也没关系，例如「呃明天下午三点得去学校交个课程设计的文档给张老师，你提醒我一下」<br>我会挑出真正要做的那件事，说完点「记下」</div>
+    <div class="voice-hint" id="voiceHint">说完整一句也没关系，例如「呃明天下午三点得去学校交个课程设计的文档给张老师，你提醒我一下」<br><span data-voice-dialogue>我会挑出真正要做的那件事，说完点「记下」</span></div>
     <button class="voice-type" id="voiceType">识别不好用？改用打字</button>
     <div class="voice-actions"><button class="voice-cancel" id="voiceCancel">取消</button><button class="voice-go" id="voiceGo" disabled>记下</button></div>
   </div>
@@ -4914,7 +4916,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb83"></script>
+<script src="family-groups.js?v=xb84"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -6377,7 +6379,7 @@ function renderReminderPreview(level){
   if(reminderPreviewMode==='system'){renderSystemPreview(level);return}
   $('reminderPreviewHint').textContent=rule.preview;
   const portrait='<div class="penguin-speaker" aria-hidden="true"></div>';
-  const catchphrase='<span class="penguin-catchphrase" lang="zh-CN">咕咕嘎嘎，</span>';
+  const catchphrase='<span class="penguin-catchphrase" data-reminder-dialogue lang="zh-CN">咕咕嘎嘎，</span>';
   if(level===1){
     sample.innerHTML='<div class="reminder-banner penguin-reminder penguin-banner"><div class="penguin-speech">'+portrait+
       '<div class="reminder-banner-info penguin-bubble"><small class="penguin-label">轻提醒</small>'+
@@ -7145,6 +7147,7 @@ async function submitAuth(){
       currentUser=u;try{localStorage.setItem(CUR_KEY,u)}catch(e){}
       saveCurrent();
       closeAuth();finishWelcome();render();renderAccount();
+      window.xiaobuOnboarding?.offer(u);
       toast('已注册并登录 · '+u+'（本地账号，不是安全认证）');
     }catch(e){$('authErr').textContent='注册失败：'+(e&&e.message?e.message:'未知错误')}
     if(btn)btn.disabled=false;
@@ -7915,8 +7918,10 @@ function loadSbConfig(){
     sb.auth.onAuthStateChange((event,session)=>{
       if(event==='PASSWORD_RECOVERY'){openResetSheet('recovery');return}
       if(session&&session.user){
+        const onboardingOnly=event==='USER_UPDATED'&&sbUser?.user_metadata?.xiaobu_onboarding==='pending'&&
+          session.user.user_metadata?.xiaobu_onboarding==='done';
         applySbUser(session.user);
-        if(event==='USER_UPDATED')try{toast('账号信息已更新','success')}catch(e){}
+        if(event==='USER_UPDATED'&&!onboardingOnly)try{toast('账号信息已更新','success')}catch(e){}
       }else if(event==='SIGNED_OUT'){sbUser=null;renderAccount()}
     });
   }catch(e){sb=null;sbLoadState='bad-config'}
@@ -7943,7 +7948,19 @@ function applySbUser(u){
   if(currentUser!==key)switchUser(key);
   else{render();renderAccount()}
   finishWelcome();
+  offerCloudOnboarding();
   setTimeout(syncFamilyInbox,0);
+}
+function offerCloudOnboarding(){
+  const user=sbUser;
+  const client=sb;
+  if(!client || !user || !(user.email_confirmed_at||user.confirmed_at) ||
+      user.user_metadata?.xiaobu_onboarding!=='pending' || currentUser!=='cloud:'+user.id) return;
+  window.xiaobuOnboarding?.offer(currentUser,()=>{
+    if(sb===client && sbUser?.id===user.id) {
+      client.auth.updateUser({data:{xiaobu_onboarding:'done'}}).catch(()=>{});
+    }
+  });
 }
 /* 【Step1-C】迁移接口边界：本步骤只留空壳，不实现任何搬运。
    Step 3 实现时必须满足：用户显式点击 → 幂等写入 → 回读校验 → 失败不删本地。 */
@@ -8113,7 +8130,9 @@ async function submitEmail(){
   };
   const fail=(e)=>{if(btn)btn.disabled=false;$('emailErr').textContent=sbErrText(e)};
   if(emailMode==='register'){
-    sb.auth.signUp({email:email,password:pass,options:{emailRedirectTo:sbRedirectUrl()}}).then(done).catch(fail);
+    sb.auth.signUp({email:email,password:pass,options:{
+      emailRedirectTo:sbRedirectUrl(),data:{xiaobu_onboarding:'pending'}
+    }}).then(done).catch(fail);
   }else{
     sb.auth.signInWithPassword({email:email,password:pass}).then(done).catch(fail);
   }
@@ -8179,8 +8198,9 @@ function guideSeen(){
   try{return ['2','3'].includes(localStorage.getItem(GUIDE_KEY))}catch(e){return false}
 }
 function guideStepsSync(){
-  $('guideCount').textContent=GUIDE_STEPS.length;
-  $('guideCardDesc').textContent=GUIDE_STEPS.length+' 步动态演示，随时可以重看';
+  const steps=window.xiaobuOnboarding?5:GUIDE_STEPS.length;
+  $('guideCount').textContent=steps;
+  $('guideCardDesc').textContent=steps+' 步动态演示，随时可以重看';
 }
 function demoPaintPractice(){
   $('demoPractice').innerHTML=GUIDE_STEPS[demoStep].practice(guidePractice);
@@ -8263,7 +8283,7 @@ function endGuide(){
 function scheduleGuide(force){
   guideStepsSync();
   clearTimeout(guideCheckTimer);
-  if(!force&&guideSeen())return;
+  if(!force)return;
   let checks=0;
   function check(){
     if(guideActive)return;
@@ -8457,10 +8477,14 @@ let voiceLocalOk=false;   // 支持端上离线识别（Chrome 138+）时为 tru
 })();
 
 function voicePanelOpen(){const p=$('voicePanel');return !!(p&&p.classList.contains('on'))}
-function voiceSay(state,hint){
+function voiceSay(state,hint,spoken=false){
   const s=$('voiceState'),h=$('voiceHint');
   if(s&&state)s.textContent=state;
-  if(h&&hint!==undefined)h.innerHTML=hint;
+  if(!h||hint===undefined)return;
+  window.xiaobuSpeech?.stop(h);
+  h.toggleAttribute('data-voice-dialogue',spoken);
+  if(spoken&&window.xiaobuSpeech)window.xiaobuSpeech.type(h,hint);
+  else h.innerHTML=hint;
 }
 function voiceIdleUI(){
   const p=$('voicePanel'),m=$('voiceMic');
@@ -8712,13 +8736,13 @@ function openVoice(){
     return;                       // 微信里绝不落到 Web Speech
   }
   if(preferRecVoice()){
-    voiceSay('点麦克风开始录音','点一下开始，说完再点一次，我转成文字。');
+    voiceSay('点麦克风开始录音','点一下开始，说完再点一次，我转成文字。',true);
     $('voiceMic').style.opacity='1';
     return;
   }
   if(!SpeechRec){
     if(window.XBVoice&&XBVoice.canUse()){
-      voiceSay('点麦克风开始录音','微信里用系统录音，说完再点一次，我把它转成文字。');
+      voiceSay('点麦克风开始录音','微信里用系统录音，说完再点一次，我把它转成文字。',true);
       $('voiceMic').style.opacity='1';
       return;
     }
@@ -8735,6 +8759,7 @@ function openVoice(){
 }
 
 function closeVoice(){
+  window.xiaobuSpeech?.stop($('voiceHint'));
   window.XBVoice?.cancel();
   stopVoice(false);
   $('voicePanel').classList.remove('on');
@@ -9855,7 +9880,7 @@ $('authSwitch').onclick=()=>openAuth(authMode==='register'?'login':'register');
 $('authUser').onkeydown=$('authPass').onkeydown=e=>{if(e.key==='Enter')submitAuth()};
 $('guideCard').onclick=()=>startGuide(true);
 $('guideEntry').onclick=()=>startGuide(true);
-function syncGuideEntry(){const el=$('guideEntry');if(!el)return;el.style.display=guideSeen()?'none':''}
+function syncGuideEntry(){const el=$('guideEntry');if(!el)return;el.style.display=window.xiaobuOnboarding||guideSeen()?'none':''}
 syncGuideEntry();
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(modalId){e.preventDefault();closeModal();return}if(guideActive){e.preventDefault();endGuide();return}closeModal();closeSummary();closeSheet();closeAuth();closeVoice();closeEmail();closeCfg();closeLate()}});
 
@@ -9899,9 +9924,9 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
   try{if(/type=recovery|type%3Drecovery/.test(location.hash+location.search))setTimeout(function(){openResetSheet('recovery')},600)}catch(e){}
 });
 try{
-  if('serviceWorker' in navigator&&location.protocol!=='file:'){
+  if(!window.xiaobuTourPractice&&'serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261203-xb83').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261204-xb84').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -11008,11 +11033,15 @@ try{
   }
 
   /* ── 渲染 ─────────────────────────────────────────────── */
-  function render() {
+  function render(spoken = []) {
     var body = X$('xbBody'); if (!body) return;
-    var html = '';
-    S.msgs.forEach(function (m) { if(!m.familyPrivate||m.familyOwner===currentUser)html += msgHTML(m); });
-    body.innerHTML = html;
+    const messages=S.msgs.filter(m=>!m.familyPrivate||m.familyOwner===currentUser);
+    body.innerHTML=messages.map(msgHTML).join('');
+    messages.forEach((message,index)=>{
+      if(!spoken.includes(message)) return;
+      const line=body.children[index].querySelector('.xb-spoken,.xb-hero-tip');
+      if(line) window.xiaobuSpeech?.type(line,line.textContent);
+    });
     renderChips();
     // 等 chips 布局完成后再贴底，避免长消息被快捷短语挡住
     requestAnimationFrame(function () {
@@ -11036,7 +11065,7 @@ try{
         '</div>';
     }
     if (m.r === 'u') return '<div class="xb-row me"><div class="xb-bb">' + esc(m.t) + '</div></div>';
-    var inner = esc(m.t).replace(/\n/g, '<br>');
+    var inner = '<span class="xb-spoken">' + esc(m.t) + '</span>';
     if (m.card) inner += cardHTML(m.card);
     return '<div class="xb-row"><div class="xb-mini"><span class="xb-face"><img src="xiaobu-penguin.png" alt=""></span></div><div class="xb-bb">' + inner + '</div></div>';
   }
@@ -11080,10 +11109,11 @@ try{
   }
 
   function push(role, text, card, familyPrivate=false) {
-    S.msgs.push({ r: role, t: text, card: card || null, ...(familyPrivate?{familyPrivate:true,familyOwner:currentUser}:{}) });
+    const message={ r: role, t: text, card: card || null, ...(familyPrivate?{familyPrivate:true,familyOwner:currentUser}:{}) };
+    S.msgs.push(message);
     if (S.msgs.length > MAXMSG) S.msgs = S.msgs.slice(-MAXMSG);
     saveState();
-    render();
+    render(role==='b' && S.open ? [message] : []);
   }
   function me(text,familyPrivate) { push('u', text,null,familyPrivate); }
   function sayFamily(text,card,chips){return say(text,card,chips,true)}
@@ -11103,19 +11133,23 @@ try{
   }
 
   var GREET = '我是小步。\n记事情、改时间、查今天，直接说就行——\n我不是只回话，我会真的动手改。';
+  let pendingGreeting;
   function greet(force) {
     if (!force && S.msgs.length) { render(); return; }
     S.msgs = [{ r: 'b', hero: true, t: '', card: null }];
+    pendingGreeting=undefined;
     if (S.freshDay) {
       S.freshDay = false;
-      S.msgs.push({r:'b',t:chatText(
+      const greeting={r:'b',t:chatText(
         '新的一天，昨天的对话我先收起来了。\n今天想记点什么？',
         'A new day! What would you like to remember today?',
         '新しい一日だね。今日は何を覚えておこうか？',
         'Новый день! О чём тебе сегодня напомнить?'
-      ),card:null});
+      ),card:null};
+      S.msgs.push(greeting);
+      if(!S.open) pendingGreeting=greeting;
     }
-    saveState(); render();
+    saveState(); render(S.open ? S.msgs : []);
     setChips(['明天 9 点提醒我交作业', '我今天还有几件事', '把喝牛奶推迟到明早 8 点', '开启适老化模式']);
   }
 
@@ -11126,7 +11160,9 @@ try{
     X$('xb').classList.add('on');
     S.open = true;
     try { aiRestoreCtx(); } catch (e) {}
-  if (!S.msgs.length) greet(true); else render();
+    if (!S.msgs.length) greet(true);
+    else render(S.msgs.filter(message=>message.hero||message===pendingGreeting));
+    pendingGreeting=undefined;
     updateSub();
     setTimeout(function () { if(S.open) X$('xbText').focus({preventScroll:true}); }, 320);
   }
@@ -13115,8 +13151,8 @@ function aiStreamPush(st, txt) {
   if (!st.body) return;
   var rows = st.body.querySelectorAll('.xb-row');
   var last = rows[rows.length - 1];
-  var bb = last && last.querySelector('.xb-bb');
-  if (bb) bb.innerHTML = esc(txt).replace(/\n/g, '<br>');
+  var line = last && last.querySelector('.xb-spoken');
+  if (line) line.textContent = txt;
   st.body.scrollTop = st.body.scrollHeight;
 }
 function aiStreamDrop(st) {

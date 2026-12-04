@@ -1,6 +1,62 @@
 (() => {
   const active = new WeakMap();
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const speechAnimations = new WeakMap();
+  const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter() : null;
+
+  function typeSpeech(line, text, { delay=42, onComplete } = {}) {
+    speechAnimations.get(line)?.stop();
+    const letters = segmenter ? Array.from(segmenter.segment(text), part=>part.segment) : Array.from(text);
+    if (reducedMotion.matches || document.hidden || letters.length < 2) {
+      line.textContent=text;
+      onComplete?.();
+      return null;
+    }
+
+    const visible = document.createTextNode(letters[0]);
+    const pending = document.createElement('span');
+    pending.className='xiaobu-speech-unspoken';
+    pending.setAttribute('aria-hidden','true');
+    pending.textContent=letters.slice(1).join('');
+    line.replaceChildren(visible,pending);
+    line.setAttribute('aria-busy','true');
+    const started=performance.now();
+    const interval=Math.min(delay,2600/(letters.length-1));
+    let shown=1;
+    let frame;
+
+    function settle(complete) {
+      if(speechAnimations.get(line)!==animation) return;
+      cancelAnimationFrame(frame);
+      speechAnimations.delete(line);
+      line.removeAttribute('aria-busy');
+      if(visible.parentNode!==line) return;
+      line.textContent=text;
+      if(complete) onComplete?.();
+    }
+    function tick(now) {
+      if(!line.isConnected || visible.parentNode!==line) {
+        settle(false);
+        return;
+      }
+      const count=Math.min(letters.length,Math.max(1,1+Math.floor((now-started)/interval)));
+      if(reducedMotion.matches || count===letters.length) {
+        settle(true);
+        return;
+      }
+      if(count!==shown) {
+        visible.data=letters.slice(0,count).join('');
+        pending.textContent=letters.slice(count).join('');
+        shown=count;
+      }
+      frame=requestAnimationFrame(tick);
+    }
+    const animation={ stop:()=>settle(false) };
+    speechAnimations.set(line,animation);
+    frame=requestAnimationFrame(tick);
+    return ()=>settle(true);
+  }
+
   const headMask = new Path2D('M101 27H299V204H121C125 184 133 158 136 140C137 123 129 107 128 97L101 87Z');
   const ink = '#120d0a';
   const gold = '#eea309';
@@ -69,6 +125,16 @@
     ctx.restore();
   }
 
+  function drawFullBody(ctx, image, amount) {
+    ctx.clearRect(0, 0, 200, 200);
+    ctx.save();
+    ctx.translate(200, 0);
+    ctx.scale(-200 / image.width, 200 / image.height);
+    ctx.drawImage(image, 0, 0);
+    drawBill(ctx, amount);
+    ctx.restore();
+  }
+
   function stop(root) {
     if (!root) return;
     const scene = active.get(root);
@@ -78,12 +144,14 @@
       active.delete(root);
     }
     root.classList.remove('penguin-speaking');
+    root.querySelectorAll('[data-reminder-dialogue]').forEach(line=>speechAnimations.get(line)?.stop());
   }
 
   async function play(root) {
     if (!root) return;
     stop(root);
-    const portrait = root.querySelector('.penguin-speaker');
+    root.querySelectorAll('[data-reminder-dialogue]').forEach(line=>typeSpeech(line,line.textContent,{delay:52}));
+    const portrait = root.querySelector('.penguin-speaker, [data-penguin-full-body]');
     if (!portrait) return;
     const scene = {frame: 0};
     active.set(root, scene);
@@ -105,7 +173,8 @@
       stop(root);
       return;
     }
-    scene.draw = amount => draw(ctx, image, amount);
+    const render = portrait.hasAttribute('data-penguin-full-body') ? drawFullBody : draw;
+    scene.draw = amount => render(ctx, image, amount);
     scene.draw(0);
     portrait.classList.add('penguin-portrait-ready');
     if (reducedMotion.matches || document.hidden) {
@@ -135,4 +204,5 @@
   }
 
   window.xiaobuPenguinReminder = {play, stop};
+  window.xiaobuSpeech = { type:typeSpeech, stop:line=>speechAnimations.get(line)?.stop() };
 })();

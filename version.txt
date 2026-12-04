@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb83
-cache   : xiaobu-20261203-xb83
-built   : 2026-12-03
-note    : 五种企鹅气泡提醒及「咕咕嘎嘎」口癖
+version : xb84
+cache   : xiaobu-20261204-xb84
+built   : 2026-12-04
+note    : 注册后企鹅开场、五步隔离导览与小步对白手写字体
