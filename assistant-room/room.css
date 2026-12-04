@@ -112,6 +112,34 @@
   bottom:auto;
   transform:rotate(225deg);
 }
+.room-preview .room-bubble[data-kind="thought"] {
+  border-radius:26px;
+  background:#fff9f2;
+}
+.room-preview .room-bubble[data-kind="thought"]::before,
+.room-preview .room-bubble[data-kind="thought"]::after {
+  content:"";
+  position:absolute;
+  border:1px solid #906f51a0;
+  border-radius:50%;
+  background:#fff9f2;
+  pointer-events:none;
+}
+.room-preview .room-bubble[data-kind="thought"]::after {
+  left:calc(var(--room-tail-x,50%) - 8px);
+  bottom:-11px;
+  width:8px;
+  height:8px;
+  transform:none;
+}
+.room-preview .room-bubble[data-kind="thought"]::before {
+  left:calc(var(--room-tail-x,50%) + 1px);
+  bottom:-18px;
+  width:4px;
+  height:4px;
+}
+.room-preview .room-bubble[data-kind="thought"][data-above="false"]::after { top:-11px;bottom:auto }
+.room-preview .room-bubble[data-kind="thought"][data-above="false"]::before { top:-18px;bottom:auto }
 .room-preview .room-spoken {
   max-height:min(160px,30vh);
   margin:0;

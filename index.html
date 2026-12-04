@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>小步 · 说出来，就有人替你记住</title>
-<link rel="manifest" href="manifest.webmanifest?v=xb88">
-<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb88" media="(prefers-reduced-motion:no-preference)">
+<link rel="manifest" href="manifest.webmanifest?v=xb89">
+<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb89" media="(prefers-reduced-motion:no-preference)">
 <!-- 【Step1-B】supabase-js 2.45.4 自托管（MIT，见 vendor/LICENSE-supabase-js.txt），不再依赖 CDN -->
 <script defer src="vendor/supabase-js-2.45.4.min.js" onload="window.__sbSdkOk=1" onerror="window.__sbSdkFailed=1"></script>
 <link rel="icon" type="image/png" href="xiaobu-penguin-icon-192.png">
@@ -4121,16 +4121,16 @@ html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
 html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
 html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
-<link rel="stylesheet" href="profile-nav.css?v=xb88">
-<link rel="stylesheet" href="reminder-penguin.css?v=xb88">
-<script src="interface-language.js?v=xb88" defer></script>
-<script src="boot-walk.js?v=xb88" defer></script>
-<script src="reminder-penguin.js?v=xb88" defer></script>
-<link rel="stylesheet" href="penguin-onboarding.css?v=xb88">
-<script src="penguin-onboarding.js?v=xb88" defer></script>
-<link rel="stylesheet" href="registration.css?v=xb88">
-<script src="registration.js?v=xb88" defer></script>
-<link rel="stylesheet" href="assistant-room/room.css?v=xb88">
+<link rel="stylesheet" href="profile-nav.css?v=xb89">
+<link rel="stylesheet" href="reminder-penguin.css?v=xb89">
+<script src="interface-language.js?v=xb89" defer></script>
+<script src="boot-walk.js?v=xb89" defer></script>
+<script src="reminder-penguin.js?v=xb89" defer></script>
+<link rel="stylesheet" href="penguin-onboarding.css?v=xb89">
+<script src="penguin-onboarding.js?v=xb89" defer></script>
+<link rel="stylesheet" href="registration.css?v=xb89">
+<script src="registration.js?v=xb89" defer></script>
+<link rel="stylesheet" href="assistant-room/room.css?v=xb89">
 </head>
 <body>
 <div class="phone">
@@ -4181,7 +4181,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
     <div class="boot-stack">
       <div class="boot-mark">
         <img class="boot-mark__glyph" src="xiaobu-penguin.png" alt="">
-        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb88" aria-hidden="true" hidden></canvas>
+        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb89" aria-hidden="true" hidden></canvas>
       </div>
       <div class="boot-word">小步</div>
       <div class="boot-slogan">说出来，就有人替你记住</div>
@@ -4430,7 +4430,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261204-xb88</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261204-xb89</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4906,7 +4906,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb88"></script>
+<script src="family-groups.js?v=xb89"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -9912,7 +9912,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if(!window.xiaobuTourPractice&&'serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261204-xb88').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261204-xb89').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -11051,7 +11051,7 @@ try{
         '</div>';
     }
     if (m.r === 'u') return '<div class="xb-row me"><div class="xb-bb">' + esc(m.t) + '</div></div>';
-    var inner = '<span class="xb-spoken">' + esc(m.t) + '</span>';
+    var inner = '<span class="xb-spoken">' + esc(m.spokenText ?? m.t) + '</span>';
     if (m.card) inner += cardHTML(m.card);
     return '<div class="xb-row"><div class="xb-mini"><span class="xb-face"><img src="xiaobu-penguin.png" alt=""></span></div><div class="xb-bb">' + inner + '</div></div>';
   }
@@ -11096,6 +11096,9 @@ try{
 
   function push(role, text, card, familyPrivate=false) {
     const message={ r: role, t: text, card: card || null, ...(familyPrivate?{familyPrivate:true,familyOwner:currentUser}:{}) };
+    if(role==='b'&&chatLocale()==='zh-CN'&&!window.xiaobuTourPractice){
+      message.spokenText=window.xiaobuSpeech?.format?.(text)??text;
+    }
     S.msgs.push(message);
     if (S.msgs.length > MAXMSG) S.msgs = S.msgs.slice(-MAXMSG);
     saveState();
@@ -11132,6 +11135,9 @@ try{
         '新しい一日だね。今日は何を覚えておこうか？',
         'Новый день! О чём тебе сегодня напомнить?'
       ),card:null};
+      if(chatLocale()==='zh-CN'&&!window.xiaobuTourPractice){
+        greeting.spokenText=window.xiaobuSpeech?.format?.(greeting.t)??greeting.t;
+      }
       S.msgs.push(greeting);
       if(!S.open) pendingGreeting=greeting;
     }
@@ -11154,7 +11160,7 @@ try{
     if(window.xiaobuTourPractice){
       setTimeout(function () { if(S.open) X$('xbText').focus({preventScroll:true}); }, 320);
     }else if(!X$('xb').dataset.roomMounted){
-      assistantRoomModule??=import('./assistant-room/room.js?v=xb88');
+      assistantRoomModule??=import('./assistant-room/room.js?v=xb89');
       assistantRoomModule.then(({mountAssistantRoom})=>{
         if(S.open)mountAssistantRoom(window.XiaoBu);
       }).catch(()=>{
@@ -13104,7 +13110,8 @@ function localChat(text, aiFailed, locale=chatLocale()) {
     var nm = (S.mem && S.mem.name) ? S.mem.name : '';
     var notes = (S.mem && S.mem.notes && S.mem.notes.length)
       ? S.mem.notes.slice(0, 8).join('；') : '（还没记下什么）';
-    return '你是「小步」，住在用户手机里的提醒伙伴，也乐意陪他聊两句。不要自称 AI 或助手，就叫小步。\n' +
+    return '你是「小步」，一只爱吃鱼的企鹅，住在用户手机里，也乐意陪他聊两句。不要自称 AI 或助手，就叫小步。\n' +
+      (locale==='zh-CN'?'说话带「咕咕嘎嘎」和变体是你的口癖。客户端会替对白加上口癖，reply 从对白正文开始。\n':'') +
       'Reply language for this turn: '+CHAT_LANGUAGES[locale]+' ('+locale+'). Write the whole user-facing reply in this language, even if history or examples use Chinese. Do not mix languages except for names and user-authored titles. Keep JSON keys, action types, action.when and action.day in the formats below. The Chinese date examples are machine input only.\n' +
       '现在 ' + s.now + '（星期' + s.weekday + '）。\n' +
       '用户名字：' + (nm || '（还不知道）') + '\n' +

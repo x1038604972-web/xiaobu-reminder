@@ -1,6 +1,26 @@
-import {createRoomMotion} from './motion.js?v=xb87';
+import {createRoomMotion} from './motion.js?v=xb89';
 
 const assetPath=new URL('./assets/',import.meta.url).pathname;
+const greetings={
+  reading:[
+    '人类你来啦，今天有什么事吗？',
+    '这本书真好看',
+    '这上面的鱼看上去好好吃',
+    '为什么我身为一只企鹅却在看书？',
+  ],
+  coffee:[
+    '这咖啡好苦……',
+    '这样看上去会不会很成熟？',
+    '还是牛奶好喝。',
+    '真悠闲呐。',
+  ],
+  sleep:[
+    '我是一只珍珠鸟……',
+    '这里好多鱼啊。',
+    '我睡觉不用盖被子，哈哈哈',
+    '不想起床……',
+  ],
+};
 const params=new URLSearchParams(location.search);
 if(location.hostname==='127.0.0.1'&&params.get('preview')==='room') {
   const startPreview=()=>{
@@ -33,7 +53,7 @@ export function mountAssistantRoom(assistant,{preview=false,fixed}={}){
   stage.className='room-stage';
   stage.innerHTML=`
     <div class="room-room-status" role="status">正在打开小步的房间…</div>
-    <aside class="room-bubble" aria-label="小步回复" hidden>
+    <aside class="room-bubble" aria-label="小步说话" hidden>
       <p class="room-spoken" aria-live="polite"></p>
       <div class="room-response-card" hidden></div>
       <div class="room-response-options" hidden></div>
@@ -82,9 +102,10 @@ export function mountAssistantRoom(assistant,{preview=false,fixed}={}){
     if(!point)return;
     const [x,y]=point;
     const maxTop=inputRow.offsetTop-bubble.offsetHeight-9;
-    const candidate=y-bubble.offsetHeight-12;
+    const gap=bubble.dataset.kind==='thought'?22:12;
+    const candidate=y-bubble.offsetHeight-gap;
     const above=candidate>=9;
-    const top=Math.max(9,Math.min(maxTop,above?candidate:y+12));
+    const top=Math.max(9,Math.min(maxTop,above?candidate:y+gap));
     const left=Math.max(9,Math.min(stage.clientWidth-bubble.offsetWidth-9,x-bubble.offsetWidth*.59));
     bubble.style.left=left+'px';
     bubble.style.top=top+'px';
@@ -99,14 +120,21 @@ export function mountAssistantRoom(assistant,{preview=false,fixed}={}){
     window.xiaobuSpeech?.stop(spoken);
   }
 
-  function showBubble(message,card){
+  function updateBubbleKind(){
+    const thinking=stage.dataset.activity==='sleep';
+    bubble.dataset.kind=thinking?'thought':'speech';
+    bubble.setAttribute('aria-label',thinking?'小步的心理活动':'小步说话');
+  }
+
+  function showBubble(text,card,{greeting=false}={}){
     clearTimeout(expiry);
-    const text=/^\s*咕/.test(message)?message:'咕咕嘎嘎，'+message;
     result.replaceChildren();
     if(card)result.append(card.cloneNode(true));
     result.hidden=!card;
-    choices.replaceChildren(...Array.from(originalChips.querySelectorAll('button[data-q]'),button=>button.cloneNode(true)));
+    const chips=greeting?[]:originalChips.querySelectorAll('button[data-q]');
+    choices.replaceChildren(...Array.from(chips,button=>button.cloneNode(true)));
     choices.hidden=!choices.childElementCount;
+    updateBubbleKind();
     bubble.hidden=false;
     if(window.xiaobuSpeech)window.xiaobuSpeech.type(spoken,text,{delay:36});
     else spoken.textContent=text;
@@ -158,6 +186,18 @@ export function mountAssistantRoom(assistant,{preview=false,fixed}={}){
     if(roomMode)roomCaption.textContent='小步的房间'+(notifiedActivity?' · '+notifiedActivity:'');
   }
 
+  function enterRoom(){
+    if(!motion){
+      loadRoom();
+      return;
+    }
+    motion.start();
+    if(!bubble.hidden||assistant._state.busy)return;
+    const lines=greetings[stage.dataset.activity];
+    const line=lines[Math.floor(Math.random()*lines.length)];
+    showBubble(window.xiaobuSpeech?.format?.(line)??line,null,{greeting:true});
+  }
+
   function setMode(next){
     roomMode=next;
     stage.hidden=!next;
@@ -169,10 +209,7 @@ export function mountAssistantRoom(assistant,{preview=false,fixed}={}){
       stage.append(inputRow);
       currentRow=original.lastElementChild;
       updateSubtitle();
-      if(opened){
-        if(motion)motion.start();
-        else loadRoom();
-      }
+      if(opened)enterRoom();
     }else{
       hideBubble();
       motion?.stop();
@@ -188,11 +225,7 @@ export function mountAssistantRoom(assistant,{preview=false,fixed}={}){
     opened=open;
     if(open){
       currentRow=original.lastElementChild;
-      if(roomMode){
-        updateSubtitle();
-        if(motion)motion.start();
-        else loadRoom();
-      }
+      if(roomMode)enterRoom();
     } else {
       hideBubble();
       motion?.stop();
@@ -214,12 +247,13 @@ export function mountAssistantRoom(assistant,{preview=false,fixed}={}){
       onActivity(label){
         notifiedActivity=label;
         updateSubtitle();
+        updateBubbleKind();
       }
     }).then(room=>{
       motion=room;
       loading.hidden=true;
       switchButton.disabled=false;
-      if(opened&&roomMode)motion.start();
+      if(opened&&roomMode)enterRoom();
     }).catch(error=>{
       stage.querySelector('.room-map')?.remove();
       loading.textContent='房间暂时打不开，点「对话记录」可继续聊天。';

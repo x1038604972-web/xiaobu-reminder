@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb88
-cache   : xiaobu-20261204-xb88
+version : xb89
+cache   : xiaobu-20261204-xb89
 built   : 2026-12-04
-note    : 移除任务完成提示弹窗
+note    : 小步口癖、进屋台词和睡觉心理活动

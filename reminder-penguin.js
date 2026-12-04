@@ -3,6 +3,38 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const speechAnimations = new WeakMap();
   const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter() : null;
+  const fullCatchphrase = '咕咕嘎嘎';
+  const shortCatchphrases = ['咕咕', '嘎嘎', '咕嘎', '咕', '嘎'];
+  const catchphraseStart = /^(?:(?:咕咕嘎嘎|咕咕|嘎嘎|咕嘎|咕|嘎)[，,、！!：:。？?]\s*)+/u;
+  const sentenceBreak = /((?:[。！？!?；;]+|…{2,})[」』”’）)]*[ \t]*(?:\r?\n[ \t]*)*|(?:\r?\n[ \t]*)+)/u;
+  const listItem = /^(?:[-*•‣·]\s*|\d+(?:[.)]\s+|、\s*))/u;
+
+  function formatSpeech(text) {
+    const original = String(text ?? '');
+    const body = original.trim().replace(catchphraseStart, '');
+    if (!body) return original;
+
+    const parts = body.split(sentenceBreak);
+    const sentences = parts.filter((part, index) => index % 2 === 0 && part.trim() && !listItem.test(part.trimStart()));
+    const long = body.replace(/\s/g, '').length >= 38 || sentences.length >= 3;
+    if (!long) {
+      const index = Math.floor(Math.random() * (shortCatchphrases.length + 1));
+      return `${shortCatchphrases[index] ?? fullCatchphrase}，${body}`;
+    }
+
+    if (sentences.length === 1) {
+      const pause = parts[0].match(/^([\s\S]{15,}?，[ \t]*)([\s\S]{7,})$/u);
+      if (pause) parts.splice(0, 1, pause[1], '', pause[2]);
+    }
+    let previous = fullCatchphrase;
+    return parts.map((part, index) => {
+      if (index === 0) return `${fullCatchphrase}，${part}`;
+      if (index % 2 || !part.trim() || listItem.test(part.trimStart())) return part;
+      const choices = shortCatchphrases.filter(word => word !== previous);
+      previous = choices[Math.floor(Math.random() * choices.length)];
+      return `${previous}，${part.replace(catchphraseStart, '')}`;
+    }).join('');
+  }
 
   function typeSpeech(line, text, { delay=42, onComplete } = {}) {
     speechAnimations.get(line)?.stop();
@@ -204,5 +236,5 @@
   }
 
   window.xiaobuPenguinReminder = {play, stop};
-  window.xiaobuSpeech = { type:typeSpeech, stop:line=>speechAnimations.get(line)?.stop() };
+  window.xiaobuSpeech = { type:typeSpeech, stop:line=>speechAnimations.get(line)?.stop(), format:formatSpeech };
 })();
