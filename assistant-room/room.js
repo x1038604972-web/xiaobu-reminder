@@ -1,4 +1,4 @@
-import {createRoomMotion} from './motion.js?v=xb89';
+import {createRoomMotion} from './motion.js?v=xb90';
 
 const assetPath=new URL('./assets/',import.meta.url).pathname;
 const greetings={
@@ -19,6 +19,26 @@ const greetings={
     '这里好多鱼啊。',
     '我睡觉不用盖被子，哈哈哈',
     '不想起床……',
+  ],
+};
+const koreanGreetings={
+  reading:[
+    '인간, 왔구나! 오늘 무슨 일이야?',
+    '이 책 정말 재밌다.',
+    '여기 나오는 물고기, 정말 맛있어 보여.',
+    '난 펭귄인데 왜 책을 읽고 있지?',
+  ],
+  coffee:[
+    '이 커피 너무 쓰다……',
+    '이러면 좀 어른스러워 보이려나?',
+    '역시 우유가 더 맛있어.',
+    '참 여유롭네.',
+  ],
+  sleep:[
+    '난 금화조야……',
+    '여기 물고기가 엄청 많아.',
+    '난 잘 때 이불도 안 덮어. 하하하!',
+    '일어나기 싫어……',
   ],
 };
 const params=new URLSearchParams(location.search);
@@ -54,7 +74,7 @@ export function mountAssistantRoom(assistant,{preview=false,fixed}={}){
   stage.innerHTML=`
     <div class="room-room-status" role="status">正在打开小步的房间…</div>
     <aside class="room-bubble" aria-label="小步说话" hidden>
-      <p class="room-spoken" aria-live="polite"></p>
+      <p class="room-spoken" aria-live="polite" data-locale-ignore></p>
       <div class="room-response-card" hidden></div>
       <div class="room-response-options" hidden></div>
     </aside>`;
@@ -63,6 +83,11 @@ export function mountAssistantRoom(assistant,{preview=false,fixed}={}){
   const spoken=stage.querySelector('.room-spoken');
   const result=stage.querySelector('.room-response-card');
   const choices=stage.querySelector('.room-response-options');
+  const hotspot=document.createElement('button');
+  hotspot.type='button';
+  hotspot.className='room-mascot';
+  hotspot.setAttribute('aria-label','点一下小步');
+  hotspot.hidden=true;
   const switchButton=document.createElement('button');
   switchButton.type='button';
   switchButton.className='room-switch';
@@ -95,6 +120,7 @@ export function mountAssistantRoom(assistant,{preview=false,fixed}={}){
   let opened=false;
   let roomMode=false;
   let notifiedActivity='';
+  const lastLineByActivity=new Map();
 
   function reposition(){
     if(bubble.hidden||!motion)return;
@@ -186,6 +212,19 @@ export function mountAssistantRoom(assistant,{preview=false,fixed}={}){
     if(roomMode)roomCaption.textContent='小步的房间'+(notifiedActivity?' · '+notifiedActivity:'');
   }
 
+  function sayPreset(randomStart=false){
+    const activity=stage.dataset.activity;
+    const korean=document.documentElement.lang==='ko';
+    const lines=(korean?koreanGreetings:greetings)[activity];
+    if(!lines)return;
+    const index=randomStart?Math.floor(Math.random()*lines.length):((lastLineByActivity.get(activity)??-1)+1)%lines.length;
+    lastLineByActivity.set(activity,index);
+    const line=lines[index];
+    showBubble(window.xiaobuSpeech?.format?.(line,korean?'ko':'zh-CN')??line,null,{greeting:true});
+  }
+
+  hotspot.addEventListener('click',()=>sayPreset());
+
   function enterRoom(){
     if(!motion){
       loadRoom();
@@ -193,9 +232,7 @@ export function mountAssistantRoom(assistant,{preview=false,fixed}={}){
     }
     motion.start();
     if(!bubble.hidden||assistant._state.busy)return;
-    const lines=greetings[stage.dataset.activity];
-    const line=lines[Math.floor(Math.random()*lines.length)];
-    showBubble(window.xiaobuSpeech?.format?.(line)??line,null,{greeting:true});
+    sayPreset(true);
   }
 
   function setMode(next){
@@ -241,6 +278,7 @@ export function mountAssistantRoom(assistant,{preview=false,fixed}={}){
     loading.textContent='正在打开小步的房间…';
     loadingRoom=createRoomMotion(stage,assetPath,{
       fixed,
+      hotspot,
       assetFormat:preview?'png':'webp',
       reposition,
       busy:()=>assistant._state.busy||performance.now()<bubbleUntil,

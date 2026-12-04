@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb89
-cache   : xiaobu-20261204-xb89
+version : xb90
+cache   : xiaobu-20261204-xb90
 built   : 2026-12-04
-note    : 小步口癖、进屋台词和睡觉心理活动
+note    : 点击小步轮换台词和韩语

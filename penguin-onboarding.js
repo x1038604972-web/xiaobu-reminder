@@ -29,6 +29,13 @@
     watch: '嘎嘎，这可是我老大废了很大劲做出来的，要认真看完噢。',
     skip: '嘎，真是个性急的人类，真拿你没办法，想看随时可以在“个人”处找到噢。'
   };
+  const koreanIntroLines=new Map([
+    [openingLines[0],'꾸꾸꽥꽥, 인간 안녕! 난 샤오부야. 물고기를 좋아하는 펭귄이지.'],
+    [openingLines[1],'꾸꽥, 난 네 작은 도우미야. 펭귄 도우미라고 불러도 돼. 농담이야!'],
+    [openingLines[2],'꾸, 처음 사용 가이드를 볼래?'],
+    [introResponses.watch,'꽥꽥, 우리 대장이 열심히 만든 거야. 끝까지 잘 봐 줘!'],
+    [introResponses.skip,'꽥, 성격 급한 인간이네. 어쩔 수 없지! 보고 싶을 땐 「내 정보」에서 언제든 볼 수 있어.'],
+  ]);
   document.fonts.load('1rem "Xiaobu Dialogue Round"',
     openingLines.join('')+Object.values(introResponses).join('')).catch(()=>{});
   const introLine=intro.querySelector('.live-guide-intro-line');
@@ -46,6 +53,7 @@
   const seenKey=account=>'xiaobu_onboarding_v1:'+account;
 
   function showIntroLine(text,onComplete){
+    if(document.documentElement.lang==='ko')text=koreanIntroLines.get(text)??text;
     announcement.textContent=text;
     window.xiaobuPenguinReminder?.play(intro);
     finishTyping=window.xiaobuSpeech.type(introLine,text,{delay:52,onComplete:()=>{
@@ -226,7 +234,7 @@
       frame.setAttribute('sandbox','allow-scripts');
       frame.srcdoc=html.replace(head,marker=>marker+
         `<meta http-equiv="Content-Security-Policy" content="${csp}"><base href="${baseHref}"><script>(${initializePractice.toString()})();</script>`)
-        .replace('</body>','<script defer src="penguin-tour.js?v=xb89"></script></body>');
+        .replace('</body>','<script defer src="penguin-tour.js?v=xb90"></script></body>');
       practice.append(frame);
     }catch{
       if(!attempt.signal.aborted) {

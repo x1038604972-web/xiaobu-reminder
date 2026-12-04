@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>小步 · 说出来，就有人替你记住</title>
-<link rel="manifest" href="manifest.webmanifest?v=xb89">
-<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb89" media="(prefers-reduced-motion:no-preference)">
+<link rel="manifest" href="manifest.webmanifest?v=xb90">
+<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb90" media="(prefers-reduced-motion:no-preference)">
 <!-- 【Step1-B】supabase-js 2.45.4 自托管（MIT，见 vendor/LICENSE-supabase-js.txt），不再依赖 CDN -->
 <script defer src="vendor/supabase-js-2.45.4.min.js" onload="window.__sbSdkOk=1" onerror="window.__sbSdkFailed=1"></script>
 <link rel="icon" type="image/png" href="xiaobu-penguin-icon-192.png">
@@ -4121,16 +4121,16 @@ html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
 html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
 html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
-<link rel="stylesheet" href="profile-nav.css?v=xb89">
-<link rel="stylesheet" href="reminder-penguin.css?v=xb89">
-<script src="interface-language.js?v=xb89" defer></script>
-<script src="boot-walk.js?v=xb89" defer></script>
-<script src="reminder-penguin.js?v=xb89" defer></script>
-<link rel="stylesheet" href="penguin-onboarding.css?v=xb89">
-<script src="penguin-onboarding.js?v=xb89" defer></script>
-<link rel="stylesheet" href="registration.css?v=xb89">
-<script src="registration.js?v=xb89" defer></script>
-<link rel="stylesheet" href="assistant-room/room.css?v=xb89">
+<link rel="stylesheet" href="profile-nav.css?v=xb90">
+<link rel="stylesheet" href="reminder-penguin.css?v=xb90">
+<script src="interface-language.js?v=xb90" defer></script>
+<script src="boot-walk.js?v=xb90" defer></script>
+<script src="reminder-penguin.js?v=xb90" defer></script>
+<link rel="stylesheet" href="penguin-onboarding.css?v=xb90">
+<script src="penguin-onboarding.js?v=xb90" defer></script>
+<link rel="stylesheet" href="registration.css?v=xb90">
+<script src="registration.js?v=xb90" defer></script>
+<link rel="stylesheet" href="assistant-room/room.css?v=xb90">
 </head>
 <body>
 <div class="phone">
@@ -4181,7 +4181,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
     <div class="boot-stack">
       <div class="boot-mark">
         <img class="boot-mark__glyph" src="xiaobu-penguin.png" alt="">
-        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb89" aria-hidden="true" hidden></canvas>
+        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb90" aria-hidden="true" hidden></canvas>
       </div>
       <div class="boot-word">小步</div>
       <div class="boot-slogan">说出来，就有人替你记住</div>
@@ -4430,7 +4430,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261204-xb89</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261204-xb90</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4456,6 +4456,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
           <option value="zh-CN" lang="zh-CN">中文</option>
           <option value="en" lang="en">English</option>
           <option value="ja" lang="ja">日本語</option>
+          <option value="ko" lang="ko">한국어</option>
           <option value="ru" lang="ru">Русский</option>
         </select>
       </div>
@@ -4906,7 +4907,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb89"></script>
+<script src="family-groups.js?v=xb90"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -7045,7 +7046,9 @@ function renderAccount(){
   const isCloud=a&&a.provider==='cloud';
   if(profileDraft&&(profileDraft.account!==a||(isCloud&&(!sbUser||profileDraft.client!==sb))))closeProfile();
   const name=a?accountDisplayName(a):'本地模式';
+  $('accAvatar').toggleAttribute('data-locale-ignore',!!a);
   paintAccountAvatar($('accAvatar'),a?name:'游',isCloud?a.cloudAvatar:a?.avatar);
+  $('accName').toggleAttribute('data-locale-ignore',!!a);
   $('accName').textContent=name;
   $('accType').hidden=!a;
   $('accType').textContent=isCloud?'云端账号':'本地账号';
@@ -9912,7 +9915,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if(!window.xiaobuTourPractice&&'serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261204-xb89').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261204-xb90').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -11001,21 +11004,21 @@ try{
     updateSub();
   }
 
-  const CHAT_LANGUAGES={'zh-CN':'Simplified Chinese',en:'English',ja:'Japanese',ru:'Russian'};
+  const CHAT_LANGUAGES={'zh-CN':'Simplified Chinese',en:'English',ja:'Japanese',ru:'Russian',ko:'Korean'};
   function chatLocale(){
     let lang;
     try{lang=localStorage.getItem('xiaobu_interface_language_v1')}catch(e){}
     lang=lang||document.documentElement.lang;
     return Object.hasOwn(CHAT_LANGUAGES,lang)?lang:'zh-CN';
   }
-  function chatText(zh,en,ja,ru,locale=chatLocale()){
-    return ({en,ja,ru})[locale]||zh;
+  function chatText(zh,en,ja,ru,ko,locale=chatLocale()){
+    return ({en,ja,ru,ko})[locale]||zh;
   }
   function updateSub() {
     var sub = X$('xbSub'); if (!sub) return;
     sub.textContent = (S.ai.on && (S.ai.key || /\/v1\/chat(\?|$)/.test(String(S.ai.base || ''))))
-      ? chatText('AI 模式','AI mode','AIモード','Режим ИИ')+' · '+(S.ai.model || 'deepseek-flash')
-      : chatText('本地模式 · 会记事，也会替你动手','Local mode · Reminders','ローカルモード · リマインダー','Локальный режим · Напоминания');
+      ? chatText('AI 模式','AI mode','AIモード','Режим ИИ','AI 모드')+' · '+(S.ai.model || 'deepseek-flash')
+      : chatText('本地模式 · 会记事，也会替你动手','Local mode · Reminders','ローカルモード · リマインダー','Локальный режим · Напоминания','로컬 모드 · 알림');
   }
 
   /* ── 渲染 ─────────────────────────────────────────────── */
@@ -11046,7 +11049,8 @@ try{
           '说出来，我就替你记住——\n也会替你把时间改好。',
           'Tell me what to remember. I can help reschedule it, too.',
           '覚えておきたいことを話してね。時間の変更もできるよ。',
-          'Скажи, о чём напомнить. Я помогу и перенести напоминание.'
+          'Скажи, о чём напомнить. Я помогу и перенести напоминание.',
+          '말해 봐, 내가 기억해 줄게.\n시간도 바꿔 줄 수 있어.'
         )) + '</div>' +
         '</div>';
     }
@@ -11094,11 +11098,14 @@ try{
     body.scrollTop = body.scrollHeight;
   }
 
+  function spokenChatText(text){
+    const locale=chatLocale();
+    if(!window.xiaobuTourPractice&&(locale==='zh-CN'||locale==='ko'))return window.xiaobuSpeech?.format?.(text,locale);
+  }
+
   function push(role, text, card, familyPrivate=false) {
     const message={ r: role, t: text, card: card || null, ...(familyPrivate?{familyPrivate:true,familyOwner:currentUser}:{}) };
-    if(role==='b'&&chatLocale()==='zh-CN'&&!window.xiaobuTourPractice){
-      message.spokenText=window.xiaobuSpeech?.format?.(text)??text;
-    }
+    if(role==='b')message.spokenText=spokenChatText(text);
     S.msgs.push(message);
     if (S.msgs.length > MAXMSG) S.msgs = S.msgs.slice(-MAXMSG);
     saveState();
@@ -11133,16 +11140,16 @@ try{
         '新的一天，昨天的对话我先收起来了。\n今天想记点什么？',
         'A new day! What would you like to remember today?',
         '新しい一日だね。今日は何を覚えておこうか？',
-        'Новый день! О чём тебе сегодня напомнить?'
+        'Новый день! О чём тебе сегодня напомнить?',
+        '새로운 하루야! 오늘은 뭘 기억해 둘까?'
       ),card:null};
-      if(chatLocale()==='zh-CN'&&!window.xiaobuTourPractice){
-        greeting.spokenText=window.xiaobuSpeech?.format?.(greeting.t)??greeting.t;
-      }
+      greeting.spokenText=spokenChatText(greeting.t);
       S.msgs.push(greeting);
       if(!S.open) pendingGreeting=greeting;
     }
     saveState(); render(S.open ? S.msgs : []);
-    setChips(['明天 9 点提醒我交作业', '我今天还有几件事', '把喝牛奶推迟到明早 8 点', '开启适老化模式']);
+    setChips(chatLocale()==='ko' ? ['내일 9시에 숙제 제출하라고 알려 줘', '오늘 남은 일이 뭐야?'] :
+      ['明天 9 点提醒我交作业', '我今天还有几件事', '把喝牛奶推迟到明早 8 点', '开启适老化模式']);
   }
 
   let assistantRoomModule;
@@ -11160,7 +11167,7 @@ try{
     if(window.xiaobuTourPractice){
       setTimeout(function () { if(S.open) X$('xbText').focus({preventScroll:true}); }, 320);
     }else if(!X$('xb').dataset.roomMounted){
-      assistantRoomModule??=import('./assistant-room/room.js?v=xb89');
+      assistantRoomModule??=import('./assistant-room/room.js?v=xb90');
       assistantRoomModule.then(({mountAssistantRoom})=>{
         if(S.open)mountAssistantRoom(window.XiaoBu);
       }).catch(()=>{
@@ -11191,7 +11198,7 @@ try{
       catch (e) {
         S.busy = false;
         typing(false);
-        say(chatText('我刚才卡了一下，再说一次？','Something went wrong. Could you try again?','うまくいかなかったよ。もう一度試してくれる？','Что-то пошло не так. Попробуй ещё раз.'));
+        say(chatText('我刚才卡了一下，再说一次？','Something went wrong. Could you try again?','うまくいかなかったよ。もう一度試してくれる？','Что-то пошло не так. Попробуй ещё раз.','잠깐 문제가 생겼어. 다시 말해 줄래?'));
       }
       if (S.busy && !aiReady()) S.busy = false;
     }, 240);
@@ -11230,7 +11237,7 @@ try{
     if (!R) { say('这个浏览器不支持语音输入，用键盘说也一样。'); return; }
     if (S.rec) { try { S.rec.stop(); } catch (e) {} S.rec = null; X$('xbMic').classList.remove('rec'); return; }
     var r = new R();
-    r.lang = 'zh-CN'; r.interimResults = false; r.maxAlternatives = 1;
+    r.lang = chatLocale()==='ko'?'ko-KR':'zh-CN'; r.interimResults = false; r.maxAlternatives = 1;
     S.rec = r;
     X$('xbMic').classList.add('rec');
     r.onresult = function (ev) {
@@ -11239,7 +11246,7 @@ try{
       X$('xbMic').classList.remove('rec'); S.rec = null;
       send();
     };
-    r.onerror = function () { X$('xbMic').classList.remove('rec'); S.rec = null; say('没听清，再说一次？'); };
+    r.onerror = function () { X$('xbMic').classList.remove('rec'); S.rec = null; say(chatLocale()==='ko'?'잘 못 들었어. 다시 말해 줄래?':'没听清，再说一次？'); };
     r.onend = function () { X$('xbMic').classList.remove('rec'); S.rec = null; };
     try { r.start(); } catch (e) { say('麦克风没打开，检查下权限。'); }
   }
@@ -12976,13 +12983,13 @@ function answerQuery(text) {
   const locale=chatLocale();
   if(locale!=='zh-CN'){
     if(scope.unknown||!scope.keys.length){
-      say(chatText('日期没听清。','What day should I look up?','何日の予定を確認する？','На какой день посмотреть задачи?',locale));
+      say(chatText('日期没听清。','What day should I look up?','何日の予定を確認する？','На какой день посмотреть задачи?','어느 날 일정을 볼까?',locale));
       return true;
     }
     const list=expandInstances(scope.keys).filter(task=>(!important||(task.lv||1)>=2)&&(!task.done||/(完成|做完)/.test(t)));
     const heading=list.length
-      ?chatText('待办','Here’s what I found:','見つかった予定だよ：','Вот что я нашёл:',locale)
-      :chatText('没有安排。','No tasks in that period.','その期間に予定はないよ。','На этот период задач нет.',locale);
+      ?chatText('待办','Here’s what I found:','見つかった予定だよ：','Вот что я нашёл:','이런 일정이 있어:',locale)
+      :chatText('没有安排。','No tasks in that period.','その期間に予定はないよ。','На этот период задач нет.','그 기간에는 일정이 없어.',locale);
     say([heading,...list.slice(0,6).map(task=>'• '+chatTaskTime(task.ts,locale)+' · '+task.title)].join('\n'));
     return true;
   }
@@ -13033,22 +13040,24 @@ function localChat(text, aiFailed, locale=chatLocale()) {
       const greetings={
         en:/^(?:hi|hello|hey|good morning|good afternoon|good evening)[.!?,\s]*$/i,
         ja:/^(?:おはよ(?:うございます|う)?|こんにちは|こんばんは|やあ)[！!。〜～\s]*$/,
-        ru:/^(?:привет|здравствуйте|доброе утро|добрый день|добрый вечер)[.!?,\s]*$/i
+        ru:/^(?:привет|здравствуйте|доброе утро|добрый день|добрый вечер)[.!?,\s]*$/i,
+        ko:/^(?:안녕(?:하세요)?|좋은\s*아침)[.!?,~\s]*$/u
       };
-      const thanks={en:/^(?:thanks|thank you)[.!\s]*$/i,ja:/^ありがとう(?:ございます)?[！!。\s]*$/,ru:/^спасибо[.!\s]*$/i};
+      const thanks={en:/^(?:thanks|thank you)[.!\s]*$/i,ja:/^ありがとう(?:ございます)?[！!。\s]*$/,ru:/^спасибо[.!\s]*$/i,ko:/^(?:고마워(?:요)?|감사합니다)[.!~\s]*$/u};
       let reply;
-      if(/what time is it|今何時|いま何時|который час|сколько времени/i.test(message)){
+      if(/what time is it|今何時|いま何時|который час|сколько времени|몇\s*시(?:야|예요)?/iu.test(message)){
         reply=new Intl.DateTimeFormat(locale,{hour:'numeric',minute:'numeric'}).format(new Date());
       }else if(greetings[locale].test(message)){
-        reply=chatText('你好。','Hi! What’s on your mind?','こんにちは。今日はどんなことを話そうか？','Привет! О чём хочешь поговорить?',locale);
+        reply=chatText('你好。','Hi! What’s on your mind?','こんにちは。今日はどんなことを話そうか？','Привет! О чём хочешь поговорить?','안녕! 무슨 이야기 할까?',locale);
         if(locale==='ja'&&/^おはよ/.test(message))reply='おはよう！今日はどんな一日にしたい？';
       }else if(thanks[locale].test(message)){
-        reply=chatText('不客气。','You’re welcome!','どういたしまして！','Пожалуйста!',locale);
+        reply=chatText('不客气。','You’re welcome!','どういたしまして！','Пожалуйста!','별말을 다 해!',locale);
       }else{
         reply=chatText('可以用「＋」添加提醒。',
           aiFailed?'Chat is unavailable right now. You can still add a reminder with +.':'I’m in local mode. You can add a reminder with +.',
           aiFailed?'今はチャットサービスにつながらないよ。「＋」からリマインダーを追加できるよ。':'ローカルモードだよ。リマインダーは「＋」から追加できるよ。',
-          aiFailed?'Сейчас чат недоступен. Напоминание можно добавить кнопкой «+».':'Я в локальном режиме. Напоминание можно добавить кнопкой «+».',locale);
+          aiFailed?'Сейчас чат недоступен. Напоминание можно добавить кнопкой «+».':'Я в локальном режиме. Напоминание можно добавить кнопкой «+».',
+          aiFailed?'지금은 채팅에 연결할 수 없어. 「+」로 알림을 추가할 수 있어.':'지금은 로컬 모드야. 「+」로 알림을 추가할 수 있어.',locale);
       }
       say(reply,null,[]);
       return;
@@ -13112,6 +13121,7 @@ function localChat(text, aiFailed, locale=chatLocale()) {
       ? S.mem.notes.slice(0, 8).join('；') : '（还没记下什么）';
     return '你是「小步」，一只爱吃鱼的企鹅，住在用户手机里，也乐意陪他聊两句。不要自称 AI 或助手，就叫小步。\n' +
       (locale==='zh-CN'?'说话带「咕咕嘎嘎」和变体是你的口癖。客户端会替对白加上口癖，reply 从对白正文开始。\n':'') +
+      (locale==='ko'?'말버릇은 「꾸꾸꽥꽥」이야. 앱이 말버릇을 붙여 주므로 reply는 대사 본문부터 써. 친근한 반말을 사용해.\n':'') +
       'Reply language for this turn: '+CHAT_LANGUAGES[locale]+' ('+locale+'). Write the whole user-facing reply in this language, even if history or examples use Chinese. Do not mix languages except for names and user-authored titles. Keep JSON keys, action types, action.when and action.day in the formats below. The Chinese date examples are machine input only.\n' +
       '现在 ' + s.now + '（星期' + s.weekday + '）。\n' +
       '用户名字：' + (nm || '（还不知道）') + '\n' +
@@ -13174,7 +13184,7 @@ function applyAIResult(obj, text, locale=chatLocale()) {
   if (obj && obj.name && typeof obj.name === 'string' && !S.mem.name) {
     S.mem.name = String(obj.name).slice(0, 8); saveMem();
   }
-  var reply = (obj && obj.reply) || chatText('我不太确定，再说一次？','Could you say that again?','もう一度言ってくれる？','Можешь повторить?',locale);
+  var reply = (obj && obj.reply) || chatText('我不太确定，再说一次？','Could you say that again?','もう一度言ってくれる？','Можешь повторить?','다시 말해 줄래?',locale);
   var act = obj && obj.action;
   // 模型没给动作，但用户这句话确实是「让我记 / 查 / 让我提醒」→ 走意图闸门，而不是把模型的话直接照念
   if (locale==='zh-CN' && (!act || !act.type || act.type === 'none')) {
@@ -13184,7 +13194,7 @@ function applyAIResult(obj, text, locale=chatLocale()) {
   }
   if (act && act.type && act.type !== 'none') {
     var extra = execRemote(act, reply, text);
-    if (!extra) say(reply || chatText('已经处理好了。','Done.','できたよ。','Готово.',locale));
+    if (!extra) say(reply || chatText('已经处理好了。','Done.','できたよ。','Готово.','다 했어.',locale));
   } else {
     say(reply);
   }
@@ -13315,11 +13325,11 @@ function askLLMStream(text, hist, url, hdr, ctrl, timer, locale) {
       if (obj && obj.name && typeof obj.name === 'string' && !S.mem.name) {
         S.mem.name = String(obj.name).slice(0, 8); saveMem();
       }
-      var reply = (obj && obj.reply) || chatText('我不太确定，再说一次？','Could you say that again?','もう一度言ってくれる？','Можешь повторить?',locale);
+      var reply = (obj && obj.reply) || chatText('我不太确定，再说一次？','Could you say that again?','もう一度言ってくれる？','Можешь повторить?','다시 말해 줄래?',locale);
       var act = obj && obj.action;
       if (act && act.type && act.type !== 'none') {
         var extra = execRemote(act, reply, text);
-        if (!extra) say(reply || chatText('已经处理好了。','Done.','できたよ。','Готово.',locale));
+        if (!extra) say(reply || chatText('已经处理好了。','Done.','できたよ。','Готово.','다 했어.',locale));
       } else {
         say(reply);
       }
@@ -13431,10 +13441,10 @@ function aiRequestConfirm(plan) {
   aiWritePending(plan);
   var lines = [];
   const prompts={
-    delete:chatText('要删掉这一条？','Delete this task?','このタスクを削除する？','Удалить эту задачу?'),
-    update:chatText('要改成这样？','Apply these changes?','この変更を適用する？','Применить изменения?'),
-    create:chatText('要记下这条提醒？','Save this reminder?','このリマインダーを保存する？','Сохранить это напоминание?'),
-    batch:chatText('要执行这个批量操作？','Apply these actions?','これらの操作を実行する？','Выполнить эти действия?')
+    delete:chatText('要删掉这一条？','Delete this task?','このタスクを削除する？','Удалить эту задачу?','이 할 일을 삭제할까?'),
+    update:chatText('要改成这样？','Apply these changes?','この変更を適用する？','Применить изменения?','이대로 바꿀까?'),
+    create:chatText('要记下这条提醒？','Save this reminder?','このリマインダーを保存する？','Сохранить это напоминание?','이 알림을 기록할까?'),
+    batch:chatText('要执行这个批量操作？','Apply these actions?','これらの操作を実行する？','Выполнить эти действия?','이 작업들을 한꺼번에 할까?')
   };
   lines.push(prompts[plan.op]||prompts.batch);
   if (plan.title) lines.push('「' + plan.title + '」');
@@ -13444,7 +13454,7 @@ function aiRequestConfirm(plan) {
     });
   }
   say(lines.join('\n'), {
-    k: '?', title: plan.title || chatText('待确认','Review action','内容を確認','Проверь действие'), meta: chatText('确认后才会执行','Nothing changes until you confirm.','確認してから実行するよ。','Действие выполнится после подтверждения.'), id: plan.taskId || '',
+    k: '?', title: plan.title || chatText('待确认','Review action','内容を確認','Проверь действие','확인 대기'), meta: chatText('确认后才会执行','Nothing changes until you confirm.','確認してから実行するよ。','Действие выполнится после подтверждения.','확인하면 진행할게.'), id: plan.taskId || '',
     acts: [{ k: 'aiok', t: '确认执行' }, { k: 'aicancel', t: '取消' }]
   });
   return plan;
@@ -13485,7 +13495,7 @@ function aiApply(plan) {
     });
     aiPersist();
     try { highlight(id) } catch (e) {}
-    say(chatText('记好了：','Saved: ','保存したよ：','Сохранено: ') + aiClampTitle(d.title) + '\n' + chatTaskTime(d.ts), { k: '✓', title: aiClampTitle(d.title), meta: chatTaskTime(d.ts), id: id });
+    say(chatText('记好了：','Saved: ','保存したよ：','Сохранено: ','기록했어: ') + aiClampTitle(d.title) + '\n' + chatTaskTime(d.ts), { k: '✓', title: aiClampTitle(d.title), meta: chatTaskTime(d.ts), id: id });
     setUndo(function () {
       var arr = T(), i = arr.findIndex(function (x) { return x.id === id; });
       if (i >= 0) { arr.splice(i, 1); aiPersist(); }

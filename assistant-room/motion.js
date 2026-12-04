@@ -1,11 +1,11 @@
 const artwork = { width:940, height:1672 };
 const ink = '#302218';
 const place = {
-  coffee: { x:656, y:570, scale:.235, anchor:[810,615], period:7200, area:[649,550,291,347],
+  coffee: { x:656, y:570, scale:.235, anchor:[810,615], hit:[718,593,143,179], period:7200, area:[649,550,291,347],
     idle:'M711 679Q716 654 771 642Q777 628 807 626Q832 626 852 637Q910 617 940 639V882Q911 885 863 872L736 831Q715 824 716 803V747Q704 719 711 679Z' },
-  sleep: { x:356, y:897, scale:.225, anchor:[438,983], period:6400, area:[358,898,280,252],
+  sleep: { x:356, y:897, scale:.225, anchor:[438,983], hit:[405,958,180,123], period:6400, area:[358,898,280,252],
     idle:'M382 1056Q386 1017 434 1004Q492 986 552 1010Q604 1029 608 1071Q609 1106 561 1120Q510 1137 452 1129Q390 1119 382 1087Z' },
-  reading: { x:452, y:1121, scale:.296, anchor:[642,1169], period:7600, area:[489,1125,292,368],
+  reading: { x:452, y:1121, scale:.296, anchor:[642,1169], hit:[550,1147,194,238], period:7600, area:[489,1125,292,368],
     idle:'M507 1319Q516 1285 563 1269Q570 1226 593 1186Q621 1156 647 1156Q704 1154 748 1195L758 1210V1371L767 1415Q748 1445 715 1458Q678 1489 624 1481Q567 1468 515 1439Q491 1413 507 1319Z' },
 };
 const titles = { coffee:'喝咖啡', sleep:'睡觉', reading:'看书' };
@@ -213,6 +213,8 @@ export async function createRoomMotion(stage,assetPath,options) {
     map.append(canvas);
     return [name,{ pos,canvas,idle,ctx:canvas.getContext('2d'), alpha:-1 }];
   }));
+  const hotspot=options.hotspot;
+  map.append(hotspot);
 
   let transform;
   function resize(){
@@ -246,6 +248,9 @@ export async function createRoomMotion(stage,assetPath,options) {
 
   function announce(name) {
     stage.dataset.activity=name;
+    const [left,top,width,height]=place[name].hit;
+    Object.assign(hotspot.style,{left:left+'px',top:top+'px',width:width+'px',height:height+'px'});
+    hotspot.hidden=false;
     options.onActivity(titles[name]);
     options.reposition();
   }
@@ -353,6 +358,7 @@ export async function createRoomMotion(stage,assetPath,options) {
     },
     stop(){
       running=false;
+      hotspot.hidden=true;
       suspend();
     },
     switch(){
