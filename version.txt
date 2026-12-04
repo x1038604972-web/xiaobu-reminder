@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb87
-cache   : xiaobu-20261204-xb87
+version : xb88
+cache   : xiaobu-20261204-xb88
 built   : 2026-12-04
-note    : 小步房间、三种日常动作和房间对白
+note    : 移除任务完成提示弹窗
