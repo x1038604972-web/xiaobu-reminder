@@ -1,7 +1,7 @@
-import {createRoomMotion} from './motion.js?v=xb91';
+import {createRoomMotion} from './motion.js?v=xb92';
 
 const assetPath=new URL('./assets/',import.meta.url).pathname;
-const greetings={
+const chineseGreetings={
   reading:[
     '人类你来啦，今天有什么事吗？',
     '这本书真好看',
@@ -40,6 +40,70 @@ const koreanGreetings={
     '난 잘 때 이불도 안 덮어. 하하하!',
     '일어나기 싫어……',
   ],
+};
+const greetings={
+  'zh-CN':chineseGreetings,
+  ko:koreanGreetings,
+  en:{
+    reading:[
+      'Hey, human! What brings you here today?',
+      'This book is so good.',
+      'The fish in here look delicious.',
+      'Wait, why am I reading a book? I’m a penguin!',
+    ],
+    coffee:[
+      'This coffee is so bitter…',
+      'Do I look more grown-up like this?',
+      'Milk tastes better after all.',
+      'What a lovely, lazy moment.',
+    ],
+    sleep:[
+      'I’m a zebra finch…',
+      'There are so many fish here.',
+      'I don’t need a blanket to sleep. Ha ha ha!',
+      'I don’t want to get up…',
+    ],
+  },
+  ja:{
+    reading:[
+      '人間、来たんだね！ 今日はどうしたの？',
+      'この本、すごく面白いな。',
+      'ここに出てくるお魚、おいしそう。',
+      'ぼく、ペンギンなのになんで本を読んでるんだろう？',
+    ],
+    coffee:[
+      'このコーヒー、苦いなあ……',
+      'こうしてたら大人っぽく見えるかな？',
+      'やっぱり牛乳のほうがおいしいな。',
+      'のんびりできていいなあ。',
+    ],
+    sleep:[
+      'ぼくはキンカチョウ……',
+      'ここ、お魚がいっぱいだ。',
+      'ぼくは布団なしでも眠れるんだ。あはは！',
+      '起きたくないなあ……',
+    ],
+  },
+  ru:{
+    reading:[
+      'О, человек, ты пришёл! Что у тебя сегодня за дело?',
+      'Какая интересная книжка.',
+      'Рыбки здесь выглядят такими аппетитными.',
+      'Я же пингвин. Почему я читаю книжку?',
+    ],
+    coffee:[
+      'Какой горький кофе…',
+      'Интересно, я так выгляжу взрослее?',
+      'Молоко всё-таки вкуснее.',
+      'Как же хорошо никуда не спешить.',
+    ],
+    sleep:[
+      'Я зебровая амадина…',
+      'Как много здесь рыбок.',
+      'Я сплю без одеяла. Ха-ха-ха!',
+      'Не хочу вставать…',
+    ],
+  },
 };
 const params=new URLSearchParams(location.search);
 if(location.hostname==='127.0.0.1'&&params.get('preview')==='room') {
@@ -214,13 +278,13 @@ export function mountAssistantRoom(assistant,{preview=false,fixed}={}){
 
   function sayPreset(randomStart=false){
     const activity=stage.dataset.activity;
-    const korean=document.documentElement.lang==='ko';
-    const lines=(korean?koreanGreetings:greetings)[activity];
+    const locale=document.documentElement.lang;
+    const lines=(greetings[locale]??chineseGreetings)[activity];
     if(!lines)return;
     const index=randomStart?Math.floor(Math.random()*lines.length):((lastLineByActivity.get(activity)??-1)+1)%lines.length;
     lastLineByActivity.set(activity,index);
     const line=lines[index];
-    showBubble(window.xiaobuSpeech?.format?.(line,korean?'ko':'zh-CN')??line,null,{greeting:true});
+    showBubble(window.xiaobuSpeech?.format?.(line,locale,{shortLine:true})??line,null,{greeting:true});
   }
 
   hotspot.addEventListener('click',()=>sayPreset());

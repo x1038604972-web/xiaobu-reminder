@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>小步 · 说出来，就有人替你记住</title>
-<link rel="manifest" href="manifest.webmanifest?v=xb91">
-<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb91" media="(prefers-reduced-motion:no-preference)">
+<link rel="manifest" href="manifest.webmanifest?v=xb92">
+<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb92" media="(prefers-reduced-motion:no-preference)">
 <!-- 【Step1-B】supabase-js 2.45.4 自托管（MIT，见 vendor/LICENSE-supabase-js.txt），不再依赖 CDN -->
 <script defer src="vendor/supabase-js-2.45.4.min.js" onload="window.__sbSdkOk=1" onerror="window.__sbSdkFailed=1"></script>
 <link rel="icon" type="image/png" href="xiaobu-penguin-icon-192.png">
@@ -4121,16 +4121,16 @@ html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
 html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
 html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
-<link rel="stylesheet" href="profile-nav.css?v=xb91">
-<link rel="stylesheet" href="reminder-penguin.css?v=xb91">
-<script src="interface-language.js?v=xb91" defer></script>
-<script src="boot-walk.js?v=xb91" defer></script>
-<script src="reminder-penguin.js?v=xb91" defer></script>
-<link rel="stylesheet" href="penguin-onboarding.css?v=xb91">
-<script src="penguin-onboarding.js?v=xb91" defer></script>
-<link rel="stylesheet" href="registration.css?v=xb91">
-<script src="registration.js?v=xb91" defer></script>
-<link rel="stylesheet" href="assistant-room/room.css?v=xb91">
+<link rel="stylesheet" href="profile-nav.css?v=xb92">
+<link rel="stylesheet" href="reminder-penguin.css?v=xb92">
+<script src="interface-language.js?v=xb92" defer></script>
+<script src="boot-walk.js?v=xb92" defer></script>
+<script src="reminder-penguin.js?v=xb92" defer></script>
+<link rel="stylesheet" href="penguin-onboarding.css?v=xb92">
+<script src="penguin-onboarding.js?v=xb92" defer></script>
+<link rel="stylesheet" href="registration.css?v=xb92">
+<script src="registration.js?v=xb92" defer></script>
+<link rel="stylesheet" href="assistant-room/room.css?v=xb92">
 </head>
 <body>
 <div class="phone">
@@ -4181,7 +4181,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
     <div class="boot-stack">
       <div class="boot-mark">
         <img class="boot-mark__glyph" src="xiaobu-penguin.png" alt="">
-        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb91" aria-hidden="true" hidden></canvas>
+        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb92" aria-hidden="true" hidden></canvas>
       </div>
       <div class="boot-word">小步</div>
       <div class="boot-slogan">说出来，就有人替你记住</div>
@@ -4430,7 +4430,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261204-xb91</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261204-xb92</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4907,7 +4907,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb91"></script>
+<script src="family-groups.js?v=xb92"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -9916,7 +9916,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if(!window.xiaobuTourPractice&&'serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261204-xb91').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261204-xb92').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -10728,7 +10728,7 @@ try{
         '<div class="xb-ava" id="xbAva"><span class="xb-face"><img src="xiaobu-penguin.png" alt="小步"></span><i></i></div>' +
         '<div class="xb-id"><b>小步</b><span id="xbSub">会记事，也会替你动手</span></div>' +
         '<button class="xb-ico" id="xbSetBtn" aria-label="设置">' + ICON_GEAR + '</button>' +
-        '<button class="xb-ico" id="xbClose" aria-label="关闭">✕</button>' +
+        '<button class="xb-ico" id="xbClose" aria-label="关闭小步">✕</button>' +
       '</div>' +
       '<div class="xb-body" id="xbBody"></div>' +
       '<div class="xb-chips" id="xbChips"></div>' +
@@ -10822,7 +10822,12 @@ try{
       S.ai.key = (X$('xbAiKey').value || '').trim();
       S.ai.model = (X$('xbAiModel').value || '').trim() || 'deepseek-flash';
       saveAI(); updateSub(); X$('xbSet').classList.remove('on');
-      say('设置已保存。' + (S.ai.on ? (S.ai.key ? 'AI 增强已开启。' : '不过 Key 还是空的，先走本地规则。') : '继续用本地规则。'));
+      const status = S.ai.on && S.ai.key
+        ? chatText('AI 增强已开启。','AI features are on.','AI機能がオンになったよ。','Функции ИИ включены.','AI 기능을 켰어.')
+        : S.ai.on
+          ? chatText('不过 Key 还是空的，先走本地规则。','Enter a key to use AI. I’ll handle reminders locally for now.','キーを入れるまでは端末内で処理するね。','Пока ключ не задан, я буду работать локально.','키를 입력할 때까지는 기기 내에서 처리할게.')
+          : chatText('继续用本地规则。','I’ll keep using local mode.','引き続き端末内で処理するね。','Я продолжу работать локально.','계속 로컬 모드로 사용할게.');
+      say(chatText('设置已保存。','Settings saved. ','設定を保存したよ。','Настройки сохранены. ','설정을 저장했어. ') + status);
     });
     X$('xbAiSeg').addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
@@ -10901,16 +10906,15 @@ try{
   function renderMemBox() {
     var box = X$('xbMem');
     if (!box) return;
-    var parts = [];
-    if (S.mem && S.mem.name) parts.push('叫「' + S.mem.name + '」');
-    (S.mem && S.mem.notes ? S.mem.notes : []).slice(0, 6).forEach(function (n) { parts.push(n); });
+    var parts = (S.mem?.notes || []).slice(0, 6).map(function (note) {
+      return '<span class="xb-memitem" data-locale-ignore>' + esc(note) + '</span>';
+    });
+    if (S.mem?.name) parts.unshift('<span class="xb-memitem"><span>称呼</span> <span data-locale-ignore>' + esc(S.mem.name) + '</span></span>');
     if (!parts.length) {
       box.innerHTML = '<span class="xb-memitem ghost">还没记下什么。聊两句，我会记住你提过的事。</span>';
       return;
     }
-    box.innerHTML = parts.map(function (p) {
-      return '<span class="xb-memitem">' + esc(p) + '</span>';
-    }).join('') + '<button class="xb-chip" id="xbMemClear">全忘掉</button>';
+    box.innerHTML = parts.join('') + '<button class="xb-chip" id="xbMemClear">全忘掉</button>';
     var c = X$('xbMemClear');
     if (c) c.onclick = function () {
       S.mem = { name: '', notes: [] }; saveMem();
@@ -11168,7 +11172,7 @@ try{
     if(window.xiaobuTourPractice){
       setTimeout(function () { if(S.open) X$('xbText').focus({preventScroll:true}); }, 320);
     }else if(!X$('xb').dataset.roomMounted){
-      assistantRoomModule??=import('./assistant-room/room.js?v=xb91');
+      assistantRoomModule??=import('./assistant-room/room.js?v=xb92');
       assistantRoomModule.then(({mountAssistantRoom})=>{
         if(S.open)mountAssistantRoom(window.XiaoBu);
       }).catch(()=>{

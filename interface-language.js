@@ -284,10 +284,74 @@
     ['共','Total','合計','Всего','총'],
     ['别处','Other days','ほかの日','В другие дни','다른 날'],
     ['件重要已提前显示','important tasks shown early','件の重要な予定を先に表示','важных задач показано заранее','건의 중요한 할 일을 미리 표시'],
+    ['小步设置','Xiaobu settings','小歩の設定','Настройки Xiaobu','샤오부 설정'],
+    ['设置','Settings','設定','Настройки','설정'],
+    ['关闭小步','Close Xiaobu','小歩を閉じる','Закрыть Xiaobu','샤오부 닫기'],
+    ['小步助手','Xiaobu assistant','小歩アシスタント','Помощник Xiaobu','샤오부 도우미'],
+    ['语音','Voice input','音声入力','Голосовой ввод','음성 입력'],
+    ['发送','Send','送信','Отправить','보내기'],
+    ['开启后，小步会把需要模型处理的对话和相关待办发送给 DeepSeek。关闭时仍可离线记事。','When enabled, Xiaobu sends chats that require AI and their related tasks to DeepSeek. You can still save reminders offline with AI off.','オンにすると、AIで処理する会話と関連するタスクをDeepSeekに送信します。オフでもオフラインで予定を記録できます。','При включении Xiaobu отправляет в DeepSeek сообщения, требующие обработки ИИ, и связанные с ними задачи. С выключенным ИИ напоминания можно записывать офлайн.','켜면 AI 처리가 필요한 대화와 관련 할 일을 DeepSeek로 보내요. 꺼도 오프라인으로 할 일을 기록할 수 있어요.'],
+    ['默认用本地规则理解你的话，离线也能用。填了大模型 Key 后，先问模型、再执行同样的动作。','Xiaobu uses on-device rules by default and works offline. With an API key, it consults the model before carrying out the same actions.','通常は端末内のルールで処理するため、オフラインでも使えます。APIキーを入力すると、同じ操作を実行する前にモデルに問い合わせます。','По умолчанию Xiaobu использует локальные правила и работает офлайн. С ключом API он сначала обращается к модели, а затем выполняет действие.','기본적으로 기기 내 규칙으로 처리하므로 오프라인에서도 쓸 수 있어요. API 키를 입력하면 모델에 먼저 물어본 뒤 같은 작업을 실행해요.'],
+    ['AI 增强','AI features','AI機能','Функции ИИ','AI 기능'],
+    ['测试连接','Connection test','接続テスト','Проверка подключения','연결 테스트'],
+    ['还没测过','Not tested yet','未テスト','Ещё не проверено','아직 테스트하지 않았어요'],
+    ['测一下','Run test','テストする','Проверить','테스트하기'],
+    ['小步记得的事','What Xiaobu remembers','小歩が覚えていること','Что помнит Xiaobu','샤오부가 기억하는 것'],
+    ['还没记下什么。聊两句，我会记住你提过的事。','Nothing yet. Chat with me and I’ll remember what you tell me.','まだ何も覚えていないよ。話してくれたことを覚えておくね。','Пока ничего. Давай поговорим, и я запомню то, о чём ты расскажешь.','아직 기억해 둔 게 없어. 이야기해 주면 내가 기억해 둘게.'],
+    ['称呼','Name','呼び名','Имя','호칭'],
+    ['全忘掉','Forget all','すべて忘れる','Забыть всё','모두 잊기'],
+    ['已经忘了。','I’ve forgotten it all.','すべて忘れたよ。','Я всё забыл.','다 잊었어.'],
+    ['清空对话','Clear conversation','会話を消去','Очистить переписку','대화 지우기'],
+    ['不影响你的待办','Your tasks stay as they are','タスクはそのまま残ります','Ваши задачи сохранятся','할 일은 그대로 남아요'],
+    ['清空','Clear','消去','Очистить','지우기'],
+    ['OpenAI 兼容接口','OpenAI-compatible API','OpenAI互換API','OpenAI-совместимый API','OpenAI 호환 API'],
+    ['模型预设','Model presets','モデルのプリセット','Предустановки моделей','모델 프리셋'],
+    ['通义','Qwen','Qwen','Qwen','Qwen'],
+    ['接口地址','API URL','API URL','Адрес API','API 주소'],
+    ['模型','Model','モデル','Модель','모델'],
+    ['Key 只存在这台设备的 localStorage，不会上传到别处。DeepSeek / Kimi / 通义 都支持浏览器直连。','The key is stored in this device’s localStorage. DeepSeek, Kimi and Qwen support direct connections from the browser.','キーはこの端末のlocalStorageに保存されます。DeepSeek、Kimi、Qwenはブラウザーから直接接続できます。','Ключ хранится в localStorage на этом устройстве. Браузер может подключаться к DeepSeek, Kimi и Qwen напрямую.','키는 이 기기의 localStorage에 저장돼요. DeepSeek, Kimi, Qwen은 브라우저에서 직접 연결할 수 있어요.'],
+    ['想换模型点上面的胶囊；同一家的其它模型名也可以直接手打。','Select a model above or type another model name from the same provider.','上のボタンでモデルを選択するか、同じ提供元の別のモデル名を入力できます。','Выберите модель кнопкой выше или введите имя другой модели от того же поставщика.','위의 버튼에서 모델을 선택하거나 같은 제공업체의 다른 모델 이름을 입력할 수 있어요.'],
+    ['推理型（reasoner / r1）会慢 3~8 秒、也贵几倍，日常记事用 chat 就够。','Reasoning models such as reasoner and r1 can take 3–8 seconds longer and cost more. A chat model is enough for everyday reminders.','推論モデル（reasoner、r1）は3〜8秒ほど遅く、費用も高くなります。日常の予定の記録にはチャットモデルで十分です。','Модели с рассуждением, например reasoner и r1, могут отвечать на 3–8 секунд дольше и стоить дороже. Для обычных напоминаний достаточно чат-модели.','추론 모델(reasoner, r1)은 3~8초 더 걸리고 비용도 더 높아요. 일상적인 알림에는 채팅 모델이면 충분해요.'],
+    ['连不上？看这里','Troubleshooting','接続できないとき','Устранение неполадок','연결 문제 해결'],
+    ['Key 无效 / 401','Invalid key / 401','キーが無効 / 401','Недействительный ключ / 401','잘못된 키 / 401'],
+    ['：复制时带了空格或换行，重新复制一遍',': Copy the key again without spaces or line breaks.','：余分な空白や改行を含めずにキーをコピーし直してください。',': Скопируйте ключ заново, без пробелов и переносов строки.','：공백이나 줄바꿈 없이 키를 다시 복사하세요.'],
+    ['：模型名或接口地址不对，点上面的预设胶囊重选一次',': Check the model name or API URL. Try selecting a preset again.','：モデル名やAPI URLを確認し、上のプリセットを選び直してください。',': Проверьте имя модели и адрес API. Выберите предустановку ещё раз.','：모델 이름과 API 주소를 확인하고 위에서 프리셋을 다시 선택하세요.'],
+    ['：额度用完或被限流，换个平台或明天再试',': You’ve hit a quota or rate limit. Try another provider or try again tomorrow.','：利用上限またはレート制限に達しました。別の提供元を使うか、明日もう一度試してください。',': Достигнут лимит. Попробуйте другого поставщика или повторите попытку завтра.','：사용 한도나 요청 제한에 도달했어요. 다른 제공업체를 선택하거나 내일 다시 시도하세요.'],
+    ['连不上 / 跨域 / 超时','Connection / cross-origin / timeout','接続・クロスオリジン・タイムアウト','Подключение / CORS / тайм-аут','연결 / 교차 출처 / 시간 초과'],
+    ['：换网络（校园网、公司网常拦），或开热点试试',': Try another network or a hotspot. School and work networks may block access.','：別のネットワークやテザリングを試してください。学校や職場の回線では制限されることがあります。',': Попробуйте другую сеть или точку доступа. Сети учебных заведений и компаний могут блокировать соединение.','：다른 네트워크나 핫스폿을 사용해 보세요. 학교나 회사 네트워크에서 차단할 수 있어요.'],
+    ['返回为空','Empty response','空の応答','Пустой ответ','빈 응답'],
+    ['：推理模型（reasoner）把 token 花在思考上，会自动重试一次',': The reasoning model may use its tokens on reasoning. Xiaobu retries once automatically.','：推論モデルが推論にトークンを使い切る場合があります。自動でもう一度試します。',': Модель могла потратить токены на рассуждение. Xiaobu автоматически повторит запрос один раз.','：추론에 토큰을 다 사용했을 수 있어요. 자동으로 한 번 다시 시도해요.'],
+    ['一直转圈','Still loading','読み込みが終わらない','Долгая загрузка','계속 로딩 중'],
+    ['：12 秒自动超时，会回落到本地规则，不影响记事',': After 12 seconds, Xiaobu switches to local handling so you can still save reminders.','：12秒でタイムアウトし、端末内の処理に切り替わります。予定は引き続き記録できます。',': Через 12 секунд Xiaobu переключится на локальную обработку. Напоминания можно будет записывать как обычно.','：12초가 지나면 기기 내 처리로 전환돼요. 알림은 계속 기록할 수 있어요.'],
+    ['对话·便宜','Chat · Lower cost','チャット・低コスト','Чат · Экономичный','채팅 · 저렴함'],
+    ['推理·更强','Reasoning · More capable','推論・高性能','Рассуждение · Мощнее','추론 · 고성능'],
+    ['8k·够用','8k · Everyday','8k・普段使い','8k · Повседневный','8k · 일상용'],
+    ['128k·长文','128k · Long text','128k・長文','128k · Длинные тексты','128k · 긴 글'],
+    ['最快·最省','Fastest · Lowest cost','最速・最安','Самый быстрый · Самый экономичный','가장 빠르고 저렴함'],
+    ['快','Fast','高速','Быстрый','빠름'],
+    ['均衡','Balanced','バランス','Сбалансированный','균형'],
+    ['最强','Most capable','高性能','Самый мощный','최고 성능'],
+    ['测试中…','Testing…','テスト中…','Проверка…','테스트 중…'],
+    ['连上了','Connected','接続できました','Подключено','연결됐어요'],
+    ['推理模型首字较慢','Reasoning models take longer to start','推論モデルは応答の開始が遅めです','Модель с рассуждением дольше начинает ответ','추론 모델은 응답을 시작하기까지 시간이 더 걸려요'],
+    ['只回了思考内容，也能用','Response contained reasoning only','推論内容のみ返されました','Получен только текст рассуждения','추론 내용만 응답했어요'],
+    ['测试失败','Test failed','テストに失敗しました','Проверка не удалась','테스트 실패'],
+    ['Key 无效或没权限','Invalid key or insufficient permissions','キーが無効か、権限がありません','Недействительный ключ или недостаточно прав','키가 잘못됐거나 권한이 없어요'],
+    ['模型名或地址不对','Invalid model name or address','モデル名かアドレスが正しくありません','Неверное имя модели или адрес','모델 이름 또는 주소가 잘못됐어요'],
+    ['额度用完或限流','Quota exceeded or rate limited','利用上限またはレート制限に達しました','Превышена квота или частота запросов','사용 한도 또는 요청 제한에 도달했어요'],
+    ['返回里没有内容','Empty response','応答が空でした','Получен пустой ответ','응답 내용이 비어 있어요'],
+    ['连接超时','Connection timed out','接続がタイムアウトしました','Время ожидания подключения истекло','연결 시간이 초과됐어요'],
+    ['连不上（网络或接口不允许跨域）','Could not connect. Check the network or API cross-origin permissions.','接続できません。ネットワークかAPIのクロスオリジン設定を確認してください。','Не удалось подключиться. Проверьте сеть или настройки доступа между источниками.','연결할 수 없어요. 네트워크 또는 API의 교차 출처 설정을 확인해 주세요.'],
+    ['先填 API Key','Enter your API key first','先にAPIキーを入力してください','Сначала введите ключ API','먼저 API 키를 입력하세요'],
+    ['接口地址要以 https:// 开头','Start the API URL with https://','API URLはhttps://で始めてください','Адрес API должен начинаться с https://','API 주소는 https://로 시작해야 해요'],
+    ['还差一个 Key，填完点「测一下」','Enter your API key, then run the test.','APIキーを入力してテストしてください。','Введите ключ API и запустите проверку.','API 키를 입력한 다음 테스트하세요.'],
+    ['自己填地址和模型名','Enter the API URL and model name','API URLとモデル名を入力してください','Введите адрес API и имя модели','API 주소와 모델 이름을 입력하세요'],
+    ['已选模型','Selected model','選択中のモデル','Выбранная модель','선택한 모델'],
+    ['记得点「测一下」','Run the connection test','接続テストを実行してください','Запустите проверку подключения','연결 테스트를 실행하세요'],
   ];
 
   const koreanOnly = {
-    '换个动作':'다른 동작 보기', '查看提醒':'알림 보기', '发送':'보내기', '语音':'음성', '语音输入':'음성 입력', '设置':'설정',
+    '换个动作':'다른 동작 보기', '查看提醒':'알림 보기', '语音输入':'음성 입력',
     '常用入口':'바로 가기', '新习惯名称':'새 습관 이름', '想坚持什么？比如 喝水':'어떤 습관을 들이고 싶나요? 예: 물 마시기',
     '暂无任务':'아직 할 일이 없어요', '今天清空了':'오늘 할 일을 모두 마쳤어요',
     '今天清空了 · 别的日子还有':'오늘 할 일을 마쳤어요 · 다른 날에 남은 할 일',
@@ -356,6 +420,21 @@
     if (exact) return exact[index];
     if (language === 'ko' && Object.hasOwn(koreanOnly, text)) return koreanOnly[text];
     if (language === 'ko' && element.id === 'accAvatar' && text === '游') return '게';
+    if (element.id === 'xbAiState') {
+      const label = value => dictionary.get(value)?.[index] ?? value;
+      const success = text.match(/^连上了 · (.*)（(\d+)ms(?: · (推理模型首字较慢))?）(?: · (只回了思考内容，也能用))?$/u);
+      if (success) {
+        const [, model, elapsed, reasoning, reasoningOnly] = success;
+        return [label('连上了'), model, elapsed+' ms', reasoning && label(reasoning), reasoningOnly && label(reasoningOnly)].filter(Boolean).join(' · ');
+      }
+      if (text.startsWith('失败：')) {
+        const detail = text.slice('失败：'.length);
+        const code = detail.match(/^(.*)（(\d{3})）$/u);
+        return label('测试失败') + ' · ' + (code ? `${label(code[1])} (${code[2]})` : label(detail));
+      }
+      const model = text.match(/^(已填入|已选) (.*)，(?:接着填 Key|记得点「测一下」)$/u);
+      if (model) return `${label('已选模型')} ${model[2]} · ${label(model[1] === '已填入' ? '先填 API Key' : '记得点「测一下」')}`;
+    }
     if (element.id === 'summaryTxt' && /[，·]/u.test(text)) {
       return text.split(/([，·])/u).map(part => {
         if (part === '，') return index === 2 ? '、' : ', ';

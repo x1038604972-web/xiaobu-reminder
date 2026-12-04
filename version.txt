@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb91
-cache   : xiaobu-20261204-xb91
+version : xb92
+cache   : xiaobu-20261204-xb92
 built   : 2026-12-04
-note    : 补齐日历、首页、习惯和提醒界面翻译
+note    : 补齐小步设置和房间台词翻译

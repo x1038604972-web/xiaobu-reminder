@@ -6,11 +6,14 @@
   const catchphrases = {
     'zh-CN':{full:'咕咕嘎嘎',short:['咕咕','嘎嘎','咕嘎','咕','嘎'],comma:'，',start:/^(?:(?:咕咕嘎嘎|咕咕|嘎嘎|咕嘎|咕|嘎)[，,、！!：:。？?]\s*)+/u},
     ko:{full:'꾸꾸꽥꽥',short:['꾸꾸','꽥꽥','꾸꽥','꾸','꽥'],comma:', ',start:/^(?:(?:꾸꾸꽥꽥|꾸꾸|꽥꽥|꾸꽥|꾸|꽥)[,.!?:]\s*)+/u},
+    ja:{full:'クークーガーガー',short:['クークー','ガーガー','クーガー','クー','ガー'],comma:'、',start:/^(?:(?:クークーガーガー|クークー|ガーガー|クーガー|クー|ガー)[、。！!？?]\s*)+/u},
+    en:{full:'Coo-coo quack-quack',short:['Coo-coo','Quack-quack','Coo-quack','Coo','Quack'],comma:', ',start:/^(?:(?:coo-coo quack-quack|coo-coo|quack-quack|coo-quack|coo|quack)[,.!?:]\s*)+/iu},
+    ru:{full:'Ку-ку кря-кря',short:['Ку-ку','Кря-кря','Ку-кря','Ку','Кря'],comma:', ',start:/^(?:(?:ку-ку кря-кря|ку-ку|кря-кря|ку-кря|ку|кря)[,.!?:]\s*)+/iu},
   };
   const sentenceBreak = /((?:[。！？!?；;]+|…{2,}|\.(?=\s|$))[」』”’）)]*[ \t]*(?:\r?\n[ \t]*)*|(?:\r?\n[ \t]*)+)/u;
   const listItem = /^(?:[-*•‣·]\s*|\d+(?:[.)]\s+|、\s*))/u;
 
-  function formatSpeech(text, locale='zh-CN') {
+  function formatSpeech(text, locale='zh-CN', {shortLine=false}={}) {
     const original = String(text ?? '');
     const style=catchphrases[locale];
     if(!style)return original;
@@ -20,7 +23,7 @@
 
     const parts = body.split(sentenceBreak);
     const sentences = parts.filter((part, index) => index % 2 === 0 && part.trim() && !listItem.test(part.trimStart()));
-    const long = body.replace(/\s/g, '').length >= 38 || sentences.length >= 3;
+    const long = !shortLine && (body.replace(/\s/g, '').length >= 38 || sentences.length >= 3);
     if (!long) {
       const index = Math.floor(Math.random() * (short.length + 1));
       return `${short[index] ?? full}${comma}${body}`;
