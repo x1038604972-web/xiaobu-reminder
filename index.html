@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>小步 · 说出来，就有人替你记住</title>
-<link rel="manifest" href="manifest.webmanifest?v=xb85">
-<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb85" media="(prefers-reduced-motion:no-preference)">
+<link rel="manifest" href="manifest.webmanifest?v=xb86">
+<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb86" media="(prefers-reduced-motion:no-preference)">
 <!-- 【Step1-B】supabase-js 2.45.4 自托管（MIT，见 vendor/LICENSE-supabase-js.txt），不再依赖 CDN -->
 <script defer src="vendor/supabase-js-2.45.4.min.js" onload="window.__sbSdkOk=1" onerror="window.__sbSdkFailed=1"></script>
 <link rel="icon" type="image/png" href="xiaobu-penguin-icon-192.png">
@@ -3963,10 +3963,7 @@ html:root #modal[data-reminder-level],.reminder-sample-card[data-reminder-level]
 @keyframes reminder-enter{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.reminder-banner,.reminder-sample-card{animation:none}#modal{transition:none}}
 
-.notify-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.notify-card-actions .mini-btn{min-height:44px;padding:7px 12px}
-.notify-card-actions .mini-btn[hidden]{display:none}
-.notify-card-actions #notifyTest{background:var(--brand-soft);color:var(--brand-ink)}
+.reminder-preview-mode{display:block;margin:4px auto 0}
 #reminderPreview[data-preview-mode="system"] .reminder-stage{align-items:start;min-height:213px}
 #reminderPreview[data-preview-mode="system"] .reminder-stage-bg{inset:18px;opacity:.58}
 .system-notice{
@@ -4124,15 +4121,15 @@ html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
 html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
 html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
-<link rel="stylesheet" href="profile-nav.css?v=xb85">
-<link rel="stylesheet" href="reminder-penguin.css?v=xb85">
-<script src="interface-language.js?v=xb85" defer></script>
-<script src="boot-walk.js?v=xb85" defer></script>
-<script src="reminder-penguin.js?v=xb85" defer></script>
-<link rel="stylesheet" href="penguin-onboarding.css?v=xb85">
-<script src="penguin-onboarding.js?v=xb85" defer></script>
-<link rel="stylesheet" href="registration.css?v=xb85">
-<script src="registration.js?v=xb85" defer></script>
+<link rel="stylesheet" href="profile-nav.css?v=xb86">
+<link rel="stylesheet" href="reminder-penguin.css?v=xb86">
+<script src="interface-language.js?v=xb86" defer></script>
+<script src="boot-walk.js?v=xb86" defer></script>
+<script src="reminder-penguin.js?v=xb86" defer></script>
+<link rel="stylesheet" href="penguin-onboarding.css?v=xb86">
+<script src="penguin-onboarding.js?v=xb86" defer></script>
+<link rel="stylesheet" href="registration.css?v=xb86">
+<script src="registration.js?v=xb86" defer></script>
 </head>
 <body>
 <div class="phone">
@@ -4183,7 +4180,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
     <div class="boot-stack">
       <div class="boot-mark">
         <img class="boot-mark__glyph" src="xiaobu-penguin.png" alt="">
-        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb85" aria-hidden="true" hidden></canvas>
+        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb86" aria-hidden="true" hidden></canvas>
       </div>
       <div class="boot-word">小步</div>
       <div class="boot-slogan">说出来，就有人替你记住</div>
@@ -4401,17 +4398,6 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
       </div>
       <div class="profile-divider" aria-hidden="true"></div>
       <div class="sec profile-panel" id="profileHomePanel" role="tabpanel" aria-labelledby="profileHomeTab">
-        <div class="set-card" id="notifyCard">
-          <div class="set-title">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
-            系统通知
-          </div>
-          <div class="set-desc" id="notifyStatus">尚未允许系统通知</div>
-          <div class="notify-card-actions">
-            <button class="mini-btn" id="notifyTest" type="button">预览系统通知</button>
-            <button class="mini-btn" id="notifyEnable" type="button" hidden>开启通知</button>
-          </div>
-        </div>
         <div class="set-card" data-set data-elder-extra>
           <div class="set-title">勿扰时段<svg class="chev" style="margin-left:auto" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
           <div class="set-desc dnd-desc"><label><input type="checkbox" id="dndOn"> 开启后，时段内只静默记录，不弹窗</label></div>
@@ -4443,7 +4429,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261204-xb85</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261204-xb86</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4766,6 +4752,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
       <button id="sendSystemPreview" type="button" hidden>发到这台设备</button>
     </div>
     <p class="system-preview-settings" id="systemPreviewStatus" role="status" hidden></p>
+    <button id="switchReminderPreviewMode" class="reminder-preview-link reminder-preview-mode" type="button">预览系统通知</button>
   </dialog>
 
   <div class="modal-mask" id="modalMask"></div>
@@ -4918,7 +4905,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb85"></script>
+<script src="family-groups.js?v=xb86"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -6352,7 +6339,7 @@ async function sendSystemPreview(){
   const level=previewLevel,status=$('systemPreviewStatus'),button=$('sendSystemPreview');
   systemPreviewPending=true;button.disabled=true;
   try{
-    const permission=await ensureNotify(false);
+    const permission=await ensureNotify();
     if(permission!=='granted'){
       status.textContent=notifyPermissionText(permission);
       return;
@@ -6402,11 +6389,12 @@ function openReminderPreview(level,mode='in-app'){
   const system=mode==='system',dialog=$('reminderPreview');
   dialog.dataset.previewMode=mode;
   $('reminderPreviewTitle').textContent=system?'系统通知预览':'提醒效果预览';
+  $('switchReminderPreviewMode').textContent=system?'返回应用内提醒':'预览系统通知';
   $('replayReminderPreview').hidden=system;
   $('sendSystemPreview').hidden=!system;
   $('systemPreviewStatus').hidden=!system;
   if(system&&!systemPreviewPending)$('systemPreviewStatus').textContent='系统样式和声音以手机设置为准。每次只发一条测试通知。';
-  dialog.showModal();
+  if(!dialog.open)dialog.showModal();
   renderReminderPreview(level);
 }
 function fireReminder(t){
@@ -6578,19 +6566,12 @@ function notifyPermissionText(permission){
   if(permission==='error')return '通知授权未完成，请重试';
   return '尚未允许系统通知';
 }
-function refreshNotifyStatus(){
-  const permission='Notification' in window?Notification.permission:'unsupported';
-  $('notifyStatus').textContent=notifyPermissionText(permission);
-  $('notifyEnable').hidden=permission!=='default';
-}
-async function ensureNotify(feedback=true){
+async function ensureNotify(){
   let permission='Notification' in window?Notification.permission:'unsupported';
   if(permission==='default'){
     try{permission=await Notification.requestPermission()}
     catch(e){permission='error'}
   }
-  refreshNotifyStatus();
-  if(feedback)toast(notifyPermissionText(permission));
   return permission;
 }
 /* ═══ 备份与恢复（backupVersion 2）═══════════════════════════════
@@ -8942,7 +8923,7 @@ navTabs.forEach(tab=>tab.onclick=()=>{
   document.querySelector('.scroll').scrollTop=0;
   activeTab=next;
   try{render()}catch(e){}       // 顶部 + 三个列表一起按焦点日重绘
-  if(next==='me'){refreshNotifyStatus();initDnd();renderAccount()}
+  if(next==='me'){initDnd();renderAccount()}
   if(next==='alerts'){try{renderHabits()}catch(e){}}
 });
 const mainScroll=document.querySelector('.scroll');
@@ -9428,6 +9409,7 @@ $('reminderPreview').onclose=()=>{
   window.xiaobuPenguinReminder?.stop($('reminderSample').firstElementChild);
 };
 $('replayReminderPreview').onclick=()=>renderReminderPreview(previewLevel);
+$('switchReminderPreviewMode').onclick=()=>openReminderPreview(previewLevel,reminderPreviewMode==='system'?'in-app':'system');
 $('reminderPreviewLevels').onclick=e=>{
   const button=e.target.closest('[data-preview-level]');
   if(button)renderReminderPreview(+button.dataset.previewLevel);
@@ -9757,8 +9739,6 @@ $('familyNotice').oncancel=e=>{e.preventDefault();acknowledgeFamilyNotice()};
 window.addEventListener('focus',syncFamilyInbox);
 document.addEventListener('visibilitychange',syncFamilyInbox);
 setInterval(syncFamilyInbox,20000);
-$('notifyTest').onclick=()=>openReminderPreview(1,'system');
-$('notifyEnable').onclick=()=>ensureNotify();
 $('sendSystemPreview').onclick=sendSystemPreview;
 $('exportBtn').onclick=exportData;
 $('importBtn').onclick=()=>$('importFile').click();
@@ -9918,7 +9898,7 @@ $('sheet').addEventListener('touchend',()=>{
 });
 if(!SpeechRec)$('micBtn').title='当前浏览器不支持语音识别';
 applyAuthVisibility();
-initVisualStyle();initTheme();initDoneFx();initFxSound();initDoneVibe();loadAccounts();loadSbConfig();load();loadHabits();buildTimeChips();render();refreshNotifyStatus();initDnd();renderAccount();
+initVisualStyle();initTheme();initDoneFx();initFxSound();initDoneVibe();loadAccounts();loadSbConfig();load();loadHabits();buildTimeChips();render();initDnd();renderAccount();
 if(AUTH_VISIBLE){showWelcome()}
 else{try{localStorage.setItem(WELCOME_KEY,'1')}catch(e){}}
 bootHooks();setTimeout(()=>{closeBoot();setTimeout(closeAd,260)},1900);
@@ -9931,7 +9911,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if(!window.xiaobuTourPractice&&'serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261204-xb85').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261204-xb86').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -13853,7 +13833,6 @@ function execRemote(a, modelReply, userText) {
       }
     } catch (e) {}
 
-    try { window.refreshNotifyStatus(); } catch (e) {}
     setTimeout(handleActParam, 400);
   }
 
