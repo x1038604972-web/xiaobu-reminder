@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb92
-cache   : xiaobu-20261204-xb92
-built   : 2026-12-04
-note    : 补齐小步设置和房间台词翻译
+version : xb93
+cache   : xiaobu-20261205-xb93
+built   : 2026-12-05
+note    : 首页快速添加与记事小步

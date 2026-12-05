@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>小步 · 说出来，就有人替你记住</title>
-<link rel="manifest" href="manifest.webmanifest?v=xb92">
-<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb92" media="(prefers-reduced-motion:no-preference)">
+<link rel="manifest" href="manifest.webmanifest?v=xb93">
+<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb93" media="(prefers-reduced-motion:no-preference)">
 <!-- 【Step1-B】supabase-js 2.45.4 自托管（MIT，见 vendor/LICENSE-supabase-js.txt），不再依赖 CDN -->
 <script defer src="vendor/supabase-js-2.45.4.min.js" onload="window.__sbSdkOk=1" onerror="window.__sbSdkFailed=1"></script>
 <link rel="icon" type="image/png" href="xiaobu-penguin-icon-192.png">
@@ -4121,16 +4121,18 @@ html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
 html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
 html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
-<link rel="stylesheet" href="profile-nav.css?v=xb92">
-<link rel="stylesheet" href="reminder-penguin.css?v=xb92">
-<script src="interface-language.js?v=xb92" defer></script>
-<script src="boot-walk.js?v=xb92" defer></script>
-<script src="reminder-penguin.js?v=xb92" defer></script>
-<link rel="stylesheet" href="penguin-onboarding.css?v=xb92">
-<script src="penguin-onboarding.js?v=xb92" defer></script>
-<link rel="stylesheet" href="registration.css?v=xb92">
-<script src="registration.js?v=xb92" defer></script>
-<link rel="stylesheet" href="assistant-room/room.css?v=xb92">
+<link rel="stylesheet" href="profile-nav.css?v=xb93">
+<link rel="stylesheet" href="reminder-penguin.css?v=xb93">
+<script src="interface-language.js?v=xb93" defer></script>
+<script src="boot-walk.js?v=xb93" defer></script>
+<script src="reminder-penguin.js?v=xb93" defer></script>
+<link rel="stylesheet" href="penguin-onboarding.css?v=xb93">
+<script src="penguin-onboarding.js?v=xb93" defer></script>
+<link rel="stylesheet" href="registration.css?v=xb93">
+<script src="registration.js?v=xb93" defer></script>
+<link rel="stylesheet" href="assistant-room/room.css?v=xb93">
+<link rel="stylesheet" href="home-upgrade/layout.css?v=xb93">
+<script src="home-upgrade/layout.js?v=xb93" defer></script>
 </head>
 <body>
 <div class="phone">
@@ -4181,7 +4183,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
     <div class="boot-stack">
       <div class="boot-mark">
         <img class="boot-mark__glyph" src="xiaobu-penguin.png" alt="">
-        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb92" aria-hidden="true" hidden></canvas>
+        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb93" aria-hidden="true" hidden></canvas>
       </div>
       <div class="boot-word">小步</div>
       <div class="boot-slogan">说出来，就有人替你记住</div>
@@ -4430,7 +4432,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
           <div class="set-detail">
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261204-xb92</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261205-xb93</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4907,7 +4909,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb92"></script>
+<script src="family-groups.js?v=xb93"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -5704,6 +5706,7 @@ function render(){
     if($('view-calendar').classList.contains('on'))renderCalendar();
     else renderProgressV2();
   }catch(e){}
+  window.xiaobuHomeLayout?.afterRender();
 }
 
 /* ── UI v2 交互 ───────────────────────────────────────────── */
@@ -6231,8 +6234,10 @@ function nextTs(t){
 }
 function recordHistory(t,isRepeat){
   if(!Array.isArray(meta.history))meta.history=[];
-  meta.history.push({title:t.title,at:Date.now(),repeat:!!isRepeat});
+  const record={title:t.title,at:Date.now(),repeat:!!isRepeat};
+  meta.history.push(record);
   if(meta.history.length>500)meta.history=meta.history.slice(-500);
+  return record;
 }
 function closeTaskEditors(id){
   // 备注就地编辑器
@@ -6257,6 +6262,7 @@ function closeTaskEditors(id){
 }
 function toggleDone(id,skipFx){
   const t=tasks.find(x=>x.id===id);if(!t)return;
+  const owner=tasks;
   const card=document.querySelector('.card[data-id="'+id+'"]')||document.querySelector('.v2-task[data-v2id="'+id+'"]');
   const goingDone=!t.done;
   if(goingDone)closeTaskEditors(id);   // 一完成就收起编辑浮层
@@ -6266,6 +6272,7 @@ function toggleDone(id,skipFx){
     card.classList.add('shattering');
   };
   const commit=()=>{
+    if(owner!==tasks||!tasks.includes(t)||t.done===goingDone)return;
     if(!t.done&&t.repeat&&t.repeat!=='none'){
       t.completedCount=(t.completedCount||0)+1;recordHistory(t,true);
       const nx=nextTs(t);
@@ -6279,9 +6286,9 @@ function toggleDone(id,skipFx){
       toast('已完成，已划到已完成 · 下次：'+fullTime(nx),'success');return;
     }
     t.done=!t.done;window.familyHub?.queue(t);
-    if(t.done)recordHistory(t,false);
+    const record=t.done?recordHistory(t,false):null;
     save();render();
-    if(t.done)playDoneVibe(doneVibe);
+    if(record){playDoneVibe(doneVibe);window.xiaobuHomeLayout?.taskCompleted(t,record)}
   };
   if(goingDone&&!skipFx&&card){
     burst();setTimeout(commit,420);
@@ -9916,7 +9923,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if(!window.xiaobuTourPractice&&'serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261204-xb92').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261205-xb93').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -11172,7 +11179,7 @@ try{
     if(window.xiaobuTourPractice){
       setTimeout(function () { if(S.open) X$('xbText').focus({preventScroll:true}); }, 320);
     }else if(!X$('xb').dataset.roomMounted){
-      assistantRoomModule??=import('./assistant-room/room.js?v=xb92');
+      assistantRoomModule??=import('./assistant-room/room.js?v=xb93');
       assistantRoomModule.then(({mountAssistantRoom})=>{
         if(S.open)mountAssistantRoom(window.XiaoBu);
       }).catch(()=>{

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="264" height="246" viewBox="0 0 264 246">
+  <defs>
+    <g id="penguin">
+      <path fill="currentColor" fill-rule="evenodd" d="M3 19c1.2-2.3 2.7-3.5 3.1-6.5C6.7 7.3 10.2 4 14.3 4c3.8 0 6.7 2.6 6.7 6 0 1.8-1 3.3-1.4 4.5-.6 1.7.1 3.7 1.4 5.5H3zm8.4-.7h7c-.8-1.6-1.2-3.3-.6-4.8.4-1.2 1.1-2.2 1.1-3.5 0-1.7-1.3-2.8-2.9-2.8-2.7 0-4.7 2.6-4.4 5.1.3 2.1 1 3.7-.2 6z"/>
+      <path d="m19.8 9.4 2.7.4-2.9 2.1" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/>
+      <circle cx="16.5" cy="10.2" r=".85" fill="currentColor"/>
+    </g>
+    <g id="dried-fish" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+      <path d="M12 6 8.2 2.4h7.6L12 6Zm0 0c-2.7 3.1-5.1 7.1-4.8 10.9.2 2.7 2 4.3 4.8 4.3s4.6-1.6 4.8-4.3C17.1 13.1 14.7 9.1 12 6Z"/>
+      <path d="M12 9v4.2m0-1.7-1.8-1m1.8 2.8 1.8-1" stroke-width="1.4"/>
+      <circle cx="12" cy="17" r=".8" fill="currentColor" stroke="none"/>
+    </g>
+    <g id="egg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+      <path d="M20 14.3c0 4.2-3.4 7.2-8 7.2s-8-3-8-7.2C4 9.8 7.4 2.7 12 2.7s8 7.1 8 11.6Z"/>
+      <path d="M8.4 12.1a7 7 0 0 0-.6 2.5" stroke-width="1.7"/>
+    </g>
+    <g id="mitten" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+      <path d="M9.6 18.2c-1.8-.8-3.9-2.5-5.1-4.4-.9-1.4-.6-2.7.5-3.4 1-.6 2-.4 2.8.5l1.4 1.6V6.4c0-2.6 1.8-4 4-4 2.4 0 4.2 1.9 4.2 4.5v6.7c0 2.1-.7 3.4-1.7 4.5m-6.1-.4h6.1v3.6H9.6z"/>
+      <path d="M11.6 20.8v-1.1m2.1 1.1v-1.1" stroke-width="1.1"/>
+    </g>
+  </defs>
+  <g color="#758275" opacity=".18">
+    <use href="#penguin" transform="translate(15 19) rotate(12 12 12)"/>
+    <use href="#egg" transform="translate(113 12) rotate(-13 12 12) scale(.94)"/>
+    <use href="#mitten" transform="translate(202 32) rotate(17 12 12)"/>
+    <use href="#dried-fish" transform="translate(66 83) rotate(-16 12 12)"/>
+    <use href="#penguin" transform="translate(160 100) rotate(9 12 12) scale(.95)"/>
+    <use href="#egg" transform="translate(233 110) rotate(15 12 12) scale(.92)"/>
+    <use href="#mitten" transform="translate(10 152) rotate(-17 12 12)"/>
+    <use href="#dried-fish" transform="translate(104 163) rotate(11 12 12)"/>
+    <use href="#mitten" transform="translate(204 172) rotate(-14 12 12) scale(.93)"/>
+    <use href="#egg" transform="translate(51 209) rotate(14 12 12)"/>
+    <use href="#penguin" transform="translate(151 218) rotate(-11 12 12)"/>
+    <use href="#dried-fish" transform="translate(228 225) rotate(13 12 12) scale(.84)"/>
+  </g>
+</svg>
