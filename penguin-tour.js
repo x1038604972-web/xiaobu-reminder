@@ -9,12 +9,9 @@
     ['认识家庭组','到「我的」找家庭组，可以给家人添加提醒。','[data-tab="me"]']
   ];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const pace = {
-    ringTravel: 360,
-    targetHold: 1200,
-    screenHold: 900,
-    keystroke: 130,
-    writtenHold: 700
+  const timing = {
+    early: {targetHold:1050,screenHold:650,keystroke:125,writtenHold:750},
+    later: {targetHold:1400,screenHold:900,keystroke:145,writtenHold:1000}
   };
   const guide = document.createElement('aside');
   guide.className = 'live-guide';
@@ -35,10 +32,6 @@
   ring.className = 'live-guide-focus';
   ring.hidden = true;
   ring.setAttribute('aria-hidden','true');
-  const panels = document.createElement('span');
-  panels.className = 'live-guide-dim-panels';
-  panels.append(...Array.from({length:4},()=>document.createElement('i')));
-  ring.append(panels);
   const shade = document.createElement('div');
   shade.className = 'live-guide-shade';
   shade.setAttribute('aria-hidden','true');
@@ -53,8 +46,11 @@
   let reminder;
   let operation;
   let pointed;
-  let previousRect;
   let restoreFamilyContext;
+
+  function playbackPace() {
+    return step<2 ? timing.early : timing.later;
+  }
 
   const familyDialog = get('#familyDialog');
   const closeControl = control('close');
@@ -105,12 +101,12 @@
   }
 
   function moveGuideIntoFamily() {
+    clearFocus();
     familyDialog.append(shade,ring,guide);
     guide.classList.add('live-guide-in-family');
     ring.classList.add('live-guide-focus-in-family');
     closeControl.focus({preventScroll:true});
     moveRing(null);
-    previousRect=undefined;
   }
 
   function leaveFamily() {
@@ -122,14 +118,18 @@
     document.body.append(shade,ring,guide);
     restoreFamilyContext();
     restoreFamilyContext=undefined;
-    pointed=null;
-    previousRect=undefined;
-    ring.hidden=true;
+    clearFocus();
   }
 
   function speak(message) {
     window.xiaobuSpeech.type(guide.querySelector('.live-guide-line'),'咕咕嘎嘎，'+message,{delay:35});
     window.xiaobuPenguinReminder?.play(guide);
+  }
+
+  function clearFocus() {
+    pointed=null;
+    ring.getAnimations().forEach(animation=>animation.cancel());
+    ring.hidden=true;
   }
 
   function moveRing(target, animated = false) {
@@ -141,39 +141,33 @@
       const position=nearTop?familyDialog.clientHeight-guide.offsetHeight-10:56;
       guide.style.top=(familyDialog.scrollTop+Math.max(6,position))+'px';
     }
-    if(!target?.isConnected || guide.hidden || target.closest('#modal:not(.on)')) {
+    if(!target?.isConnected || guide.hidden || !target.getClientRects().length ||
+      target.closest('#sheet:not(.on),#modal:not(.on),#xb:not(.on),.view:not(.on),dialog:not([open])')) {
       ring.hidden = true;
       return;
     }
-    const rect = {
-      x:Math.max(2,bounds.left-4), y:Math.max(2,bounds.top-4),
-      w:Math.min(innerWidth-4,bounds.width+8), h:bounds.height+8
-    };
-    if (!bounds.width || !bounds.height || bounds.bottom < (container?.top||2) ||
-        bounds.top > (container?.bottom||innerHeight-2)) {
+    const scroller=target.closest('.editor-scroll,.scroll,#familyDialog');
+    const area=scroller?.getBoundingClientRect();
+    const x=Math.max(3,bounds.left-4,area?.left??0);
+    const y=Math.max(3,bounds.top-4,area?.top??0);
+    const w=Math.min(innerWidth-3,bounds.right+4,area?.right??innerWidth)-x;
+    const h=Math.min(innerHeight-3,bounds.bottom+4,area?.bottom??innerHeight)-y;
+    if (w<4 || h<4) {
       ring.hidden = true;
       return;
     }
-    if(inFamily) {
-      rect.x+=familyDialog.scrollLeft-container.left-familyDialog.clientLeft;
-      rect.y+=familyDialog.scrollTop-container.top-familyDialog.clientTop;
-    }
-    const nearTop = bounds.top < innerHeight * .46;
-    guide.dataset.side = nearTop ? 'bottom' : 'top';
-    const to='translate('+rect.x+'px,'+rect.y+'px)';
-    const from=previousRect;
-    ring.hidden = false;
-    ring.style.width=rect.w+'px';
-    ring.style.height=rect.h+'px';
-    ring.style.transform=to;
-    previousRect=rect;
-    ring.getAnimations().forEach(animation=>animation.cancel());
-    if(animated && !motion.matches && from &&
-        (from.x!==rect.x || from.y!==rect.y || from.w!==rect.w || from.h!==rect.h)) {
-      const start='translate('+from.x+'px,'+from.y+'px) scale('+from.w/rect.w+','+from.h/rect.h+')';
-      ring.animate([{transform:start},{transform:to+' scale(1,1)'}],
-        {duration:pace.ringTravel,easing:'cubic-bezier(.25,.72,.25,1)'});
-    }
+    const left=inFamily?x+familyDialog.scrollLeft-container.left-familyDialog.clientLeft:x;
+    const top=inFamily?y+familyDialog.scrollTop-container.top-familyDialog.clientTop:y;
+    const showAboveNavigation = !operation && target.closest('#mainNav');
+    guide.dataset.side = bounds.top < innerHeight * .46 || showAboveNavigation ? 'bottom' : 'top';
+    ring.style.width=w+'px';
+    ring.style.height=h+'px';
+    ring.style.transform='translate('+left+'px,'+top+'px)';
+    const radius=parseFloat(getComputedStyle(target).borderTopLeftRadius)||0;
+    const roundIcon=radius>100||getComputedStyle(target).borderTopLeftRadius.endsWith('%');
+    ring.style.borderRadius=Math.min(h/2,roundIcon?h/2:Math.max(8,radius+3))+'px';
+    ring.hidden=false;
+    if(animated && !motion.matches) ring.animate([{borderColor:'transparent'},{}], {duration:130,easing:'ease-out'});
   }
   window.addEventListener('resize',()=>moveRing(pointed));
   document.addEventListener('scroll',()=>moveRing(pointed),{capture:true,passive:true});
@@ -204,10 +198,10 @@
     throw Error('Tour target unavailable: '+selector);
   }
   async function focus(selector,signal,scroll=true) {
+    clearFocus();
     const target=await find(selector,signal);
-    pointed=target;
     if(scroll) {
-      const scroller=target.closest('.sheet.on,.scroll,#xbBody,.modal.on,#familyDialog[open]');
+      const scroller=target.closest('.editor-scroll,.sheet.on,.scroll,#xbBody,.modal.on,#familyDialog[open]');
       if(scroller) {
         const area=scroller.getBoundingClientRect();
         const box=target.getBoundingClientRect();
@@ -219,28 +213,25 @@
     window.scrollTo(0,0);
     get('.app').scrollTop=0;
     get('.phone').scrollTop=0;
+    pointed=target;
     moveRing(target,true);
-    await pause(pace.targetHold+(motion.matches?0:pace.ringTravel),signal);
+    await pause(playbackPace().targetHold,signal);
     return target;
   }
   async function tap(selector,signal,{scroll=true,keepHighlight=false} = {}) {
     const target=await focus(selector,signal,scroll);
-    if(!keepHighlight) {
-      pointed=null;
-      previousRect=undefined;
-      ring.getAnimations().forEach(animation=>animation.cancel());
-      ring.hidden=true;
-    }
+    if(!keepHighlight) clearFocus();
     if(target.matches('button[type="submit"]') && target.form) {
       // Practice keeps native form navigation disabled, but still runs the app's submit handler.
       if(!target.form.reportValidity()) throw Error('Tour form could not be submitted: '+selector);
       target.form.dispatchEvent(new SubmitEvent('submit',{bubbles:true,cancelable:true,submitter:target}));
     } else target.click();
     if(selector==='#familyEntry' && familyDialog.open) moveGuideIntoFamily();
-    await pause(pace.screenHold,signal);
+    await pause(playbackPace().screenHold,signal);
   }
   async function type(selector,value,signal) {
     const input=await focus(selector,signal);
+    const pace=playbackPace();
     demoInput=input;
     input.focus({preventScroll:true});
     input.value='';
@@ -293,9 +284,7 @@
     if(!reminder || reminderModal.classList.contains('on')) return;
     const result=reminder.action || (task()?.ts!==reminder.tempTs?'postponed':'dismissed');
     operation?.abort();
-    pointed=null;
-    previousRect=undefined;
-    ring.hidden=true;
+    clearFocus();
     guide.dataset.side='bottom';
     restoreReminder();
     if(step!==1 || guide.hidden) return;
@@ -328,11 +317,11 @@
     const added=tasks.find(item=>!ids.has(item.id) && item.title===title);
     if(!added) throw Error('Could not save the tour task');
     practiceId=added.id;
-    pointed=null;
-    ring.hidden=true;
+    clearFocus();
   }
 
   async function demonstrate(signal) {
+    clearFocus();
     leaveFamily();
     restoreReminder();
     if(get('#sheet').classList.contains('on')) closeSheet();
@@ -368,6 +357,7 @@
     }
     await createTask(signal,false);
     if(step===1){
+      const pace=playbackPace();
       const item=task();
       const tempTs=Date.now()-100;
       const session={tempTs,alreadyDone:item.done,original:{ts:item.ts,lv:item.lv,notified:item.notified,
@@ -400,19 +390,25 @@
       speak('日历上的日期可以点开，查看当天的安排。');
     }else{
       await tap('#xiaobuBtn',signal,{scroll:false});
+      await find('#xb.on .room-stage[data-activity] .room-mascot:not([hidden])',signal);
+      await pause(playbackPace().screenHold,signal);
       await type('#xbText','明天 9 点提醒我交作业',signal);
       await tap('#xbSend',signal,{scroll:false});
       speak('在对话里也能记一件事，刚才那条已经提交给小步了。');
+      await find('#xb .room-response-card:not([hidden])',signal);
+      await focus('#xb .room-bubble:not([hidden])',signal,false);
     }
   }
 
   function showStep(index){
+    clearFocus();
     leaveFamily();
     restoreReminder();
     if(get('#sheet').classList.contains('on')) closeSheet();
     if(window.XiaoBu?._state.open) window.XiaoBu.close();
+    if(calSelected) get('#backToday').click();
+    v2GoTab('today');
     step=index;
-    previousRect=undefined;
     const [heading,message,selector]=stages[step];
     guide.querySelector('.live-guide-step').textContent=(step+1)+' / '+stages.length+' · '+heading;
     control('back').disabled=step===0;
@@ -426,7 +422,7 @@
   function leave() {
     operation?.abort();
     guide.hidden=true;
-    ring.hidden=true;
+    clearFocus();
     leaveFamily();
     restoreReminder();
     window.xiaobuSpeech.stop(guide.querySelector('.live-guide-line'));

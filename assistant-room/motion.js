@@ -30,6 +30,7 @@ const paths = {
 
 function loadImage(url) {
   const img=new Image();
+  if(window.xiaobuTourRefresh)img.crossOrigin='anonymous';
   img.src=url;
   return img.decode().then(()=>img);
 }

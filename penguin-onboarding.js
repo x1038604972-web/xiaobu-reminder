@@ -184,6 +184,7 @@
   // The opaque-origin frame gets its own throwaway storage. Its CSP also disables cloud calls.
   function initializePractice(){
     window.xiaobuTourPractice=true;
+    window.xiaobuTourRefresh=true;
     function storage(){
       const entries=new Map();
       return {
@@ -234,7 +235,7 @@
       frame.setAttribute('sandbox','allow-scripts');
       frame.srcdoc=html.replace(head,marker=>marker+
         `<meta http-equiv="Content-Security-Policy" content="${csp}"><base href="${baseHref}"><script>(${initializePractice.toString()})();</script>`)
-        .replace('</body>','<script defer src="penguin-tour.js?v=xb93"></script></body>');
+        .replace('</body>','<script defer src="penguin-tour.js?v=xb95"></script></body>');
       practice.append(frame);
     }catch{
       if(!attempt.signal.aborted) {

@@ -1,5 +1,5 @@
 (() => {
-  if (window.xiaobuTourPractice) return;
+  if(window.xiaobuTourPractice&&!window.xiaobuTourRefresh) return;
   const searchIcon='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>';
   const plusIcon='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 
@@ -13,7 +13,7 @@
     el('v2Home').insertAdjacentHTML('beforeend',`
       <section class="up-overview" aria-label="今日任务概览">
         <dl><div><dd id="upToday">0</dd><dt>今日待办</dt></div><div><dd id="upOverdue">0</dd><dt>已逾期</dt></div><div><dd id="upDone">0</dd><dt>今天完成</dt></div></dl>
-        <img src="home-upgrade/xiaobu-writing.webp?v=xb94" alt="" width="90" height="90">
+        <img src="home-upgrade/xiaobu-writing.webp?v=xb95" alt="" width="90" height="90">
       </section>
       <button type="button" id="upOpenCapture" class="up-capture-launch"><span class="up-capture-icon">${plusIcon}</span><span><strong>快速添加</strong><small>比如，明早提醒我交作业</small></span><span class="up-arrow" aria-hidden="true">↗</span></button>
       <div class="up-notice" data-up-notice hidden role="status"></div>`);

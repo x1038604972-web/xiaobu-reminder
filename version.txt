@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb94
-cache   : xiaobu-20261205-xb94
+version : xb95
+cache   : xiaobu-20261205-xb95
 built   : 2026-12-05
-note    : 新增任务页、底部加号直达、记事小步更新
+note    : 新手导览使用当前界面并放慢演示节奏
