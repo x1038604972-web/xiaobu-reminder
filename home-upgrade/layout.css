@@ -25,7 +25,7 @@ html[data-home-upgrade][data-mode="dark"] {
 .up-dialog [hidden],html[data-home-upgrade] :is([data-up-notice],.v2-task,.v2-group,.up-list-empty)[hidden] { display:none!important }
 html[data-home-upgrade]:root .app,
 html[data-home-upgrade]:root .app:has(#view-me.on) { background-color:var(--up-paper);color:var(--up-ink) }
-html[data-home-upgrade]:not([data-elder="on"]):root .app { background-image:url("pattern.svg?v=xb109");background-blend-mode:normal }
+html[data-home-upgrade]:not([data-elder="on"]):root .app { background-image:url("pattern.svg?v=xb110");background-blend-mode:normal }
 html[data-home-upgrade] :is(#view-today,#view-alerts,#view-calendar) .sec::before { display:none!important }
 html[data-home-upgrade] #view-today > .sec { margin-top:22px }
 html[data-home-upgrade] .sec-head { margin-bottom:10px }
@@ -65,7 +65,7 @@ html[data-home-upgrade] #overdueSec .sec-title { color:var(--up-red) }
 html[data-home-upgrade] #view-today :is(.card,.empty) { margin-bottom:8px }
 html[data-home-upgrade] #view-today .card { border-radius:15px;padding-block:11px;min-height:0 }
 html[data-home-upgrade] #view-today .card .title { font-size:15px }
-#view-today .up-upcoming h3 { margin:15px 0 8px;font-size:15px;color:var(--up-muted) }
+#view-today .up-upcoming .sec-title { margin:15px 0 8px }
 html[data-home-upgrade] #view-today .card .task-meta { row-gap:3px;margin-top:3px }
 html[data-home-upgrade] #view-today .card .task-meta .tag { font-size:11px }
 html[data-home-upgrade] #view-today .card-tools { margin-top:5px }

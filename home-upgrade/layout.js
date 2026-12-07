@@ -138,8 +138,14 @@
       el('upTaskSearch').value='';v2Filter='all';showPane('tasks');
       render();capture.close();
       notify('已记下',task.title,'查看任务',()=>{
+        el('upTaskSearch').value='';
         v2GoTab('alerts','all');showPane('tasks');
-        el('v2Groups').querySelector('[data-v2id="'+CSS.escape(task.id)+'"]')?.scrollIntoView({block:'nearest'});
+        requestAnimationFrame(()=>{
+          const row=el('v2Groups').querySelector('[data-v2id="'+CSS.escape(task.id)+'"]');
+          if(!row)return;
+          setV2GroupClosed(row.closest('.v2-group'),false);
+          row.scrollIntoView({block:'nearest'});
+        });
       });
     };
     document.querySelectorAll('[data-up-close]').forEach(button=>button.onclick=()=>button.closest('dialog').close());
@@ -210,7 +216,7 @@
         if(count)count.textContent=`${search?visible:rows.length} 件`;
         group.hidden=!visible;
         matches+=visible;
-        if(search&&visible)group.classList.remove('closed');
+        setV2GroupClosed(group,!(search&&visible)&&v2FoldedGroups.has(group.dataset.v2group));
       }
       el('upNoResults').hidden=!search||matches>0;
     }
