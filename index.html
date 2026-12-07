@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>小步 · 说出来，就有人替你记住</title>
-<link rel="manifest" href="manifest.webmanifest?v=xb105">
-<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb105" media="(prefers-reduced-motion:no-preference)">
+<link rel="manifest" href="manifest.webmanifest?v=xb106">
+<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb106" media="(prefers-reduced-motion:no-preference)">
 <!-- 【Step1-B】supabase-js 2.45.4 自托管（MIT，见 vendor/LICENSE-supabase-js.txt），不再依赖 CDN -->
 <script defer src="vendor/supabase-js-2.45.4.min.js" onload="window.__sbSdkOk=1" onerror="window.__sbSdkFailed=1"></script>
 <link rel="icon" type="image/png" href="xiaobu-penguin-icon-192.png">
@@ -1254,7 +1254,7 @@ html[data-mode="auto"] .v2-cat-i{background:#4c5952;border-radius:50%}
 .v2-group.closed .caret{transform:rotate(-90deg)}
 .v2-group.closed .v2-group-b{display:none}
 .v2-task{display:flex;align-items:flex-start;gap:11px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-item);padding:12px 13px;box-shadow:var(--shadow-soft);margin-bottom:8px}
-.v2-task .ring{cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent;transition:transform .12s var(--ease);width:22px;height:22px;border-radius:50%;border:1.8px solid var(--line);flex:0 0 auto;margin-top:1px;display:grid;place-items:center;color:transparent;font-size:11px}
+.v2-task .ring{cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent;transition:transform .12s var(--ease);width:22px;height:22px;border-radius:50%;border:2px solid var(--check-ring);flex:0 0 auto;margin-top:1px;display:grid;place-items:center;color:transparent;font-size:11px}
 .v2-task .ring.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .v2-task .ring.doing{border-color:var(--amber)}
 /* 圆圈的可点范围扩到 44px（视觉仍是 22px），拇指也点得准 */
@@ -2901,7 +2901,7 @@ html[data-mode="dark"] .top .date,html[data-mode="dark"] .top .summary{text-shad
   border:1px solid var(--line);box-shadow:var(--shadow-sm,0 2px 8px rgba(35,32,28,.05));
 }
 .habit-check{
-  width:30px;height:30px;flex:none;border-radius:50%;border:2px solid var(--line2);
+  width:30px;height:30px;flex:none;border-radius:50%;border:2px solid var(--hb-acc);
   background:transparent;color:transparent;font-size:15px;font-weight:900;line-height:1;
   display:flex;align-items:center;justify-content:center;cursor:pointer;
   transition:background .18s var(--ease),border-color .18s,color .18s,transform .12s var(--ease);
@@ -4121,20 +4121,20 @@ html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
 html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
 html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
-<link rel="stylesheet" href="profile-nav.css?v=xb105">
-<link rel="stylesheet" href="reminder-penguin.css?v=xb105">
-<script src="interface-language.js?v=xb105" defer></script>
-<script src="boot-walk.js?v=xb105" defer></script>
-<script src="reminder-penguin.js?v=xb105" defer></script>
-<link rel="stylesheet" href="penguin-onboarding.css?v=xb105">
-<script src="penguin-onboarding.js?v=xb105" defer></script>
-<link rel="stylesheet" href="registration.css?v=xb105">
-<script src="registration.js?v=xb105" defer></script>
-<link rel="stylesheet" href="assistant-room/room.css?v=xb105">
-<link rel="stylesheet" href="home-upgrade/layout.css?v=xb105">
-<script src="home-upgrade/layout.js?v=xb105" defer></script>
-<link rel="stylesheet" href="home-upgrade/task-editor.css?v=xb105">
-<script src="home-upgrade/task-editor.js?v=xb105" defer></script>
+<link rel="stylesheet" href="profile-nav.css?v=xb106">
+<link rel="stylesheet" href="reminder-penguin.css?v=xb106">
+<script src="interface-language.js?v=xb106" defer></script>
+<script src="boot-walk.js?v=xb106" defer></script>
+<script src="reminder-penguin.js?v=xb106" defer></script>
+<link rel="stylesheet" href="penguin-onboarding.css?v=xb106">
+<script src="penguin-onboarding.js?v=xb106" defer></script>
+<link rel="stylesheet" href="registration.css?v=xb106">
+<script src="registration.js?v=xb106" defer></script>
+<link rel="stylesheet" href="assistant-room/room.css?v=xb106">
+<link rel="stylesheet" href="home-upgrade/layout.css?v=xb106">
+<script src="home-upgrade/layout.js?v=xb106" defer></script>
+<link rel="stylesheet" href="home-upgrade/task-editor.css?v=xb106">
+<script src="home-upgrade/task-editor.js?v=xb106" defer></script>
 </head>
 <body>
 <div class="phone">
@@ -4185,7 +4185,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
     <div class="boot-stack">
       <div class="boot-mark">
         <img class="boot-mark__glyph" src="xiaobu-penguin.png" alt="">
-        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb105" aria-hidden="true" hidden></canvas>
+        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb106" aria-hidden="true" hidden></canvas>
       </div>
       <div class="boot-word">小步</div>
       <div class="boot-slogan">说出来，就有人替你记住</div>
@@ -4421,7 +4421,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
             </details>
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261207-xb105</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261207-xb106</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4898,7 +4898,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb105"></script>
+<script src="family-groups.js?v=xb106"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -9901,7 +9901,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if(!window.xiaobuTourPractice&&'serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261207-xb105').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261207-xb106').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -11157,7 +11157,7 @@ try{
     if(window.xiaobuTourPractice&&!window.xiaobuTourRefresh){
       setTimeout(function () { if(S.open) X$('xbText').focus({preventScroll:true}); }, 320);
     }else if(!X$('xb').dataset.roomMounted){
-      assistantRoomModule??=import('./assistant-room/room.js?v=xb105');
+      assistantRoomModule??=import('./assistant-room/room.js?v=xb106');
       assistantRoomModule.then(({mountAssistantRoom})=>{
         if(S.open)mountAssistantRoom(window.XiaoBu);
       }).catch(()=>{

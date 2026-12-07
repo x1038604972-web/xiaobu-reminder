@@ -1,6 +1,6 @@
 (() => {
   if(window.xiaobuTourPractice&&!window.xiaobuTourRefresh) return;
-  const asset='home-upgrade/xiaobu-writing.webp?v=xb105';
+  const asset='home-upgrade/xiaobu-writing.webp?v=xb106';
   const backIcon='<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m14 6-6 6 6 6"/></svg>';
   const revealIcon='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>';
   const icon=path=>`<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">${path}</svg>`;
@@ -31,7 +31,15 @@
     get('titleInput').placeholder='比如，明早提醒我交作业';
     const artFrame=element('div','editor-art');
     artFrame.append(art);
-    intentHead.append(intentText,artFrame);
+    const recordBubble=element('p','editor-record-bubble');
+    recordBubble.hidden=true;recordBubble.lang='zh-CN';
+    recordBubble.setAttribute('aria-hidden','true');
+    recordBubble.setAttribute('data-locale-ignore','');
+    const recordStatus=element('span','editor-record-status');
+    recordStatus.lang='zh-CN';
+    recordStatus.setAttribute('role','status');
+    recordStatus.setAttribute('data-locale-ignore','');
+    intentHead.append(intentText,artFrame,recordBubble,recordStatus);
     const templateRow=get('tplRow');
     titleGroup.append(intentHead,sheet.querySelector('.task-title-field'),get('parsePreviewSheet'),templateRow);
 
@@ -125,37 +133,30 @@
     const saveButton=get('saveBtn');
     function clearConfirmation(){
       clearTimeout(typingTimer);clearTimeout(confirmationTimer);clearTimeout(slideTimer);
-      const bubble=get('upRecordBubble'),status=get('upRecordStatus');
-      if(bubble){bubble.hidden=true;bubble.textContent=''}
-      if(status)status.textContent='';
-      sheet.classList.remove('editor-confirming','editor-sliding');
-      sheet.style.removeProperty('--editor-confirm-top');
+      recordBubble.hidden=true;recordBubble.textContent='';
+      recordStatus.textContent='';
+      sheet.classList.remove('editor-sliding');
       saveButton.disabled=false;
     }
     window.xiaobuTaskEditor={
       confirmRecorded(){
-        const bubble=get('upRecordBubble'),status=get('upRecordStatus');
-        if(!bubble||!status||window.xiaobuTourPractice||!sheet.matches('.on.editor-creating'))return false;
+        if(window.xiaobuTourPractice||!sheet.matches('.on.editor-creating'))return false;
         saveButton.disabled=true;
         document.activeElement?.blur();
-        v2GoTab('today');
         phone.scrollTop=0;
         sheet.closest('.app').scrollTop=0;
-        get('view-today').closest('.scroll').scrollTop=0;
-        const overview=bubble.closest('.up-overview').getBoundingClientRect();
-        sheet.style.setProperty('--editor-confirm-top',Math.ceil(overview.bottom-phone.getBoundingClientRect().top+8)+'px');
-        sheet.classList.add('editor-confirming');
+        content.scrollTo({top:0,behavior:'instant'});
         const message='咕咕嘎嘎，我记下了';
-        bubble.hidden=false;bubble.setAttribute('aria-hidden','true');
-        status.textContent=message;
+        recordBubble.hidden=false;
+        recordStatus.textContent=message;
         let length=matchMedia('(prefers-reduced-motion: reduce)').matches?message.length:1;
         function typeNext(){
-          bubble.textContent=message.slice(0,length);
+          recordBubble.textContent=message.slice(0,length);
           if(length<message.length){
             length++;typingTimer=setTimeout(typeNext,65);
           }else{
             confirmationTimer=setTimeout(()=>{
-              bubble.hidden=true;
+              recordBubble.hidden=true;
               sheet.classList.add('editor-sliding');
               closeSheet();
               slideTimer=setTimeout(()=>{clearConfirmation();resetSheet()},320);

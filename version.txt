@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb105
-cache   : xiaobu-20261207-xb105
+version : xb106
+cache   : xiaobu-20261207-xb106
 built   : 2026-12-07
-note    : 首页小步逐字确认并提取任务标题
+note    : 新增面板小步逐字确认并统一未勾选圆圈配色

@@ -31,7 +31,7 @@ html[data-task-editor][data-mode="dark"]:root #sheet {
   --editor-on-primary:#17261e;
 }
 html[data-task-editor]:not([data-elder="on"]):root #sheet {
-  background:var(--editor-paper) url("pattern.svg?v=xb105") repeat 0 0 / 264px var(--app-pattern-height,246px)!important;
+  background:var(--editor-paper) url("pattern.svg?v=xb106") repeat 0 0 / 264px var(--app-pattern-height,246px)!important;
 }
 @media(prefers-reduced-motion:no-preference) {
   html[data-task-editor][data-background-motion="on"]:not([data-perf="on"],[data-elder="on"]):root #sheet.on {
@@ -146,11 +146,22 @@ html[data-task-editor]:root #sheet.editor-creating {
   background:color-mix(in srgb,var(--editor-surface) 65%,transparent);
   border:1px solid color-mix(in srgb,var(--editor-accent) 12%,transparent);
 }
-html[data-task-editor]:root #sheet.editor-creating.editor-confirming {
-  inset-block-start:max(var(--editor-viewport-top,25%),var(--editor-confirm-top,0px));
-}
-html:root #sheetMask.on:has(+ #sheet.editor-confirming) {opacity:0}
 html[data-task-editor]:root #sheet.editor-sliding:not(.on) {visibility:visible!important}
+#sheet .editor-record-bubble {
+  position:absolute;z-index:1;inset-inline-end:clamp(72px,24vw,102px);inset-block-start:12px;
+  max-width:calc(100% - 85px);margin:0;padding:7px 10px;
+  border:1px solid var(--editor-line);border-radius:13px;
+  color:var(--editor-ink);background:var(--editor-surface);pointer-events:none;
+  font:400 16px/1.35 "Xiaobu Dialogue Round","Xiaobu Startup Round",ui-rounded,"Microsoft YaHei",sans-serif;
+}
+#sheet .editor-record-bubble[hidden] {display:none}
+#sheet .editor-intent-head:has(.editor-record-bubble:not([hidden])) .editor-intent-text {visibility:hidden}
+#sheet .editor-record-bubble::after {
+  content:"";position:absolute;inset-inline-end:-5px;inset-block-start:12px;width:8px;height:8px;
+  border-top:1px solid var(--editor-line);border-right:1px solid var(--editor-line);
+  background:inherit;transform:rotate(45deg);
+}
+#sheet .editor-record-status {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #sheet .editor-art img {
   position:absolute;
   inset:auto;
