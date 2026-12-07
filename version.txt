@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb103
-cache   : xiaobu-20261207-xb103
+version : xb104
+cache   : xiaobu-20261207-xb104
 built   : 2026-12-07
-note    : 首页展示未来待办并加入小步记录确认
+note    : 新增面板内显示小步气泡后下滑关闭

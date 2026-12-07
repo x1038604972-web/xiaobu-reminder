@@ -4,15 +4,15 @@
    ─ 其他来源（CDN / Supabase）：直接透传，失败就是失败，不拿 index.html 冒充
 */
 const PREFIX = 'xiaobu-';
-const CACHE='xiaobu-20261207-xb103';
+const CACHE='xiaobu-20261207-xb104';
 const OFFLINE_HTML = './index.html';
 
-const ASSETS = ['./', './app-pattern-light.png', './app-pattern-dark.png', './profile-nav.css?v=xb103', './family-groups.js?v=xb103', './interface-language.js?v=xb103', './boot-walk.js?v=xb103', './xiaobu-boot-walk.webp?v=xb103', './index.html', './manifest.webmanifest?v=xb103', './ava-96.png',
-  './reminder-penguin.css?v=xb103', './reminder-penguin.js?v=xb103',
-  './penguin-onboarding.css?v=xb103', './penguin-onboarding.js?v=xb103', './penguin-tour.js?v=xb103',
-  './registration.css?v=xb103', './registration.js?v=xb103',
-  './assistant-room/room.css?v=xb103', './assistant-room/room.js?v=xb103', './assistant-room/motion.js?v=xb103',
-  './home-upgrade/layout.css?v=xb103', './home-upgrade/layout.js?v=xb103', './home-upgrade/pattern.svg?v=xb103', './home-upgrade/xiaobu-writing.webp?v=xb103', './home-upgrade/task-editor.css?v=xb103', './home-upgrade/task-editor.js?v=xb103',
+const ASSETS = ['./', './app-pattern-light.png', './app-pattern-dark.png', './profile-nav.css?v=xb104', './family-groups.js?v=xb104', './interface-language.js?v=xb104', './boot-walk.js?v=xb104', './xiaobu-boot-walk.webp?v=xb104', './index.html', './manifest.webmanifest?v=xb104', './ava-96.png',
+  './reminder-penguin.css?v=xb104', './reminder-penguin.js?v=xb104',
+  './penguin-onboarding.css?v=xb104', './penguin-onboarding.js?v=xb104', './penguin-tour.js?v=xb104',
+  './registration.css?v=xb104', './registration.js?v=xb104',
+  './assistant-room/room.css?v=xb104', './assistant-room/room.js?v=xb104', './assistant-room/motion.js?v=xb104',
+  './home-upgrade/layout.css?v=xb104', './home-upgrade/layout.js?v=xb104', './home-upgrade/pattern.svg?v=xb104', './home-upgrade/xiaobu-writing.webp?v=xb104', './home-upgrade/task-editor.css?v=xb104', './home-upgrade/task-editor.js?v=xb104',
   './vendor/xiaolai/dialogue.css',
   './xiaobu-penguin.png', './ic-set.png', './ic-set-dark.png', './xiaobu-penguin-icon-192.png', './xiaobu-penguin-icon-512.png', './xiaobu-penguin-maskable-512.png', './xiaobu-penguin-touch-180.png', './vendor/supabase-js-2.45.4.min.js'];
 

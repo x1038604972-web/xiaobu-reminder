@@ -1,6 +1,6 @@
 (() => {
   if(window.xiaobuTourPractice&&!window.xiaobuTourRefresh) return;
-  const asset='home-upgrade/xiaobu-writing.webp?v=xb103';
+  const asset='home-upgrade/xiaobu-writing.webp?v=xb104';
   const backIcon='<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m14 6-6 6 6 6"/></svg>';
   const revealIcon='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>';
   const icon=path=>`<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">${path}</svg>`;
@@ -31,7 +31,11 @@
     get('titleInput').placeholder='比如，明早提醒我交作业';
     const artFrame=element('div','editor-art');
     artFrame.append(art);
-    intentHead.append(intentText,artFrame);
+    const confirmation=element('p','editor-record-confirmation');
+    confirmation.hidden=true;confirmation.lang='zh-CN';
+    confirmation.setAttribute('role','status');
+    confirmation.setAttribute('data-locale-ignore','');
+    intentHead.append(intentText,artFrame,confirmation);
     const templateRow=get('tplRow');
     titleGroup.append(intentHead,sheet.querySelector('.task-title-field'),get('parsePreviewSheet'),templateRow);
 
@@ -121,6 +125,30 @@
     window.visualViewport?.addEventListener('resize',fitCreateEditor);
     window.visualViewport?.addEventListener('scroll',fitCreateEditor);
 
+    let confirmationTimer,slideTimer;
+    const saveButton=get('saveBtn');
+    function clearConfirmation(){
+      clearTimeout(confirmationTimer);clearTimeout(slideTimer);
+      confirmation.hidden=true;confirmation.textContent='';
+      sheet.classList.remove('editor-sliding');
+      saveButton.disabled=false;
+    }
+    window.xiaobuTaskEditor={
+      confirmRecorded(){
+        if(window.xiaobuTourPractice||!sheet.matches('.on.editor-creating'))return false;
+        saveButton.disabled=true;
+        document.activeElement?.blur();
+        content.scrollTop=0;
+        confirmation.hidden=false;confirmation.textContent='咕咕嘎嘎，我记下了';
+        confirmationTimer=setTimeout(()=>{
+          sheet.classList.add('editor-sliding');
+          closeSheet();
+          slideTimer=setTimeout(()=>{clearConfirmation();resetSheet()},320);
+        },1400);
+        return true;
+      }
+    };
+
     let opened=false;
     let returnFocus;
     back.onclick=()=>closeSheet();
@@ -130,13 +158,15 @@
       opened=visible;
       sheet.inert=!visible;
       if(visible){
+        clearConfirmation();
         returnFocus=document.activeElement;
         content.scrollTop=0;
         fitCreateEditor();
         more.open=pendingRepeat!=='none'||!!get('noteInput').value||editingSubs.length>0;
         back.focus({preventScroll:true});
-      }else if(returnFocus?.isConnected){
-        returnFocus.focus({preventScroll:true});
+      }else{
+        if(!sheet.classList.contains('editor-sliding'))clearConfirmation();
+        if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});
       }
     });
     sync.observe(sheet,{attributes:true,attributeFilter:['class']});

@@ -13,30 +13,10 @@
     el('v2Home').insertAdjacentHTML('beforeend',`
       <section class="up-overview" aria-label="今日任务概览">
         <dl><div><dd id="upToday">0</dd><dt>今日待办</dt></div><div><dd id="upOverdue">0</dd><dt>已逾期</dt></div><div><dd id="upDone">0</dd><dt>今天完成</dt></div></dl>
-        <img src="home-upgrade/xiaobu-writing.webp?v=xb103" alt="" width="90" height="90">
+        <img src="home-upgrade/xiaobu-writing.webp?v=xb104" alt="" width="90" height="90">
       </section>
       <button type="button" id="upOpenCapture" class="up-capture-launch"><span class="up-capture-icon">${plusIcon}</span><span><strong>快速添加</strong><small>比如，明早提醒我交作业</small></span><span class="up-arrow" aria-hidden="true">↗</span></button>
       <div class="up-notice" data-up-notice hidden role="status"></div>`);
-    const overview=el('v2Home').querySelector('.up-overview');
-    const confirmation=document.createElement('div');
-    confirmation.className='up-record-confirmation';confirmation.hidden=true;
-    confirmation.setAttribute('role','status');
-    const writingPenguin=overview.querySelector('img').cloneNode();
-    const confirmationText=document.createElement('span');
-    confirmationText.lang='zh-CN';confirmationText.setAttribute('data-locale-ignore','');
-    confirmation.append(confirmationText,writingPenguin);
-    const phone=overview.closest('.phone'),scroll=overview.closest('.scroll');
-    let confirmationTimer;
-    function confirmRecorded(){
-      const art=overview.querySelector('img').getBoundingClientRect(),viewport=scroll.getBoundingClientRect();
-      const atHome=art.height>0&&art.top>=viewport.top+16&&art.bottom<=viewport.bottom;
-      confirmation.classList.toggle('is-floating',!atHome);
-      (atHome?overview:phone).append(confirmation);
-      confirmation.hidden=false;
-      confirmationText.textContent='咕咕嘎嘎，我记下来了。';
-      clearTimeout(confirmationTimer);
-      confirmationTimer=setTimeout(()=>{confirmation.hidden=true;confirmationText.textContent=''},3500);
-    }
     const todoSection=el('todoList').closest('.sec');
     todoSection.querySelector('.sec-title').textContent='今天待办';
     el('overdueSec').querySelector('.sec-title').textContent='逾期待处理';
@@ -137,7 +117,7 @@
       }
       const task=sanitizeTask({id:'up-'+crypto.randomUUID(),title,ts,lv:parsedLevel,created:Date.now(),repeat:'none'});
       tasks.unshift(task);save();render();capture.close();
-      confirmRecorded();
+      notify('已记下',title,'查看安排',()=>gotoCalDay(dayKey(ts)));
     };
     document.querySelectorAll('[data-up-close]').forEach(button=>button.onclick=()=>button.closest('dialog').close());
 
@@ -235,7 +215,6 @@
       el('upHistoryList').replaceChildren(...rows);
     }
     window.xiaobuHomeLayout={
-      confirmRecorded,
       afterRender(){
         if(lastNotice&&lastNotice.source!==tasks){lastNotice=undefined;refreshNotice();}
         homeCounts();renderHistory();
