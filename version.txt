@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb100
-cache   : xiaobu-20261207-xb100
+version : xb101
+cache   : xiaobu-20261207-xb101
 built   : 2026-12-07
-note    : 微调小步悬浮按钮位置
+note    : 新增任务改为可滚动底部面板

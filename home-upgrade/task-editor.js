@@ -1,6 +1,6 @@
 (() => {
   if(window.xiaobuTourPractice&&!window.xiaobuTourRefresh) return;
-  const asset='home-upgrade/xiaobu-writing.webp?v=xb100';
+  const asset='home-upgrade/xiaobu-writing.webp?v=xb101';
   const backIcon='<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m14 6-6 6 6 6"/></svg>';
   const revealIcon='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>';
   const icon=path=>`<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">${path}</svg>`;
@@ -12,6 +12,7 @@
   document.addEventListener('DOMContentLoaded',()=>{
     const get=id=>document.getElementById(id);
     const sheet=get('sheet');
+    const phone=sheet.closest('.phone');
     document.documentElement.dataset.taskEditor='on';
 
     function element(tag,className){const node=document.createElement(tag);node.className=className;return node;}
@@ -103,6 +104,23 @@
     }).observe(elderButton,{attributes:true,attributeFilter:['aria-expanded']});
     syncOptions();
 
+    function fitCreateEditor(){
+      const viewport=window.visualViewport;
+      if(!viewport||!phone||!sheet.matches('.on.editor-creating'))return;
+      const frame=phone.getBoundingClientRect();
+      const bottom=Math.max(0,frame.bottom-viewport.offsetTop-viewport.height);
+      if(bottom>1){
+        const available=Math.max(0,frame.height-bottom);
+        sheet.style.setProperty('--editor-viewport-top',Math.max(0,Math.min(frame.height*.42,available-310))+'px');
+        sheet.style.setProperty('--editor-viewport-bottom',bottom+'px');
+      }else{
+        sheet.style.removeProperty('--editor-viewport-top');
+        sheet.style.removeProperty('--editor-viewport-bottom');
+      }
+    }
+    window.visualViewport?.addEventListener('resize',fitCreateEditor);
+    window.visualViewport?.addEventListener('scroll',fitCreateEditor);
+
     let opened=false;
     let returnFocus;
     back.onclick=()=>closeSheet();
@@ -114,6 +132,7 @@
       if(visible){
         returnFocus=document.activeElement;
         content.scrollTop=0;
+        fitCreateEditor();
         more.open=pendingRepeat!=='none'||!!get('noteInput').value||editingSubs.length>0;
         back.focus({preventScroll:true});
       }else if(returnFocus?.isConnected){

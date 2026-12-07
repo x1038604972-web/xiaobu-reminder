@@ -31,12 +31,22 @@ html[data-task-editor][data-mode="dark"]:root #sheet {
   --editor-on-primary:#17261e;
 }
 html[data-task-editor]:not([data-elder="on"]):root #sheet {
-  background:var(--editor-paper) url("pattern.svg?v=xb100") repeat 0 0 / 264px var(--app-pattern-height,246px)!important;
+  background:var(--editor-paper) url("pattern.svg?v=xb101") repeat 0 0 / 264px var(--app-pattern-height,246px)!important;
 }
 @media(prefers-reduced-motion:no-preference) {
   html[data-task-editor][data-background-motion="on"]:not([data-perf="on"],[data-elder="on"]):root #sheet.on {
     animation:appPatternRise 60s linear infinite;
   }
+}
+html[data-task-editor]:root #sheet.editor-creating {
+  inset-block-start:var(--editor-viewport-top,42%);
+  inset-block-end:var(--editor-viewport-bottom,0px);
+  border-radius:24px 24px 0 0;
+}
+#sheet.editor-creating .editor-toolbar {padding-block:8px 6px}
+#sheet.editor-creating .editor-toolbar h2 {
+  position:absolute;inline-size:1px;block-size:1px;overflow:hidden;
+  clip-path:inset(50%);white-space:nowrap;
 }
 #sheet .editor-toolbar {
   display:flex;
