@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb95
-cache   : xiaobu-20261205-xb95
-built   : 2026-12-05
-note    : 新手导览使用当前界面并放慢演示节奏
+version : xb96
+cache   : xiaobu-20261207-xb96
+built   : 2026-12-07
+note    : 恢复家庭组任务卡片原有配色

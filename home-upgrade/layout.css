@@ -25,7 +25,7 @@ html[data-home-upgrade][data-mode="dark"] {
 .up-dialog [hidden],html[data-home-upgrade] :is([data-up-notice],.v2-task,.v2-group,.up-list-empty)[hidden] { display:none!important }
 html[data-home-upgrade]:root .app,
 html[data-home-upgrade]:root .app:has(#view-me.on) { background-color:var(--up-paper);color:var(--up-ink) }
-html[data-home-upgrade]:not([data-elder="on"]):root .app { background-image:url("pattern.svg?v=xb95");background-blend-mode:normal }
+html[data-home-upgrade]:not([data-elder="on"]):root .app { background-image:url("pattern.svg?v=xb96");background-blend-mode:normal }
 html[data-home-upgrade] :is(#view-today,#view-alerts,#view-calendar) .sec::before { display:none!important }
 html[data-home-upgrade] #view-today > .sec { margin-top:22px }
 html[data-home-upgrade] .sec-head { margin-bottom:10px }
@@ -54,12 +54,12 @@ html[data-home-upgrade] .v2-bell { border:1px solid var(--up-line);background:va
 .up-arrow { color:var(--up-green);font-size:19px;padding-right:5px }
 .up-capture-launch:hover { border-color:var(--up-green) }
 
-html[data-home-upgrade]:root :is(#view-today #todoList .card,#view-today .card,#view-alerts .v2-task,#view-alerts .habit,#view-calendar .cal-grid,#view-calendar .cal-day-tasks,#view-calendar .v2-month) {
+html[data-home-upgrade]:root :is(#view-today .card:not(.family-task),#view-alerts .v2-task:not(.family-task),#view-alerts .habit,#view-calendar .cal-grid,#view-calendar .cal-day-tasks,#view-calendar .v2-month) {
   background:var(--up-surface)!important;border-color:var(--up-line)!important;box-shadow:0 2px 5px #20322708!important;
   backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
 }
 html[data-home-upgrade]:root :is(#view-today #upHabitCards .habit-card,#view-alerts #habitList .habit) { background:var(--up-blue)!important }
-html[data-home-upgrade]:root #view-today #overdueList .card { background:var(--up-sand)!important }
+html[data-home-upgrade]:root #view-today #overdueList .card:not(.family-task) { background:var(--up-sand)!important }
 html[data-home-upgrade] #overdueList .card .title { color:var(--up-ink) }
 html[data-home-upgrade] #overdueSec .sec-title { color:var(--up-red) }
 html[data-home-upgrade] #view-today :is(.card,.empty) { margin-bottom:8px }
