@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb101
-cache   : xiaobu-20261207-xb101
+version : xb102
+cache   : xiaobu-20261207-xb102
 built   : 2026-12-07
-note    : 新增任务改为可滚动底部面板
+note    : 上移新增任务面板并同步识别与保存时间

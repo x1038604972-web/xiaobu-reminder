@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>小步 · 说出来，就有人替你记住</title>
-<link rel="manifest" href="manifest.webmanifest?v=xb101">
-<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb101" media="(prefers-reduced-motion:no-preference)">
+<link rel="manifest" href="manifest.webmanifest?v=xb102">
+<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb102" media="(prefers-reduced-motion:no-preference)">
 <!-- 【Step1-B】supabase-js 2.45.4 自托管（MIT，见 vendor/LICENSE-supabase-js.txt），不再依赖 CDN -->
 <script defer src="vendor/supabase-js-2.45.4.min.js" onload="window.__sbSdkOk=1" onerror="window.__sbSdkFailed=1"></script>
 <link rel="icon" type="image/png" href="xiaobu-penguin-icon-192.png">
@@ -4121,20 +4121,20 @@ html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
 html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
 html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
-<link rel="stylesheet" href="profile-nav.css?v=xb101">
-<link rel="stylesheet" href="reminder-penguin.css?v=xb101">
-<script src="interface-language.js?v=xb101" defer></script>
-<script src="boot-walk.js?v=xb101" defer></script>
-<script src="reminder-penguin.js?v=xb101" defer></script>
-<link rel="stylesheet" href="penguin-onboarding.css?v=xb101">
-<script src="penguin-onboarding.js?v=xb101" defer></script>
-<link rel="stylesheet" href="registration.css?v=xb101">
-<script src="registration.js?v=xb101" defer></script>
-<link rel="stylesheet" href="assistant-room/room.css?v=xb101">
-<link rel="stylesheet" href="home-upgrade/layout.css?v=xb101">
-<script src="home-upgrade/layout.js?v=xb101" defer></script>
-<link rel="stylesheet" href="home-upgrade/task-editor.css?v=xb101">
-<script src="home-upgrade/task-editor.js?v=xb101" defer></script>
+<link rel="stylesheet" href="profile-nav.css?v=xb102">
+<link rel="stylesheet" href="reminder-penguin.css?v=xb102">
+<script src="interface-language.js?v=xb102" defer></script>
+<script src="boot-walk.js?v=xb102" defer></script>
+<script src="reminder-penguin.js?v=xb102" defer></script>
+<link rel="stylesheet" href="penguin-onboarding.css?v=xb102">
+<script src="penguin-onboarding.js?v=xb102" defer></script>
+<link rel="stylesheet" href="registration.css?v=xb102">
+<script src="registration.js?v=xb102" defer></script>
+<link rel="stylesheet" href="assistant-room/room.css?v=xb102">
+<link rel="stylesheet" href="home-upgrade/layout.css?v=xb102">
+<script src="home-upgrade/layout.js?v=xb102" defer></script>
+<link rel="stylesheet" href="home-upgrade/task-editor.css?v=xb102">
+<script src="home-upgrade/task-editor.js?v=xb102" defer></script>
 </head>
 <body>
 <div class="phone">
@@ -4185,7 +4185,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
     <div class="boot-stack">
       <div class="boot-mark">
         <img class="boot-mark__glyph" src="xiaobu-penguin.png" alt="">
-        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb101" aria-hidden="true" hidden></canvas>
+        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb102" aria-hidden="true" hidden></canvas>
       </div>
       <div class="boot-word">小步</div>
       <div class="boot-slogan">说出来，就有人替你记住</div>
@@ -4421,7 +4421,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
             </details>
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261207-xb101</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261207-xb102</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4898,7 +4898,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb101"></script>
+<script src="family-groups.js?v=xb102"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -5270,10 +5270,13 @@ function repeatLabel(t){
 function renderParsePreview(val,target,editable){
   const el=$(target);if(!el)return;
   const v=String(val||'').trim();
+  const inSheet=target==='parsePreviewSheet';
+  if(inSheet)updateSheetSummary();
   if(!v){el.classList.remove('on');el.innerHTML='';return}
-  const sp=parseSmart(v),ts=sp.ts;
-  let html='<span>'+(ts?('已识别 · '+fullTime(ts)):'未识别时间 · 默认今天 18:00')+'</span>';
-  if(editable&&hasAmbiguousTime(v)){
+  const ts=parseWhen(v);
+  const picked=inSheet&&sheetTimePicked;
+  let html='<span>'+(picked?'使用所选时间 · '+fullTime(pendingTime):ts?('已识别 · '+fullTime(ts)):'未识别时间 · 默认今天 18:00')+'</span>';
+  if(editable&&!picked&&hasAmbiguousTime(v)){
     const d=new Date(ts||Date.now());
     const am=new Date(d);am.setHours(9,0,0,0);
     const pm=new Date(d);pm.setHours(21,0,0,0);
@@ -5995,13 +5998,29 @@ function buildTimeChips(){
   pendingTime=presetTime(1);sheetTimePicked=false;pendingSpecial='';
   updateSheetSummary();
 }
+function sheetTaskTime(title){
+  const terminus=pendingSpecial==='terminus'||/终焉时刻|一万年后|一万年之后/.test(title);
+  const parsed=!terminus&&!sheetTimePicked?parseWhen(title):null;
+  return {terminus,parsed,ts:terminus?terminusTs():(parsed||pendingTime)};
+}
 function updateSheetSummary(){
   const el=$('sheetSummary');if(!el)return;
   const lv=(LV[pendingLv]||LV[1]).n;
   const rep=pendingRepeat==='daily'?'每天':pendingRepeat==='weekly'?'每周':pendingRepeat==='custom'?('每周 '+weekMaskText(pendingWeekMask)):'不重复';
-  const text=(pendingSpecial==='terminus'
-    ? ('✦ 终焉时刻 · 公元 '+terminusYear(pendingTime)+' 年（距今 10000 年）')
-    : fullTime(pendingTime))+' · '+lv+' · '+rep;
+  const {terminus,parsed,ts}=sheetTaskTime($('titleInput').value.trim());
+  const chips=$('timeChips');
+  chips.querySelector('[data-parsed-time]')?.remove();
+  if(parsed){
+    chips.querySelectorAll('.chip').forEach(chip=>chip.classList.remove('on'));
+    const choice=document.createElement('span');
+    choice.className='chip on';choice.dataset.parsedTime='';
+    choice.textContent=fullTime(ts);chips.prepend(choice);
+  }else if(!sheetTimePicked&&!chips.querySelector('.chip.on')){
+    (chips.querySelector('[data-i="1"]')||chips.querySelector('[data-i="4"]'))?.classList.add('on');
+  }
+  const text=(terminus
+    ? ('✦ 终焉时刻 · 公元 '+terminusYear(ts)+' 年（距今 10000 年）')
+    : fullTime(ts))+' · '+lv+' · '+rep;
   el.textContent=text;
 }
 
@@ -6122,9 +6141,7 @@ function openEdit(id){
 function addTask(){
   const title=$('titleInput').value.trim();
   if(!title){$('titleInput').focus();toast('先说出来要做什么');return}
-  const parsed=parseWhen(title);
-  const isTerminus=/终焉时刻|一万年后|一万年之后/.test(title);
-  const ts=isTerminus?terminusTs():((sheetTimePicked||!parsed)?pendingTime:parsed);
+  const {terminus:isTerminus,ts}=sheetTaskTime(title);
   if(editingId){
     const t=tasks.find(x=>x.id===editingId);
     if(t){
@@ -6142,7 +6159,9 @@ function addTask(){
   const clean=sanitizeTask(draft);
   if(!clean){toast('这条内容没通过校验，没有保存','warn');return}
   tasks.unshift(clean);
-  save();render();highlightTask(clean.id);closeSheet();resetSheet();toast(toastMsgFor(ts,isTerminus?'terminus':pendingSpecial));
+  const otherDay=dayKey(clean.ts)!==focusKey();
+  save();render();highlightTask(clean.id);closeSheet();resetSheet();
+  toast(toastMsgFor(clean.ts,clean.special)+(otherDay&&!isTerminus?' · 可在任务页查看':''));
 }
 function nextTs(t){
   let ts=t.ts;const now=Date.now();
@@ -8737,18 +8756,17 @@ if($('backToday'))$('backToday').onclick=function(){
   render();
 };
 $('xiaobuBtn').onclick=()=>{if(window.XiaoBu)window.XiaoBu.open();else toast('小步正在准备中')};
-$('titleInput').onkeydown=e=>{if(e.key==='Enter')$('saveBtn').click()};
+$('titleInput').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)$('saveBtn').click()};
 $('titleInput').oninput=e=>renderParsePreview(e.target.value,'parsePreviewSheet',true);
 $('parsePreviewSheet').onclick=e=>{
   const b=e.target.closest('[data-ampm]');if(!b)return;
   const ts=parseWhen($('titleInput').value),d=new Date(ts||Date.now());
   d.setHours(b.dataset.ampm==='am'?9:21,0,0,0);
-  pendingTime=d.getTime();
+  pendingTime=d.getTime();sheetTimePicked=true;pendingSpecial='';
   const ci=$('customInput');if(ci)ci.value=dayKey(pendingTime)+'T'+timeStr(pendingTime);
   $('customTime').style.display='block';
-  document.querySelectorAll('#timeChips .chip').forEach(c=>c.classList.remove('on'));
-  document.querySelectorAll('#parsePreviewSheet .pp-opt').forEach(x=>x.classList.toggle('on',x===b));
-  updateSheetSummary();
+  document.querySelectorAll('#timeChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.i==='4'));
+  renderParsePreview($('titleInput').value,'parsePreviewSheet',true);
 };
 $('saveBtn').onclick=addTask;
 $('subAddBtn').onclick=addSubFromInput;
@@ -8768,20 +8786,26 @@ $('sheetDel').onclick=()=>{
   closeSheet();toast('已删除 · 「'+t.title+'」','undo');
 };
 $('timeChips').onclick=e=>{
-  const b=e.target.closest('.chip');if(!b)return;
+  const b=e.target.closest('button.chip');if(!b)return;
   document.querySelectorAll('#timeChips .chip').forEach(c=>c.classList.remove('on'));
   b.classList.add('on');
   const i=+b.dataset.i;
+  if(i===4){
+    pendingTime=sheetTaskTime($('titleInput').value.trim()).ts;
+    $('customInput').value=dayKey(pendingTime)+'T'+timeStr(pendingTime);
+  }
   if(i===5){
     pendingSpecial='terminus';pendingTime=terminusTs();sheetTimePicked=true;
-    $('customTime').style.display='none';updateSheetSummary();
+    $('customTime').style.display='none';renderParsePreview($('titleInput').value,'parsePreviewSheet',true);
     return;
   }
   pendingSpecial='';
-  if(i===4){$('customTime').style.display='block';$('customInput').focus();updateSheetSummary();return}
-  $('customTime').style.display='none';pendingTime=presetTime(i);sheetTimePicked=true;updateSheetSummary();
+  sheetTimePicked=true;
+  if(i===4){$('customTime').style.display='block';$('customInput').focus()}
+  else{$('customTime').style.display='none';pendingTime=presetTime(i)}
+  renderParsePreview($('titleInput').value,'parsePreviewSheet',true);
 };
-$('customInput').onchange=e=>{const v=e.target.value;if(v){const ts=parseLocalDT(v);if(isNaN(ts)){toast('时间格式不对，请重新选');return}pendingTime=ts;sheetTimePicked=true;toast('时间设为 '+fullTime(pendingTime));updateSheetSummary()}};
+$('customInput').onchange=e=>{const v=e.target.value;if(v){const ts=parseLocalDT(v);if(isNaN(ts)){toast('时间格式不对，请重新选');return}pendingTime=ts;sheetTimePicked=true;toast('时间设为 '+fullTime(pendingTime));renderParsePreview($('titleInput').value,'parsePreviewSheet',true)}};
 $('lvChips').onclick=e=>{
   const b=e.target.closest('.chip');if(!b)return;
   document.querySelectorAll('#lvChips .chip').forEach(c=>c.classList.toggle('on',c===b));
@@ -9836,7 +9860,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if(!window.xiaobuTourPractice&&'serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261207-xb101').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261207-xb102').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -11092,7 +11116,7 @@ try{
     if(window.xiaobuTourPractice&&!window.xiaobuTourRefresh){
       setTimeout(function () { if(S.open) X$('xbText').focus({preventScroll:true}); }, 320);
     }else if(!X$('xb').dataset.roomMounted){
-      assistantRoomModule??=import('./assistant-room/room.js?v=xb101');
+      assistantRoomModule??=import('./assistant-room/room.js?v=xb102');
       assistantRoomModule.then(({mountAssistantRoom})=>{
         if(S.open)mountAssistantRoom(window.XiaoBu);
       }).catch(()=>{
