@@ -46,7 +46,7 @@
     el('upHistory').innerHTML='<div class="sec-head"><span class="sec-title">最近完成</span></div><ul id="upHistoryList"></ul>';
 
     document.body.insertAdjacentHTML('beforeend',`
-      <dialog id="upCapture" class="up-dialog" aria-labelledby="upCaptureTitle">
+      <dialog id="upCapture" class="up-dialog phone-dialog" aria-labelledby="upCaptureTitle">
         <form id="upCaptureForm" novalidate>
           <header class="up-dialog-heading"><div><h2 id="upCaptureTitle">快速添加</h2><p>先说要做什么，再确认提醒时间。</p></div><button type="button" class="up-dialog-close" data-up-close aria-label="关闭">×</button></header>
           <label for="upPhrase">想记什么</label><textarea id="upPhrase" rows="2" maxlength="160" placeholder="明早提醒我交作业" autofocus></textarea>
@@ -70,26 +70,36 @@
     let parsedLevel=1;
     let batchSelection;
     function openCapture() {
-      if(document.documentElement.lang!=='zh-CN'){
+      if(document.documentElement.lang!=='zh-CN'||typeof capture.showModal!=='function'){
         resetSheet();openSheet();return;
       }
       el('upCaptureForm').reset();
       recognition.hidden=true;
       error.hidden=true;
       el('upCaptureSubmit').textContent='识别内容';
-      capture.showModal();
+      parsedLevel=1;
+      showPhoneDialog(capture);
+    }
+    function readCapturePhrase(raw){
+      const parsed=parseSmart(raw);
+      const invalidTime=!parsed.ts&&/(?:\d{1,2}\s*[:：]\s*\d{2}|[\d零一二两三四五六七八九十]+\s*点|\d{1,2}月\d{1,2}[号日])/u.test(raw);
+      const defaultTime=presetTime(1)>Date.now()?presetTime(1):presetTime(2);
+      const title=taskTitleFromPhrase(raw,parsed.ts);
+      return {title,lv:parsed.lv,ts:parsed.ts||(invalidTime?null:defaultTime),defaulted:!parsed.ts&&!invalidTime};
     }
     function parseCapture() {
       const raw=phrase.value.trim();
       if (!raw) {error.textContent='先写一句要记的事。';error.hidden=false;phrase.focus();return;}
-      const parsed=parseSmart(raw);
-      const onlyTime=/^(?:今天|明天|明早|今晚|后天|现在|\d{1,2}[:：]\d{2})[，。\s]*$/u.test(raw);
-      titleInput.value=onlyTime?'':taskTitleFromPhrase(raw,parsed.ts);
+      const parsed=readCapturePhrase(raw);
+      titleInput.value=parsed.title;
       timeInput.value=parsed.ts?dayKey(parsed.ts)+'T'+timeStr(parsed.ts):'';
       parsedLevel=parsed.lv;
       recognition.hidden=false;
       error.hidden=true;
-      el('upRuleHint').textContent=!titleInput.value?'小步还缺一个事项。':timeInput.value?'确认后就会添加到任务清单。':'小步还缺一个提醒时间。';
+      el('upRuleHint').textContent=!titleInput.value?'还缺一个要做的事项。'
+        :!timeInput.value?'未能识别这个时间，请选一个提醒时间。'
+        :parsed.defaulted?'未写提醒时间，暂设为'+fullTime(parsed.ts)+'，可以修改。'
+        :parsed.lv===3?'已标为重要任务。':'确认后会显示在首页和任务清单。';
       el('upCaptureSubmit').textContent='确认记下';
       if(!titleInput.value)titleInput.focus();
       else if(!timeInput.value)timeInput.focus();
@@ -100,24 +110,37 @@
     el('upExample').onclick=()=>{phrase.value='明早提醒我交作业';parseCapture();};
     el('upOpenCapture').onclick=openCapture;
     el('upAdvanced').onclick=()=>{
-      const title=recognition.hidden?phrase.value:titleInput.value;
-      const ts=recognition.hidden?0:parseLocalDT(timeInput.value);
+      const draft=recognition.hidden?readCapturePhrase(phrase.value.trim())
+        :{title:titleInput.value.trim(),ts:parseLocalDT(timeInput.value),lv:parsedLevel};
       capture.close();
-      if(ts)fillSheet({title,ts,lv:parsedLevel});
-      else {resetSheet();el('titleInput').value=title;}
+      if(draft.title&&draft.ts)fillSheet(draft);
+      else {resetSheet();el('titleInput').value=draft.title;}
       openSheet();
     };
     el('upCaptureForm').onsubmit=event=>{
       event.preventDefault();
+      if(!capture.open)return;
       if(recognition.hidden){parseCapture();return;}
       const title=titleInput.value.trim(), ts=parseLocalDT(timeInput.value);
-      if(!title || !ts || ts<=Date.now()){
-        error.textContent=!title?'补上要记的事项。':'请选择一个未来的提醒时间。';error.hidden=false;
+      if(!title||!Number.isFinite(ts)||ts<=0){
+        error.textContent=!title?'补上要记的事项。':'请选择一个有效的提醒时间。';error.hidden=false;
         (!title?titleInput:timeInput).focus();return;
       }
-      const task=sanitizeTask({id:'up-'+crypto.randomUUID(),title,ts,lv:parsedLevel,created:Date.now(),repeat:'none'});
-      tasks.unshift(task);save();render();capture.close();
-      notify('已记下',title,'查看安排',()=>gotoCalDay(dayKey(ts)));
+      if(tasks.length>=DLIMIT.tasks){error.textContent='任务已达存储上限。';error.hidden=false;return;}
+      const task=sanitizeTask({id:makeId('up-',new Set(tasks.map(item=>item.id))),title,ts,lv:parsedLevel,created:Date.now(),repeat:'none'});
+      if(!task){error.textContent='事项无法保存，请检查标题。';error.hidden=false;return;}
+      tasks.unshift(task);
+      if(!saveCurrent()){
+        tasks.shift();saveCurrent();
+        error.textContent='本地存储写入失败，尚未保存。';error.hidden=false;return;
+      }
+      calSelected=null;
+      el('upTaskSearch').value='';v2Filter='all';showPane('tasks');
+      render();capture.close();
+      notify('已记下',task.title,'查看任务',()=>{
+        v2GoTab('alerts','all');showPane('tasks');
+        el('v2Groups').querySelector('[data-v2id="'+CSS.escape(task.id)+'"]')?.scrollIntoView({block:'nearest'});
+      });
     };
     document.querySelectorAll('[data-up-close]').forEach(button=>button.onclick=()=>button.closest('dialog').close());
 

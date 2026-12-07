@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb107
-cache   : xiaobu-20261207-xb107
+version : xb108
+cache   : xiaobu-20261207-xb108
 built   : 2026-12-07
-note    : 首页概览卡使用挥手小步
+note    : 修复快速添加的标题提取、保存和列表显示
