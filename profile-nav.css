@@ -617,7 +617,7 @@ html:root .toast{bottom:calc(130px + var(--safe-bottom))!important}
   position:absolute;
   right:12px;
   bottom:100%;
-  margin-bottom:4px;
+  margin-bottom:12px;
   inline-size:52px;
   block-size:52px;
   border:1px solid var(--neutral-glass-edge);

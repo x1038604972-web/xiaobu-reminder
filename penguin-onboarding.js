@@ -235,7 +235,7 @@
       frame.setAttribute('sandbox','allow-scripts');
       frame.srcdoc=html.replace(head,marker=>marker+
         `<meta http-equiv="Content-Security-Policy" content="${csp}"><base href="${baseHref}"><script>(${initializePractice.toString()})();</script>`)
-        .replace('</body>','<script defer src="penguin-tour.js?v=xb99"></script></body>');
+        .replace('</body>','<script defer src="penguin-tour.js?v=xb100"></script></body>');
       practice.append(frame);
     }catch{
       if(!attempt.signal.aborted) {

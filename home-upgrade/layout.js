@@ -13,7 +13,7 @@
     el('v2Home').insertAdjacentHTML('beforeend',`
       <section class="up-overview" aria-label="今日任务概览">
         <dl><div><dd id="upToday">0</dd><dt>今日待办</dt></div><div><dd id="upOverdue">0</dd><dt>已逾期</dt></div><div><dd id="upDone">0</dd><dt>今天完成</dt></div></dl>
-        <img src="home-upgrade/xiaobu-writing.webp?v=xb99" alt="" width="90" height="90">
+        <img src="home-upgrade/xiaobu-writing.webp?v=xb100" alt="" width="90" height="90">
       </section>
       <button type="button" id="upOpenCapture" class="up-capture-launch"><span class="up-capture-icon">${plusIcon}</span><span><strong>快速添加</strong><small>比如，明早提醒我交作业</small></span><span class="up-arrow" aria-hidden="true">↗</span></button>
       <div class="up-notice" data-up-notice hidden role="status"></div>`);
