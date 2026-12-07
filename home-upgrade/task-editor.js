@@ -1,6 +1,6 @@
 (() => {
   if(window.xiaobuTourPractice&&!window.xiaobuTourRefresh) return;
-  const asset='home-upgrade/xiaobu-writing.webp?v=xb102';
+  const asset='home-upgrade/xiaobu-writing.webp?v=xb103';
   const backIcon='<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m14 6-6 6 6 6"/></svg>';
   const revealIcon='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>';
   const icon=path=>`<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">${path}</svg>`;
@@ -111,7 +111,7 @@
       const bottom=Math.max(0,frame.bottom-viewport.offsetTop-viewport.height);
       if(bottom>1){
         const available=Math.max(0,frame.height-bottom);
-        sheet.style.setProperty('--editor-viewport-top',Math.max(0,Math.min(frame.height*.35,available-310))+'px');
+        sheet.style.setProperty('--editor-viewport-top',Math.max(0,Math.min(frame.height*.25,available-310))+'px');
         sheet.style.setProperty('--editor-viewport-bottom',bottom+'px');
       }else{
         sheet.style.removeProperty('--editor-viewport-top');

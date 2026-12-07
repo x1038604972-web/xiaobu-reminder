@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb102
-cache   : xiaobu-20261207-xb102
+version : xb103
+cache   : xiaobu-20261207-xb103
 built   : 2026-12-07
-note    : 上移新增任务面板并同步识别与保存时间
+note    : 首页展示未来待办并加入小步记录确认

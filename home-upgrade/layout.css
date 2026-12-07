@@ -25,7 +25,7 @@ html[data-home-upgrade][data-mode="dark"] {
 .up-dialog [hidden],html[data-home-upgrade] :is([data-up-notice],.v2-task,.v2-group,.up-list-empty)[hidden] { display:none!important }
 html[data-home-upgrade]:root .app,
 html[data-home-upgrade]:root .app:has(#view-me.on) { background-color:var(--up-paper);color:var(--up-ink) }
-html[data-home-upgrade]:not([data-elder="on"]):root .app { background-image:url("pattern.svg?v=xb102");background-blend-mode:normal }
+html[data-home-upgrade]:not([data-elder="on"]):root .app { background-image:url("pattern.svg?v=xb103");background-blend-mode:normal }
 html[data-home-upgrade] :is(#view-today,#view-alerts,#view-calendar) .sec::before { display:none!important }
 html[data-home-upgrade] #view-today > .sec { margin-top:22px }
 html[data-home-upgrade] .sec-head { margin-bottom:10px }
@@ -65,7 +65,27 @@ html[data-home-upgrade] #overdueSec .sec-title { color:var(--up-red) }
 html[data-home-upgrade] #view-today :is(.card,.empty) { margin-bottom:8px }
 html[data-home-upgrade] #view-today .card { border-radius:15px;padding-block:11px;min-height:0 }
 html[data-home-upgrade] #view-today .card .title { font-size:15px }
-html[data-home-upgrade] #view-today #dayJump { margin:5px 0 -6px }
+#view-today .up-upcoming h3 { margin:15px 0 8px;font-size:15px;color:var(--up-muted) }
+.up-record-confirmation {
+  position:absolute;z-index:3;inset-inline-end:76px;inset-block-start:9px;pointer-events:none;
+}
+.up-record-confirmation[hidden] { display:none!important }
+.up-record-confirmation span {
+  position:relative;display:block;width:max-content;max-width:min(210px,55vw);
+  padding:7px 10px;border:1px solid var(--up-line);border-radius:13px;
+  background:var(--up-surface);color:var(--up-ink);box-shadow:var(--shadow);
+  font:400 16px/1.35 "Xiaobu Dialogue Round","Xiaobu Startup Round",ui-rounded,"Microsoft YaHei",sans-serif;
+}
+.up-record-confirmation span::after {
+  content:"";position:absolute;top:12px;right:-5px;width:8px;height:8px;
+  background:inherit;border-right:1px solid var(--up-line);border-top:1px solid var(--up-line);transform:rotate(45deg);
+}
+.up-record-confirmation img { display:none }
+.up-record-confirmation.is-floating {
+  z-index:41;inset:auto 12px calc(128px + var(--safe-bottom,0px)) auto;
+  display:flex;align-items:center;gap:5px;
+}
+.up-record-confirmation.is-floating img { display:block;width:55px;height:55px;object-fit:contain }
 html[data-home-upgrade] #view-today .card .task-meta { row-gap:3px;margin-top:3px }
 html[data-home-upgrade] #view-today .card .task-meta .tag { font-size:11px }
 html[data-home-upgrade] #view-today .card-tools { margin-top:5px }
