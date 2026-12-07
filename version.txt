@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb97
-cache   : xiaobu-20261207-xb97
+version : xb98
+cache   : xiaobu-20261207-xb98
 built   : 2026-12-07
-note    : 移除任务页分组之间的横线
+note    : 合并账号与数据备份入口

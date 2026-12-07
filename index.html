@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>小步 · 说出来，就有人替你记住</title>
-<link rel="manifest" href="manifest.webmanifest?v=xb97">
-<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb97" media="(prefers-reduced-motion:no-preference)">
+<link rel="manifest" href="manifest.webmanifest?v=xb98">
+<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb98" media="(prefers-reduced-motion:no-preference)">
 <!-- 【Step1-B】supabase-js 2.45.4 自托管（MIT，见 vendor/LICENSE-supabase-js.txt），不再依赖 CDN -->
 <script defer src="vendor/supabase-js-2.45.4.min.js" onload="window.__sbSdkOk=1" onerror="window.__sbSdkFailed=1"></script>
 <link rel="icon" type="image/png" href="xiaobu-penguin-icon-192.png">
@@ -4121,20 +4121,20 @@ html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
 html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
 html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
-<link rel="stylesheet" href="profile-nav.css?v=xb97">
-<link rel="stylesheet" href="reminder-penguin.css?v=xb97">
-<script src="interface-language.js?v=xb97" defer></script>
-<script src="boot-walk.js?v=xb97" defer></script>
-<script src="reminder-penguin.js?v=xb97" defer></script>
-<link rel="stylesheet" href="penguin-onboarding.css?v=xb97">
-<script src="penguin-onboarding.js?v=xb97" defer></script>
-<link rel="stylesheet" href="registration.css?v=xb97">
-<script src="registration.js?v=xb97" defer></script>
-<link rel="stylesheet" href="assistant-room/room.css?v=xb97">
-<link rel="stylesheet" href="home-upgrade/layout.css?v=xb97">
-<script src="home-upgrade/layout.js?v=xb97" defer></script>
-<link rel="stylesheet" href="home-upgrade/task-editor.css?v=xb97">
-<script src="home-upgrade/task-editor.js?v=xb97" defer></script>
+<link rel="stylesheet" href="profile-nav.css?v=xb98">
+<link rel="stylesheet" href="reminder-penguin.css?v=xb98">
+<script src="interface-language.js?v=xb98" defer></script>
+<script src="boot-walk.js?v=xb98" defer></script>
+<script src="reminder-penguin.js?v=xb98" defer></script>
+<link rel="stylesheet" href="penguin-onboarding.css?v=xb98">
+<script src="penguin-onboarding.js?v=xb98" defer></script>
+<link rel="stylesheet" href="registration.css?v=xb98">
+<script src="registration.js?v=xb98" defer></script>
+<link rel="stylesheet" href="assistant-room/room.css?v=xb98">
+<link rel="stylesheet" href="home-upgrade/layout.css?v=xb98">
+<script src="home-upgrade/layout.js?v=xb98" defer></script>
+<link rel="stylesheet" href="home-upgrade/task-editor.css?v=xb98">
+<script src="home-upgrade/task-editor.js?v=xb98" defer></script>
 </head>
 <body>
 <div class="phone">
@@ -4185,7 +4185,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
     <div class="boot-stack">
       <div class="boot-mark">
         <img class="boot-mark__glyph" src="xiaobu-penguin.png" alt="">
-        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb97" aria-hidden="true" hidden></canvas>
+        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb98" aria-hidden="true" hidden></canvas>
       </div>
       <div class="boot-word">小步</div>
       <div class="boot-slogan">说出来，就有人替你记住</div>
@@ -4415,26 +4415,26 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
         <button type="button" class="elder-more" data-elder-more="view-me" aria-expanded="false">更多个人选项</button>
       </div>
       <div class="sec profile-panel" id="profileDataPanel" role="tabpanel" aria-labelledby="profileDataTab" hidden>
-        <details class="profile-manage auth-only" id="accManage" open>
-          <summary><span id="accManageLabel">账号管理</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary>
-          <div class="acc-sec" id="accCloudSec">
-            <div class="acc-sec-label" id="accCloudLabel">云端账号 · 邮箱登录</div>
-            <div class="acc-btns" id="accCloudBtns"></div>
-            <div class="acc-note" id="accCloudNote" hidden></div>
-          </div>
-          <div class="acc-sec" id="accLocalSec">
-            <div class="acc-sec-label">本地账号 · 只在这台设备</div>
-            <div class="acc-btns" id="accBtns"></div>
-          </div>
-          <button class="wcfg" id="cfgEntry" style="padding:8px 0 0">配置真实登录（GitHub / 邮箱）→</button>
-        </details>
         <div class="set-card" data-set>
           <div class="set-title">关于你的数据<svg class="chev" style="margin-left:auto" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
-          <div class="set-desc">所有事项只保存在这台设备上，不会上传。</div>
+          <div class="set-desc" id="profileDataDesc">所有事项只保存在这台设备上，不会上传。</div>
           <div class="set-detail">
+            <details class="profile-manage auth-only" id="accManage" open>
+              <summary><span id="accManageLabel">账号管理</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></summary>
+              <div class="acc-sec" id="accCloudSec">
+                <div class="acc-sec-label" id="accCloudLabel">云端账号 · 邮箱登录</div>
+                <div class="acc-btns" id="accCloudBtns"></div>
+                <div class="acc-note" id="accCloudNote" hidden></div>
+              </div>
+              <div class="acc-sec" id="accLocalSec">
+                <div class="acc-sec-label">本地账号 · 只在这台设备</div>
+                <div class="acc-btns" id="accBtns"></div>
+              </div>
+              <button class="wcfg" id="cfgEntry" style="padding:8px 0 0">配置真实登录（GitHub / 邮箱）→</button>
+            </details>
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261207-xb97</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261207-xb98</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4911,7 +4911,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb97"></script>
+<script src="family-groups.js?v=xb98"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -7069,6 +7069,7 @@ function renderAccount(){
     card.dataset.account=kind;
   }
   $('accManageLabel').textContent=isCloud?'账号与云端备份':'账号管理';
+  $('profileDataDesc').textContent=isCloud?'事项保存在这台设备上，可手动上传或恢复云端备份。':'所有事项只保存在这台设备上，不会上传。';
   $('accProfileActions').innerHTML=a?'<button type="button" class="profile-edit" id="accEditProfile">编辑资料</button>':'';
 
   const cloudBtns=$('accCloudBtns'),cloudNote=$('accCloudNote'),cloudLabel=$('accCloudLabel'),localSec=$('accLocalSec');
@@ -9926,7 +9927,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if(!window.xiaobuTourPractice&&'serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261207-xb97').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261207-xb98').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -11182,7 +11183,7 @@ try{
     if(window.xiaobuTourPractice&&!window.xiaobuTourRefresh){
       setTimeout(function () { if(S.open) X$('xbText').focus({preventScroll:true}); }, 320);
     }else if(!X$('xb').dataset.roomMounted){
-      assistantRoomModule??=import('./assistant-room/room.js?v=xb97');
+      assistantRoomModule??=import('./assistant-room/room.js?v=xb98');
       assistantRoomModule.then(({mountAssistantRoom})=>{
         if(S.open)mountAssistantRoom(window.XiaoBu);
       }).catch(()=>{
