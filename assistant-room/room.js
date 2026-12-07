@@ -1,4 +1,4 @@
-import {createRoomMotion} from './motion.js?v=xb96';
+import {createRoomMotion} from './motion.js?v=xb97';
 
 const assetPath=new URL('./assets/',import.meta.url).pathname;
 const chineseGreetings={

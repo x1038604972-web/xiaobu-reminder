@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb96
-cache   : xiaobu-20261207-xb96
+version : xb97
+cache   : xiaobu-20261207-xb97
 built   : 2026-12-07
-note    : 恢复家庭组任务卡片原有配色
+note    : 移除任务页分组之间的横线
