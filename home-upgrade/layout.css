@@ -1,5 +1,5 @@
 html[data-home-upgrade] {
-  --up-paper:#f7f6ef;
+  --up-paper:#f8f4eb;
   --up-surface:#fffef9;
   --up-line:#e2e5d9;
   --up-ink:#223029;
@@ -25,7 +25,7 @@ html[data-home-upgrade][data-mode="dark"] {
 .up-dialog [hidden],html[data-home-upgrade] :is([data-up-notice],.v2-task,.v2-group,.up-list-empty)[hidden] { display:none!important }
 html[data-home-upgrade]:root .app,
 html[data-home-upgrade]:root .app:has(#view-me.on) { background-color:var(--up-paper);color:var(--up-ink) }
-html[data-home-upgrade]:not([data-elder="on"]):root .app { background-image:url("pattern.svg?v=xb108");background-blend-mode:normal }
+html[data-home-upgrade]:not([data-elder="on"]):root .app { background-image:url("pattern.svg?v=xb109");background-blend-mode:normal }
 html[data-home-upgrade] :is(#view-today,#view-alerts,#view-calendar) .sec::before { display:none!important }
 html[data-home-upgrade] #view-today > .sec { margin-top:22px }
 html[data-home-upgrade] .sec-head { margin-bottom:10px }

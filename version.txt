@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb108
-cache   : xiaobu-20261207-xb108
+version : xb109
+cache   : xiaobu-20261207-xb109
 built   : 2026-12-07
-note    : 修复快速添加的标题提取、保存和列表显示
+note    : 浅色纸纹背景微调为暖米白
