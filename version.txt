@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb110
-cache   : xiaobu-20261207-xb110
+version : xb111
+cache   : xiaobu-20261207-xb111
 built   : 2026-12-07
-note    : 记住任务分组折叠状态并统一首页分区标题
+note    : 移除快速添加卡片右侧箭头

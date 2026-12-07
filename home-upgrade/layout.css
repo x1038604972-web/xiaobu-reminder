@@ -25,7 +25,7 @@ html[data-home-upgrade][data-mode="dark"] {
 .up-dialog [hidden],html[data-home-upgrade] :is([data-up-notice],.v2-task,.v2-group,.up-list-empty)[hidden] { display:none!important }
 html[data-home-upgrade]:root .app,
 html[data-home-upgrade]:root .app:has(#view-me.on) { background-color:var(--up-paper);color:var(--up-ink) }
-html[data-home-upgrade]:not([data-elder="on"]):root .app { background-image:url("pattern.svg?v=xb110");background-blend-mode:normal }
+html[data-home-upgrade]:not([data-elder="on"]):root .app { background-image:url("pattern.svg?v=xb111");background-blend-mode:normal }
 html[data-home-upgrade] :is(#view-today,#view-alerts,#view-calendar) .sec::before { display:none!important }
 html[data-home-upgrade] #view-today > .sec { margin-top:22px }
 html[data-home-upgrade] .sec-head { margin-bottom:10px }
@@ -46,12 +46,11 @@ html[data-home-upgrade] .v2-bell { border:1px solid var(--up-line);background:va
 .up-overview dt { margin-top:3px;font-size:11px;color:var(--up-muted);white-space:nowrap }
 .up-overview div:nth-child(2) dd { color:var(--up-red) }
 .up-overview img { position:absolute;right:3px;bottom:0;width:90px;height:90px;object-fit:contain;pointer-events:none }
-.up-capture-launch { display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:11px;width:100%;padding:11px 12px;text-align:left;border:1px solid var(--up-line);border-radius:15px;background:var(--up-surface);color:var(--up-ink);cursor:pointer }
+.up-capture-launch { display:grid;grid-template-columns:auto 1fr;align-items:center;gap:11px;width:100%;padding:11px 12px;text-align:left;border:1px solid var(--up-line);border-radius:15px;background:var(--up-surface);color:var(--up-ink);cursor:pointer }
 .up-capture-icon { display:grid;place-items:center;width:39px;height:39px;border-radius:12px;background:var(--up-leaf);color:var(--up-green) }
 .up-capture-launch strong,.up-capture-launch small { display:block }
 .up-capture-launch strong { font-size:15px }
 .up-capture-launch small { margin-top:2px;color:var(--up-muted);font-size:11px }
-.up-arrow { color:var(--up-green);font-size:19px;padding-right:5px }
 .up-capture-launch:hover { border-color:var(--up-green) }
 
 html[data-home-upgrade]:root :is(#view-today .card:not(.family-task),#view-alerts .v2-task:not(.family-task),#view-alerts .habit,#view-calendar .cal-grid,#view-calendar .cal-day-tasks,#view-calendar .v2-month) {

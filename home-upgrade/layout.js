@@ -15,7 +15,7 @@
         <dl><div><dd id="upToday">0</dd><dt>今日待办</dt></div><div><dd id="upOverdue">0</dd><dt>已逾期</dt></div><div><dd id="upDone">0</dd><dt>今天完成</dt></div></dl>
         <img src="xiaobu-penguin.png" alt="" width="90" height="90">
       </section>
-      <button type="button" id="upOpenCapture" class="up-capture-launch"><span class="up-capture-icon">${plusIcon}</span><span><strong>快速添加</strong><small>比如，明早提醒我交作业</small></span><span class="up-arrow" aria-hidden="true">↗</span></button>
+      <button type="button" id="upOpenCapture" class="up-capture-launch"><span class="up-capture-icon">${plusIcon}</span><span><strong>快速添加</strong><small>比如，明早提醒我交作业</small></span></button>
       <div class="up-notice" data-up-notice hidden role="status"></div>`);
     const todoSection=el('todoList').closest('.sec');
     todoSection.querySelector('.sec-title').textContent='今天待办';
