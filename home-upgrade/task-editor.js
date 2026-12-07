@@ -1,6 +1,6 @@
 (() => {
   if(window.xiaobuTourPractice&&!window.xiaobuTourRefresh) return;
-  const asset='home-upgrade/xiaobu-writing.webp?v=xb106';
+  const asset='home-upgrade/xiaobu-writing.webp?v=xb107';
   const backIcon='<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m14 6-6 6 6 6"/></svg>';
   const revealIcon='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>';
   const icon=path=>`<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">${path}</svg>`;
