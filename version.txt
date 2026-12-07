@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb98
-cache   : xiaobu-20261207-xb98
+version : xb99
+cache   : xiaobu-20261207-xb99
 built   : 2026-12-07
-note    : 合并账号与数据备份入口
+note    : 更新进度页布局与周回顾

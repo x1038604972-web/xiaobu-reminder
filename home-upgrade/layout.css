@@ -25,7 +25,7 @@ html[data-home-upgrade][data-mode="dark"] {
 .up-dialog [hidden],html[data-home-upgrade] :is([data-up-notice],.v2-task,.v2-group,.up-list-empty)[hidden] { display:none!important }
 html[data-home-upgrade]:root .app,
 html[data-home-upgrade]:root .app:has(#view-me.on) { background-color:var(--up-paper);color:var(--up-ink) }
-html[data-home-upgrade]:not([data-elder="on"]):root .app { background-image:url("pattern.svg?v=xb98");background-blend-mode:normal }
+html[data-home-upgrade]:not([data-elder="on"]):root .app { background-image:url("pattern.svg?v=xb99");background-blend-mode:normal }
 html[data-home-upgrade] :is(#view-today,#view-alerts,#view-calendar) .sec::before { display:none!important }
 html[data-home-upgrade] #view-today > .sec { margin-top:22px }
 html[data-home-upgrade] .sec-head { margin-bottom:10px }
@@ -133,3 +133,51 @@ html[data-home-upgrade] #view-calendar .v2-prog { margin-top:17px }
   .up-overview dt { font-size:10px }
   .up-overview dd { font-size:24px }
 }
+
+/* 进度页沿用应用主题色、圆角和背景。 */
+#view-calendar .progress-page-head,
+#view-calendar .progress-month-counts {
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+#view-calendar .progress-page-head {justify-content:space-between;margin:0 0 10px}
+#view-calendar .progress-page-head h1 {margin:0;font-size:clamp(22px,6vw,28px);color:var(--ink)}
+#view-calendar #calToday {
+  width:auto;min-height:40px;padding:6px 12px;border-radius:12px;
+  background:var(--brand-soft);color:var(--brand-ink);font-weight:700;
+}
+html[data-home-upgrade]:root #view-calendar .v2-month {
+  background:color-mix(in srgb,var(--up-surface) 75%,var(--brand-soft))!important;
+}
+#view-calendar .v2-month {padding:14px 16px}
+#view-calendar .v2-prog-head {align-items:center}
+#view-calendar .v2-prog-k {font-size:15px;margin:0 0 3px;color:var(--ink)}
+#view-calendar #v2MonthMeta,
+#view-calendar .progress-month-counts,
+#view-calendar #progressWeekTotal {font-size:13px;color:var(--ink2)}
+#view-calendar .progress-month-counts {margin:8px 0 0}
+#view-calendar .progress-month-counts span + span {border-inline-start:1px solid var(--line);padding-inline-start:10px}
+#view-calendar > .sec::before {display:none}
+#view-calendar .cal-head {margin-bottom:8px}
+#view-calendar .cal-legend {margin-top:0}
+#view-calendar #calGrid .cal-cell {border-radius:12px!important}
+#view-calendar #calGrid .cal-cell.today {
+  background:transparent!important;border-color:var(--brand)!important;box-shadow:none!important;
+}
+#view-calendar #calGrid .cal-cell.sel {background:var(--brand-soft)!important;box-shadow:none!important}
+#view-calendar #calGrid .cal-dots {opacity:1!important;visibility:visible!important;height:5px!important}
+#view-calendar .cal-dot.done {background:var(--brand)}
+#view-calendar .cal-dot.pending {background:var(--amber)}
+#view-calendar .progress-review {margin-top:12px;padding:14px 16px}
+#view-calendar .progress-review .week {margin-top:8px}
+#view-calendar .progress-review .day {
+  min-width:0;min-height:72px;display:flex;flex-direction:column;align-items:center;
+  justify-content:flex-end;gap:3px;
+}
+#view-calendar .progress-review .day[aria-pressed="true"] {background:var(--brand-soft)}
+#view-calendar .progress-review .day .bar {width:54%;margin:0}
+#view-calendar .progress-review details {margin-top:10px}
+#view-calendar .progress-review summary {color:var(--brand-ink);cursor:pointer;padding-block:5px}
+#view-calendar :is(.cal-cell,.progress-review button,#calToday):focus-visible {
+  outline:2px solid var(--brand);outline-offset:2px;
+}
+html[data-elder="on"] #view-calendar :is(#v2MonthMeta,.progress-month-counts,#progressWeekTotal) {font-size:16px}

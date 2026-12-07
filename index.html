@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>小步 · 说出来，就有人替你记住</title>
-<link rel="manifest" href="manifest.webmanifest?v=xb98">
-<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb98" media="(prefers-reduced-motion:no-preference)">
+<link rel="manifest" href="manifest.webmanifest?v=xb99">
+<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb99" media="(prefers-reduced-motion:no-preference)">
 <!-- 【Step1-B】supabase-js 2.45.4 自托管（MIT，见 vendor/LICENSE-supabase-js.txt），不再依赖 CDN -->
 <script defer src="vendor/supabase-js-2.45.4.min.js" onload="window.__sbSdkOk=1" onerror="window.__sbSdkFailed=1"></script>
 <link rel="icon" type="image/png" href="xiaobu-penguin-icon-192.png">
@@ -4121,20 +4121,20 @@ html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
 html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
 html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
-<link rel="stylesheet" href="profile-nav.css?v=xb98">
-<link rel="stylesheet" href="reminder-penguin.css?v=xb98">
-<script src="interface-language.js?v=xb98" defer></script>
-<script src="boot-walk.js?v=xb98" defer></script>
-<script src="reminder-penguin.js?v=xb98" defer></script>
-<link rel="stylesheet" href="penguin-onboarding.css?v=xb98">
-<script src="penguin-onboarding.js?v=xb98" defer></script>
-<link rel="stylesheet" href="registration.css?v=xb98">
-<script src="registration.js?v=xb98" defer></script>
-<link rel="stylesheet" href="assistant-room/room.css?v=xb98">
-<link rel="stylesheet" href="home-upgrade/layout.css?v=xb98">
-<script src="home-upgrade/layout.js?v=xb98" defer></script>
-<link rel="stylesheet" href="home-upgrade/task-editor.css?v=xb98">
-<script src="home-upgrade/task-editor.js?v=xb98" defer></script>
+<link rel="stylesheet" href="profile-nav.css?v=xb99">
+<link rel="stylesheet" href="reminder-penguin.css?v=xb99">
+<script src="interface-language.js?v=xb99" defer></script>
+<script src="boot-walk.js?v=xb99" defer></script>
+<script src="reminder-penguin.js?v=xb99" defer></script>
+<link rel="stylesheet" href="penguin-onboarding.css?v=xb99">
+<script src="penguin-onboarding.js?v=xb99" defer></script>
+<link rel="stylesheet" href="registration.css?v=xb99">
+<script src="registration.js?v=xb99" defer></script>
+<link rel="stylesheet" href="assistant-room/room.css?v=xb99">
+<link rel="stylesheet" href="home-upgrade/layout.css?v=xb99">
+<script src="home-upgrade/layout.js?v=xb99" defer></script>
+<link rel="stylesheet" href="home-upgrade/task-editor.css?v=xb99">
+<script src="home-upgrade/task-editor.js?v=xb99" defer></script>
 </head>
 <body>
 <div class="phone">
@@ -4185,7 +4185,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
     <div class="boot-stack">
       <div class="boot-mark">
         <img class="boot-mark__glyph" src="xiaobu-penguin.png" alt="">
-        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb98" aria-hidden="true" hidden></canvas>
+        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb99" aria-hidden="true" hidden></canvas>
       </div>
       <div class="boot-word">小步</div>
       <div class="boot-slogan">说出来，就有人替你记住</div>
@@ -4261,50 +4261,37 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
     </section>
 
     <section class="view" id="view-calendar">
+      <header class="progress-page-head"><h1>进度</h1><button type="button" id="calToday">回到今天</button></header>
       <div class="v2-prog" id="v2ProgPage">
         <div class="v2-card v2-month">
           <div class="v2-prog-head">
-            <div>
-              <div class="v2-prog-k" id="v2MonthK">本月完成</div>
-              <div class="v2-prog-v"><b id="v2MonthRate">0</b><span>%</span></div>
-            </div>
-            <div class="v2-prog-meta" id="v2MonthMeta">0 / 0</div>
+            <div><h2 class="v2-prog-k" id="v2MonthK">本月进度</h2><div id="v2MonthMeta"></div></div>
+            <div class="v2-prog-v"><b id="v2MonthRate">—</b></div>
           </div>
-          <div class="v2-bar"><i id="v2MonthBar"></i></div>
-          <div class="v2-stats v2-stats-4" data-elder-extra>
-            <div class="v2-mini"><svg class="progress-stat-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z M8 12l2.6 2.6L16 9"/></svg><b id="v2MDone">0</b><em>已完成</em></div>
-            <div class="v2-mini"><svg class="progress-stat-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2 M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg><b id="v2MDoing">0</b><em>进行中</em></div>
-            <div class="v2-mini"><svg class="progress-stat-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-8-8m4 1h.01m3 3h.01"/></svg><b id="v2MTodo">0</b><em>待办</em></div>
-            <div class="v2-mini"><svg class="progress-stat-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8L12 3Zm6 16h4m-2-2v4"/></svg><b id="v2MStreak">1</b><em>连续天数</em></div>
-          </div>
-          <div class="v2-stats v2-stats-2" data-elder-extra>
-            <div class="v2-mini"><b id="v2MWeek">0</b><em>本周完成</em></div>
-            <div class="v2-mini"><b id="v2MHabit">0</b><em>习惯本周打卡</em></div>
-          </div>
-          <section class="v2-usage" aria-labelledby="progressUsageTitle" data-elder-extra>
-            <div class="v2-usage-head">
-              <strong id="progressUsageTitle">使用小步</strong>
-              <span class="v2-usage-time">常完成时段<b id="statTime">–</b></span>
-            </div>
-            <div class="week" id="weekView"></div>
-            <div class="ach" id="achView"></div>
-          </section>
+          <div class="v2-bar" id="v2MonthTrack" role="progressbar" aria-labelledby="v2MonthK" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="v2MonthBar"></i></div>
+          <p class="progress-month-counts"><span>待办 <b id="v2MTodo">0</b> 件</span><span>进行中 <b id="v2MDoing">0</b> 件</span></p>
         </div>
       </div>
       <div class="sec">
         <div class="cal-head">
           <div class="cal-title" id="calTitle"></div>
-          <div class="cal-nav"><button id="calPrev" aria-label="上个月">‹</button><button id="calToday" aria-label="回到今天">今</button><button id="calNext" aria-label="下个月">›</button></div>
+          <div class="cal-nav"><button id="calPrev" aria-label="上个月">‹</button><button id="calNext" aria-label="下个月">›</button></div>
         </div>
         <div class="cal-grid" id="calGrid"></div>
         <div class="cal-legend" id="calLegend"></div>
-        <button type="button" class="elder-more" data-elder-more="view-calendar" aria-expanded="false">更多进度统计</button>
         <div class="cal-day-tasks">
           <div class="cal-day-title"><span id="calDayTitle">这一天的安排</span><button class="cal-add" id="calAdd" type="button">＋ 加一件</button></div>
           <p class="cal-day-meta" id="calDayMeta" hidden></p>
           <div id="calDayList"></div>
         </div>
       </div>
+      <button type="button" class="elder-more" data-elder-more="view-calendar" aria-expanded="false">更多进度统计</button>
+      <section class="v2-card progress-review" aria-labelledby="progressUsageTitle" data-elder-extra>
+        <div class="v2-usage-head"><strong id="progressUsageTitle">本周回顾</strong><span id="progressWeekTotal"></span></div>
+        <div class="week" id="weekView"></div>
+        <p class="progress-month-counts"><span>连续 <b id="v2MStreak">0</b> 天</span><span>习惯打卡 <b id="v2MHabit">0</b> 次</span></p>
+        <details><summary>查看成就</summary><p class="v2-usage-time">常完成时段<b id="statTime">–</b></p><div class="ach" id="achView"></div></details>
+      </section>
     </section>
 
     <section class="view" id="view-alerts">
@@ -4434,7 +4421,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
             </details>
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261207-xb98</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261207-xb99</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4911,7 +4898,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb98"></script>
+<script src="family-groups.js?v=xb99"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -5903,19 +5890,18 @@ function renderProgressV2(){
   const todo=inMonth.filter(function(t){return !t.done&&t.ts>=Date.now()}).length;
   const total=inMonth.length;
   const pct=total?Math.round(done/total*100):0;
-  rate.textContent=pct;
-  $('v2MonthMeta').textContent=done+' / '+total;
+  rate.textContent=total?pct+'%':'—';
+  $('v2MonthTrack').setAttribute('aria-valuenow',pct);
+  $('v2MonthMeta').textContent=total?'已完成 '+done+' / '+total+' 件':'这个月还没有任务';
   $('v2MonthBar').style.width=pct+'%';
   const nowM=(new Date().getFullYear()===y&&new Date().getMonth()===mo);
-  $('v2MonthK').textContent=(nowM?'本月完成':((mo+1)+' 月完成'));
-  $('v2MDone').textContent=done;
+  $('v2MonthK').textContent=(nowM?'本月进度':((mo+1)+' 月进度'));
   $('v2MDoing').textContent=doing;
   $('v2MTodo').textContent=todo;
   const streak=(meta&&meta.streak)||1;
   $('v2MStreak').textContent=streak;
   const weekStart=new Date();weekStart.setHours(0,0,0,0);weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));
   const weekDone=tasks.filter(t=>t.done&&t.ts>=weekStart.getTime()).length;
-  $('v2MWeek').textContent=weekDone;
   $('profileWeek').textContent=weekDone;
   $('profileStreak').textContent=streak;
   $('profilePending').textContent=tasks.filter(t=>!t.done).length;
@@ -5928,72 +5914,6 @@ function renderProgressV2(){
     },0);
   }catch(e){$('v2MHabit').textContent='0'}
   renderUsageStats();
-}
-
-/* 日历格子上的真实状态：全完成=绿底，有未完成=黄点 */
-function calMergeRuns(){
-  const grid=$('calGrid');if(!grid)return;
-  const cells=[].slice.call(grid.querySelectorAll('.cal-cell'));
-  const W=7;
-  for(let r=0;r*W<cells.length;r++){
-    const row=cells.slice(r*W,r*W+W);
-    let i=0;
-    while(i<row.length){
-      if(!row[i].classList.contains('d-done')){i++;continue}
-      let j=i;
-      while(j+1<row.length&&row[j+1].classList.contains('d-done'))j++;
-      row[i].classList.add('run-s');
-      row[j].classList.add('run-e');
-      for(let k=i;k<=j;k++){if(k>i&&k<j)row[k].classList.add('run-m')}
-      i=j+1;
-    }
-    // 连续「没安排」的日子连成一条空心长条（不与绿色块相连）
-    let a=0;
-    while(a<row.length){
-      if(!row[a].classList.contains('d-unused')){a++;continue}
-      let b2=a;
-      while(b2+1<row.length&&row[b2+1].classList.contains('d-unused'))b2++;
-      row[a].classList.add('u-s');
-      row[b2].classList.add('u-e');
-      a=b2+1;
-    }
-    // 今天不是完成态时，若左右是绿条，就收平对应圆角，让方框和绿条咬合
-    for(let k=0;k<row.length;k++){
-      const c=row[k];
-      if(!c.classList.contains('d-today'))continue;
-      if(k>0&&row[k-1].classList.contains('d-done')){
-        c.classList.add('join-l');
-        // 左边这条绿条不要收圆角，否则和方框之间会露出一个缺口
-        row[k-1].classList.remove('run-e');
-        row[k-1].classList.add('run-butt');
-      }
-      if(k<row.length-1&&row[k+1].classList.contains('d-done')){
-        c.classList.add('join-r');
-        row[k+1].classList.remove('run-s');
-        row[k+1].classList.add('run-butt');
-      }
-    }
-  }
-}
-
-function v2DecorateCalendar(){
-  try{
-    const grid=$('calGrid');if(!grid)return;
-    const byDay={};
-    tasks.forEach(function(t){
-      if(t.special==='terminus')return;
-      const k=dayKey(t.ts);(byDay[k]=byDay[k]||{done:0,total:0});
-      byDay[k].total++;if(t.done)byDay[k].done++;
-    });
-    grid.querySelectorAll('.cal-cell').forEach(function(c){
-      const k=c.dataset.key;const d=byDay[k];
-      c.classList.remove('has-done','has-todo');
-      if(!d)return;
-      if(d.done===d.total)c.classList.add('has-done');
-      else if(d.done>0)c.classList.add('has-done','has-todo');
-      else c.classList.add('has-todo');
-    });
-  }catch(e){}
 }
 
 function renderUsageStats(){
@@ -6009,11 +5929,16 @@ function renderUsageStats(){
   const wk=['一','二','三','四','五','六','日'];
   const monday=new Date(weekStart);
   const counts={};hist.forEach(h=>{const k=dayKey(h.at);counts[k]=(counts[k]||0)+1});
+  let weekTotal=0;
   $('weekView').innerHTML=wk.map((w,i)=>{
     const d=new Date(monday.getFullYear(),monday.getMonth(),monday.getDate()+i);
     const c=counts[dayKey(d.getTime())]||0;
-    return '<div class="day'+(dayKey(d.getTime())===dayKey(today)?' today':'')+'"><div class="w">'+w+'</div><div class="n">'+d.getDate()+'</div><div class="bar" style="width:'+Math.min(100,c*25)+'%"></div></div>';
+    const key=dayKey(d.getTime());
+    weekTotal+=c;
+    return '<button type="button" class="day'+(key===dayKey(today)?' today':'')+'" data-key="'+key+'" aria-label="星期'+w+'，完成 '+c+' 件" aria-pressed="'+String(key===calSelected)+'"><span class="n">'+c+'</span><span class="bar" style="height:'+Math.min(40,3+c*12)+'px"></span><span class="w">'+w+'</span></button>';
   }).join('');
+
+  $('progressWeekTotal').textContent='完成 '+weekTotal+' 件';
 
   const ach=[
     {k:'first',n:'第一步',b:'走完 1 件',got:hist.length>=1},
@@ -7180,43 +7105,15 @@ function renderCalendar(){
     else if(d>dim){m=calMonth+1;d=d-dim}
     const dt=new Date(y,m,d),k=dayKey(dt.getTime());
     const list=byDay[k]||[];
-    const dots=list.slice(0,3).map(t=>'<span class="cal-dot '+(t.done?'done':(t.lv===3?'lv3':''))+'"></span>').join('');
-  const allDone=list.length>0&&list.every(t=>t.done);
-  const todayK=dayKey(Date.now());
-  const isPast=k<todayK;
-  let state;
-  if(k===todayK){
-    state=allDone?'d-today d-today-done':'d-today';      // 今天：永远方框，做完只加内部填充
-  }else if(allDone){
-    state='d-done';                                      // 已经过去的日子：完成=实心
-  }else if(list.length&&isPast){
-    state='d-miss';
-  }else if(isPast&&m===calMonth){
-    state='d-unused';                                   // 那天没有任何安排（含上线前）：画成长条空格
-  }else{
-    state='';
-  }
-  const cls=['cal-cell',(m!==calMonth?'dim':''),(k===todayK?'today':''),(k===calSelected?'sel':''),(allDone?'all-done':''),state].join(' ');
-    html+='<div class="'+cls+'" data-key="'+k+'"'+(allDone?' title="这天的 '+list.length+' 件事都完成了"':'')+'>'+
-      '<i class="cal-flag" aria-label="当天全部完成">🚩</i>'+
-      '<span class="cal-num">'+d+'</span>'+
-      '<div class="cal-dots">'+dots+'</div></div>';
+    const done=list.some(t=>t.done), pending=list.some(t=>!t.done);
+    const today=k===dayKey(now.getTime()), selected=k===(calSelected||dayKey(now.getTime()));
+    const cls=['cal-cell',m!==calMonth?'dim':'',today?'today':'',selected?'sel':''].join(' ');
+    const dots=(done?'<span class="cal-dot done"></span>':'')+(pending?'<span class="cal-dot pending"></span>':'');
+    html+='<button type="button" class="'+cls+'" data-key="'+k+'" aria-pressed="'+selected+'"'+(today?' aria-current="date"':'')+' aria-label="'+k+'，'+list.length+' 件任务"><span class="cal-num">'+d+'</span><span class="cal-dots">'+dots+'</span></button>';
   }
   $('calGrid').innerHTML=html;
-  try{calMergeRuns()}catch(e){}
-  try{v2DecorateCalendar()}catch(e){}
   try{renderProgressV2()}catch(e){}
-  const lg=$('calLegend');
-  if(lg){
-    let allCount=0;
-    Object.keys(byDay).forEach(function(k){
-      const l=byDay[k];
-      if(l.length&&l.every(function(x){return x.done}))allCount++;
-    });
-    lg.innerHTML='<span class="cal-lg"><i class="lg-swatch done"></i>完成'+(allCount?'（本月 '+allCount+' 天）':'')+'</span>'+
-      '<span class="cal-lg"><i class="lg-swatch skip"></i>跳过</span>'+
-      '<span class="cal-lg"><i class="lg-swatch miss"></i>错过</span>';
-  }
+  $('calLegend').innerHTML='<span class="cal-lg"><i class="cal-dot done"></i>有完成</span><span class="cal-lg"><i class="cal-dot pending"></i>有待办</span>';
   renderCalDay();
 }
 
@@ -9845,13 +9742,23 @@ $('voiceMic').onclick=()=>{
   voiceRestarts=0;voiceErrAt=0;
   startVoice();                                          // 必须在点击手势里同步启动，安卓才认
 };
-$('calPrev').onclick=()=>{calMonth--;if(calMonth<0){calMonth=11;calYear--}calSelected=null;render()};
-$('calNext').onclick=()=>{calMonth++;if(calMonth>11){calMonth=0;calYear++}calSelected=null;render()};
-$('calToday').onclick=()=>{const n=new Date();calYear=n.getFullYear();calMonth=n.getMonth();calSelected=dayKey(Date.now());render()};
+function selectProgressDate(date){
+  calYear=date.getFullYear();calMonth=date.getMonth();calSelected=dayKey(date.getTime());
+  render();
+}
+$('calPrev').onclick=()=>selectProgressDate(new Date(calYear,calMonth-1,1));
+$('calNext').onclick=()=>selectProgressDate(new Date(calYear,calMonth+1,1));
+$('calToday').onclick=()=>selectProgressDate(new Date());
 $('calGrid').onclick=e=>{
-  const c=e.target.closest('.cal-cell');if(!c)return;
-  calSelected=c.dataset.key;
-  render();                     // 待办 / 完成 / 提醒 三个列表都切到这一天
+  const cell=e.target.closest('.cal-cell');if(!cell)return;
+  selectProgressDate(new Date(cell.dataset.key+'T12:00:00'));
+  if(e.detail===0)$('calGrid').querySelector('[aria-pressed=true]')?.focus();
+};
+$('weekView').onclick=e=>{
+  const day=e.target.closest('button[data-key]');if(!day)return;
+  selectProgressDate(new Date(day.dataset.key+'T12:00:00'));
+  $('calGrid').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+  $('calDayTitle').scrollIntoView({block:'nearest'});
 };
 $('calAdd').onclick=()=>{
   resetSheet();
@@ -9927,7 +9834,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if(!window.xiaobuTourPractice&&'serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261207-xb98').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261207-xb99').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -11183,7 +11090,7 @@ try{
     if(window.xiaobuTourPractice&&!window.xiaobuTourRefresh){
       setTimeout(function () { if(S.open) X$('xbText').focus({preventScroll:true}); }, 320);
     }else if(!X$('xb').dataset.roomMounted){
-      assistantRoomModule??=import('./assistant-room/room.js?v=xb98');
+      assistantRoomModule??=import('./assistant-room/room.js?v=xb99');
       assistantRoomModule.then(({mountAssistantRoom})=>{
         if(S.open)mountAssistantRoom(window.XiaoBu);
       }).catch(()=>{
