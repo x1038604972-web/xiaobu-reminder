@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb104
-cache   : xiaobu-20261207-xb104
+version : xb105
+cache   : xiaobu-20261207-xb105
 built   : 2026-12-07
-note    : 新增面板内显示小步气泡后下滑关闭
+note    : 首页小步逐字确认并提取任务标题

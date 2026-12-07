@@ -13,7 +13,9 @@
     el('v2Home').insertAdjacentHTML('beforeend',`
       <section class="up-overview" aria-label="今日任务概览">
         <dl><div><dd id="upToday">0</dd><dt>今日待办</dt></div><div><dd id="upOverdue">0</dd><dt>已逾期</dt></div><div><dd id="upDone">0</dd><dt>今天完成</dt></div></dl>
-        <img src="home-upgrade/xiaobu-writing.webp?v=xb104" alt="" width="90" height="90">
+        <img src="home-upgrade/xiaobu-writing.webp?v=xb105" alt="" width="90" height="90">
+        <p id="upRecordBubble" class="up-record-bubble" lang="zh-CN" data-locale-ignore hidden></p>
+        <span id="upRecordStatus" class="up-record-status" role="status" lang="zh-CN" data-locale-ignore></span>
       </section>
       <button type="button" id="upOpenCapture" class="up-capture-launch"><span class="up-capture-icon">${plusIcon}</span><span><strong>快速添加</strong><small>比如，明早提醒我交作业</small></span><span class="up-arrow" aria-hidden="true">↗</span></button>
       <div class="up-notice" data-up-notice hidden role="status"></div>`);
@@ -84,7 +86,7 @@
       if (!raw) {error.textContent='先写一句要记的事。';error.hidden=false;phrase.focus();return;}
       const parsed=parseSmart(raw);
       const onlyTime=/^(?:今天|明天|明早|今晚|后天|现在|\d{1,2}[:：]\d{2})[，。\s]*$/u.test(raw);
-      titleInput.value=onlyTime?'':(parsed.ts?parsed.title:raw).replace(/^(?:提醒|提示)我[，、\s]*/u,'');
+      titleInput.value=onlyTime?'':taskTitleFromPhrase(raw,parsed.ts);
       timeInput.value=parsed.ts?dayKey(parsed.ts)+'T'+timeStr(parsed.ts):'';
       parsedLevel=parsed.lv;
       recognition.hidden=false;

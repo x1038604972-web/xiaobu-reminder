@@ -1,6 +1,6 @@
 (() => {
   if(window.xiaobuTourPractice&&!window.xiaobuTourRefresh) return;
-  const asset='home-upgrade/xiaobu-writing.webp?v=xb104';
+  const asset='home-upgrade/xiaobu-writing.webp?v=xb105';
   const backIcon='<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m14 6-6 6 6 6"/></svg>';
   const revealIcon='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>';
   const icon=path=>`<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">${path}</svg>`;
@@ -31,11 +31,7 @@
     get('titleInput').placeholder='比如，明早提醒我交作业';
     const artFrame=element('div','editor-art');
     artFrame.append(art);
-    const confirmation=element('p','editor-record-confirmation');
-    confirmation.hidden=true;confirmation.lang='zh-CN';
-    confirmation.setAttribute('role','status');
-    confirmation.setAttribute('data-locale-ignore','');
-    intentHead.append(intentText,artFrame,confirmation);
+    intentHead.append(intentText,artFrame);
     const templateRow=get('tplRow');
     titleGroup.append(intentHead,sheet.querySelector('.task-title-field'),get('parsePreviewSheet'),templateRow);
 
@@ -125,26 +121,48 @@
     window.visualViewport?.addEventListener('resize',fitCreateEditor);
     window.visualViewport?.addEventListener('scroll',fitCreateEditor);
 
-    let confirmationTimer,slideTimer;
+    let typingTimer,confirmationTimer,slideTimer;
     const saveButton=get('saveBtn');
     function clearConfirmation(){
-      clearTimeout(confirmationTimer);clearTimeout(slideTimer);
-      confirmation.hidden=true;confirmation.textContent='';
-      sheet.classList.remove('editor-sliding');
+      clearTimeout(typingTimer);clearTimeout(confirmationTimer);clearTimeout(slideTimer);
+      const bubble=get('upRecordBubble'),status=get('upRecordStatus');
+      if(bubble){bubble.hidden=true;bubble.textContent=''}
+      if(status)status.textContent='';
+      sheet.classList.remove('editor-confirming','editor-sliding');
+      sheet.style.removeProperty('--editor-confirm-top');
       saveButton.disabled=false;
     }
     window.xiaobuTaskEditor={
       confirmRecorded(){
-        if(window.xiaobuTourPractice||!sheet.matches('.on.editor-creating'))return false;
+        const bubble=get('upRecordBubble'),status=get('upRecordStatus');
+        if(!bubble||!status||window.xiaobuTourPractice||!sheet.matches('.on.editor-creating'))return false;
         saveButton.disabled=true;
         document.activeElement?.blur();
-        content.scrollTop=0;
-        confirmation.hidden=false;confirmation.textContent='咕咕嘎嘎，我记下了';
-        confirmationTimer=setTimeout(()=>{
-          sheet.classList.add('editor-sliding');
-          closeSheet();
-          slideTimer=setTimeout(()=>{clearConfirmation();resetSheet()},320);
-        },1400);
+        v2GoTab('today');
+        phone.scrollTop=0;
+        sheet.closest('.app').scrollTop=0;
+        get('view-today').closest('.scroll').scrollTop=0;
+        const overview=bubble.closest('.up-overview').getBoundingClientRect();
+        sheet.style.setProperty('--editor-confirm-top',Math.ceil(overview.bottom-phone.getBoundingClientRect().top+8)+'px');
+        sheet.classList.add('editor-confirming');
+        const message='咕咕嘎嘎，我记下了';
+        bubble.hidden=false;bubble.setAttribute('aria-hidden','true');
+        status.textContent=message;
+        let length=matchMedia('(prefers-reduced-motion: reduce)').matches?message.length:1;
+        function typeNext(){
+          bubble.textContent=message.slice(0,length);
+          if(length<message.length){
+            length++;typingTimer=setTimeout(typeNext,65);
+          }else{
+            confirmationTimer=setTimeout(()=>{
+              bubble.hidden=true;
+              sheet.classList.add('editor-sliding');
+              closeSheet();
+              slideTimer=setTimeout(()=>{clearConfirmation();resetSheet()},320);
+            },1000);
+          }
+        }
+        typeNext();
         return true;
       }
     };

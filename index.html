@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>小步 · 说出来，就有人替你记住</title>
-<link rel="manifest" href="manifest.webmanifest?v=xb104">
-<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb104" media="(prefers-reduced-motion:no-preference)">
+<link rel="manifest" href="manifest.webmanifest?v=xb105">
+<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb105" media="(prefers-reduced-motion:no-preference)">
 <!-- 【Step1-B】supabase-js 2.45.4 自托管（MIT，见 vendor/LICENSE-supabase-js.txt），不再依赖 CDN -->
 <script defer src="vendor/supabase-js-2.45.4.min.js" onload="window.__sbSdkOk=1" onerror="window.__sbSdkFailed=1"></script>
 <link rel="icon" type="image/png" href="xiaobu-penguin-icon-192.png">
@@ -4121,20 +4121,20 @@ html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
 html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
 html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
-<link rel="stylesheet" href="profile-nav.css?v=xb104">
-<link rel="stylesheet" href="reminder-penguin.css?v=xb104">
-<script src="interface-language.js?v=xb104" defer></script>
-<script src="boot-walk.js?v=xb104" defer></script>
-<script src="reminder-penguin.js?v=xb104" defer></script>
-<link rel="stylesheet" href="penguin-onboarding.css?v=xb104">
-<script src="penguin-onboarding.js?v=xb104" defer></script>
-<link rel="stylesheet" href="registration.css?v=xb104">
-<script src="registration.js?v=xb104" defer></script>
-<link rel="stylesheet" href="assistant-room/room.css?v=xb104">
-<link rel="stylesheet" href="home-upgrade/layout.css?v=xb104">
-<script src="home-upgrade/layout.js?v=xb104" defer></script>
-<link rel="stylesheet" href="home-upgrade/task-editor.css?v=xb104">
-<script src="home-upgrade/task-editor.js?v=xb104" defer></script>
+<link rel="stylesheet" href="profile-nav.css?v=xb105">
+<link rel="stylesheet" href="reminder-penguin.css?v=xb105">
+<script src="interface-language.js?v=xb105" defer></script>
+<script src="boot-walk.js?v=xb105" defer></script>
+<script src="reminder-penguin.js?v=xb105" defer></script>
+<link rel="stylesheet" href="penguin-onboarding.css?v=xb105">
+<script src="penguin-onboarding.js?v=xb105" defer></script>
+<link rel="stylesheet" href="registration.css?v=xb105">
+<script src="registration.js?v=xb105" defer></script>
+<link rel="stylesheet" href="assistant-room/room.css?v=xb105">
+<link rel="stylesheet" href="home-upgrade/layout.css?v=xb105">
+<script src="home-upgrade/layout.js?v=xb105" defer></script>
+<link rel="stylesheet" href="home-upgrade/task-editor.css?v=xb105">
+<script src="home-upgrade/task-editor.js?v=xb105" defer></script>
 </head>
 <body>
 <div class="phone">
@@ -4185,7 +4185,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
     <div class="boot-stack">
       <div class="boot-mark">
         <img class="boot-mark__glyph" src="xiaobu-penguin.png" alt="">
-        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb104" aria-hidden="true" hidden></canvas>
+        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb105" aria-hidden="true" hidden></canvas>
       </div>
       <div class="boot-word">小步</div>
       <div class="boot-slogan">说出来，就有人替你记住</div>
@@ -4421,7 +4421,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
             </details>
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261207-xb104</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261207-xb105</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4898,7 +4898,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb104"></script>
+<script src="family-groups.js?v=xb105"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -5427,6 +5427,29 @@ function parseWhen(text){
   const yr=d.getFullYear();
   if(yr<1970||yr>now.getFullYear()+200)return null;
   return ts;
+}
+function taskTitleFromPhrase(raw, parsedTime){
+  const text=raw.trim();
+  const command=/^(?:请|帮我|麻烦你?)?\s*(?:提醒我|提示我|记得|别忘了)\s*[，、：:]?\s*/u;
+  if(!parsedTime)return text.replace(command,'').trim()||text;
+  const number=String.raw`(?:\d+|[零一二两三四五六七八九十]+)`;
+  const day=String.raw`(?:${RELATIVE_YEAR.source}|${RELATIVE_MONTH.source}|大后天|后天|明天|今天|今早|今晚|明早|明晚|这周末|周末|月底|(?:下|本|这)?(?:周|星期)[一二三四五六日天]|${number}\s*月\s*${number}\s*[号日])`;
+  const range=String.raw`(?:一(?:个)?半(?:小时|钟头)|半(?:个)?小时|${number}\s*(?:天|(?:个)?小时|分钟))(?:以后|之后|后)`;
+  const clock=String.raw`(?:(?:上午|中午|下午|晚上|早上|早晨|凌晨)\s*)?(?:\d{1,2}\s*[:：]\s*\d{2}|${number}\s*点(?:半)?)`;
+  const time=new RegExp(String.raw`^(?:${day}\s*)?(?:${range}|${clock}|现在|这个时候|这会儿|这时候|当下|马上|立刻)|^${day}`,'u');
+  let title=text.replace(command,'');
+  const prefix=title.match(time)?.[0];
+  if(prefix&&parseWhen(prefix)){
+    title=title.slice(prefix.length).replace(/^\s*(?:的时候|时|的)?[\s，、：:]+|^(?:的时候|的)/u,'').replace(command,'');
+  }else{
+    const suffix=title.match(/^(.*?)[，,；;]\s*(.+)$/u);
+    if(suffix){
+      const timing=suffix[2].replace(command,'').trim();
+      const ending=timing.match(time)?.[0];
+      if(ending&&parseWhen(ending)&&/^[\s。，，！!]*(?:提醒我|提示我)?[\s。！!]*$/u.test(timing.slice(ending.length)))title=suffix[1];
+    }
+  }
+  return title.trim()||text;
 }
 function parseSmart(text){
   const raw=String(text||'').trim();
@@ -6170,7 +6193,8 @@ function addTask(){
     save();render();closeSheet();resetSheet();toast('已修改 · '+fullTime(ts));return;
   }
   const id='t'+Date.now()+Math.random().toString(36).slice(2,5);
-  const draft={subs:editingSubs.map(function(s){return {id:s.id,text:s.text,done:!!s.done}}),id:id,title,ts,lv:isTerminus?1:pendingLv,special:isTerminus?'terminus':(pendingSpecial||''),done:false,note:$('noteInput').value.trim(),repeat:pendingRepeat,weekMask:pendingRepeat==='custom'?pendingWeekMask:0,completedCount:0,escalateCount:0,notified:false,created:Date.now()};
+  const name=isTerminus||window.xiaobuTourPractice?title:taskTitleFromPhrase(title,parseWhen(title));
+  const draft={subs:editingSubs.map(function(s){return {id:s.id,text:s.text,done:!!s.done}}),id:id,title:name,ts,lv:isTerminus?1:pendingLv,special:isTerminus?'terminus':(pendingSpecial||''),done:false,note:$('noteInput').value.trim(),repeat:pendingRepeat,weekMask:pendingRepeat==='custom'?pendingWeekMask:0,completedCount:0,escalateCount:0,notified:false,created:Date.now()};
   const clean=sanitizeTask(draft);
   if(!clean){toast('这条内容没通过校验，没有保存','warn');return}
   tasks.unshift(clean);
@@ -9877,7 +9901,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if(!window.xiaobuTourPractice&&'serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261207-xb104').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261207-xb105').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -11133,7 +11157,7 @@ try{
     if(window.xiaobuTourPractice&&!window.xiaobuTourRefresh){
       setTimeout(function () { if(S.open) X$('xbText').focus({preventScroll:true}); }, 320);
     }else if(!X$('xb').dataset.roomMounted){
-      assistantRoomModule??=import('./assistant-room/room.js?v=xb104');
+      assistantRoomModule??=import('./assistant-room/room.js?v=xb105');
       assistantRoomModule.then(({mountAssistantRoom})=>{
         if(S.open)mountAssistantRoom(window.XiaoBu);
       }).catch(()=>{
