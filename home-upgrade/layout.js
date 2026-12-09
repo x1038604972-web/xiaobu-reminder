@@ -212,6 +212,7 @@
     el('v2Bell').onclick=()=>{v2GoTab('alerts','all');showPane('tasks');taskView.querySelector('.up-task-reminders').open=true;};
     function searchTasks(){
       const search=el('upTaskSearch').value.trim().toLocaleLowerCase();
+      if(v2Filter==='done'){el('upNoResults').hidden=true;return}
       let matches=0;
       const groups=el('v2Groups').querySelectorAll('.v2-group');
       for(const group of groups){
@@ -235,7 +236,7 @@
       }
       el('upNoResults').hidden=!search||matches>0;
     }
-    el('upTaskSearch').addEventListener('input',searchTasks);
+    el('upTaskSearch').addEventListener('input',()=>{if(v2Filter==='done')renderTasksV2();else searchTasks()});
     new MutationObserver(searchTasks).observe(el('v2Groups'),{childList:true});
 
     function homeCounts(){

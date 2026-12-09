@@ -25,7 +25,7 @@ html[data-home-upgrade][data-mode="dark"] {
 .up-dialog [hidden],html[data-home-upgrade] :is([data-up-notice],.v2-task,.v2-group,.up-list-empty)[hidden] { display:none!important }
 html[data-home-upgrade]:root .app,
 html[data-home-upgrade]:root .app:has(#view-me.on) { background-color:var(--up-paper);color:var(--up-ink) }
-html[data-home-upgrade]:not([data-elder="on"]):root .app { background-image:url("pattern.svg?v=xb113");background-blend-mode:normal }
+html[data-home-upgrade]:not([data-elder="on"]):root .app { background-image:url("pattern.svg?v=xb114");background-blend-mode:normal }
 html[data-home-upgrade] :is(#view-today,#view-alerts,#view-calendar) .sec::before { display:none!important }
 html[data-home-upgrade] #view-today > .sec { margin-top:22px }
 html[data-home-upgrade] .sec-head { margin-bottom:10px }
@@ -97,6 +97,12 @@ html[data-home-upgrade] #doneSec .up-disclosure { margin-bottom:5px }
 html[data-home-upgrade] #view-alerts[data-up-pane="tasks"] #habitSec,
 html[data-home-upgrade] #view-alerts[data-up-pane="habits"] :is(.up-search,#v2Filters,#v2Groups,.up-task-categories,.up-task-reminders,#upNoResults) { display:none!important }
 html[data-home-upgrade] #view-alerts .v2-chips { margin:8px 0 }
+.v2-history-range {margin:0 0 10px;color:var(--up-muted);font-size:13px}
+.v2-history-group {margin:0 0 12px}
+.v2-history-group .v2-group-h {margin:0 0 4px}
+.v2-history-more {display:block;margin:12px auto}
+:is(.v2-history-range,.v2-history-more)[hidden] {display:none}
+.v2-history-restore {align-self:center;min-height:34px;flex:none;padding:0 7px;border-radius:8px;background:var(--up-leaf);color:var(--up-green);font-size:12px;font-weight:750}
 .up-task-snooze { align-self:center;flex:none;min-height:34px;padding:0 8px;margin-left:6px;border-radius:8px;background:var(--up-leaf);color:var(--up-green);font-size:12px;font-weight:750 }
 
 html[data-home-upgrade] #view-calendar > .sec { margin-top:0 }

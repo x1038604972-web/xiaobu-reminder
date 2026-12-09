@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>小步 · 说出来，就有人替你记住</title>
-<link rel="manifest" href="manifest.webmanifest?v=xb113">
-<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb113" media="(prefers-reduced-motion:no-preference)">
+<link rel="manifest" href="manifest.webmanifest?v=xb114">
+<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb114" media="(prefers-reduced-motion:no-preference)">
 <!-- 【Step1-B】supabase-js 2.45.4 自托管（MIT，见 vendor/LICENSE-supabase-js.txt），不再依赖 CDN -->
 <script defer src="vendor/supabase-js-2.45.4.min.js" onload="window.__sbSdkOk=1" onerror="window.__sbSdkFailed=1"></script>
 <link rel="icon" type="image/png" href="xiaobu-penguin-icon-192.png">
@@ -4121,20 +4121,20 @@ html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
 html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
 html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
-<link rel="stylesheet" href="profile-nav.css?v=xb113">
-<link rel="stylesheet" href="reminder-penguin.css?v=xb113">
-<script src="interface-language.js?v=xb113" defer></script>
-<script src="boot-walk.js?v=xb113" defer></script>
-<script src="reminder-penguin.js?v=xb113" defer></script>
-<link rel="stylesheet" href="penguin-onboarding.css?v=xb113">
-<script src="penguin-onboarding.js?v=xb113" defer></script>
-<link rel="stylesheet" href="registration.css?v=xb113">
-<script src="registration.js?v=xb113" defer></script>
-<link rel="stylesheet" href="assistant-room/room.css?v=xb113">
-<link rel="stylesheet" href="home-upgrade/layout.css?v=xb113">
-<script src="home-upgrade/layout.js?v=xb113" defer></script>
-<link rel="stylesheet" href="home-upgrade/task-editor.css?v=xb113">
-<script src="home-upgrade/task-editor.js?v=xb113" defer></script>
+<link rel="stylesheet" href="profile-nav.css?v=xb114">
+<link rel="stylesheet" href="reminder-penguin.css?v=xb114">
+<script src="interface-language.js?v=xb114" defer></script>
+<script src="boot-walk.js?v=xb114" defer></script>
+<script src="reminder-penguin.js?v=xb114" defer></script>
+<link rel="stylesheet" href="penguin-onboarding.css?v=xb114">
+<script src="penguin-onboarding.js?v=xb114" defer></script>
+<link rel="stylesheet" href="registration.css?v=xb114">
+<script src="registration.js?v=xb114" defer></script>
+<link rel="stylesheet" href="assistant-room/room.css?v=xb114">
+<link rel="stylesheet" href="home-upgrade/layout.css?v=xb114">
+<script src="home-upgrade/layout.js?v=xb114" defer></script>
+<link rel="stylesheet" href="home-upgrade/task-editor.css?v=xb114">
+<script src="home-upgrade/task-editor.js?v=xb114" defer></script>
 </head>
 <body>
 <div class="phone">
@@ -4185,7 +4185,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
     <div class="boot-stack">
       <div class="boot-mark">
         <img class="boot-mark__glyph" src="xiaobu-penguin.png" alt="">
-        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb113" aria-hidden="true" hidden></canvas>
+        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb114" aria-hidden="true" hidden></canvas>
       </div>
       <div class="boot-word">小步</div>
       <div class="boot-slogan">说出来，就有人替你记住</div>
@@ -4298,7 +4298,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
       <div class="v2-tasks" id="v2Tasks">
         <div class="v2-page-hi"><b>任务</b><span id="v2TasksCount"></span></div>
         <div class="v2-chips" id="v2Filters">
-          <button class="v2-chip on" data-v2f="all">全部</button>
+          <button class="v2-chip on" data-v2f="all">未完成</button>
           <button class="v2-chip" data-v2f="todo">待办</button>
           <button class="v2-chip" data-v2f="doing">进行中</button>
           <button class="v2-chip" data-v2f="done">已完成</button>
@@ -4307,7 +4307,9 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
           <div class="v2-sec-head"><span>分类</span><span id="v2CatsTotal"></span></div>
           <div id="v2Cats"></div>
         </div>
+        <p id="v2HistoryRange" class="v2-history-range" aria-live="polite" hidden></p>
         <div id="v2Groups"></div>
+        <button type="button" id="v2HistoryMore" class="v2-chip v2-history-more" hidden>更早记录</button>
       </div>
       <div class="sec" id="habitSec" data-elder-extra>
         <div class="sec-head">
@@ -4421,7 +4423,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
             </details>
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261209-xb113</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261209-xb114</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4898,7 +4900,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb113"></script>
+<script src="family-groups.js?v=xb114"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -5157,6 +5159,7 @@ function sanitizeTask(raw,idx){
     subs:subs,
     subsOpen:raw.subsOpen!==false,
     done:!!raw.done,
+    ...(raw.done&&Number.isFinite(raw.completedAt)&&raw.completedAt>0?{completedAt:raw.completedAt}:{}),
     note:(typeof raw.note==='string'?raw.note:'').slice(0,DLIMIT.note),
     repeat:repeat,
     weekMask:mask,
@@ -5775,10 +5778,13 @@ function v2GoTab(next,filter){
   if(filter){v2Filter=filter;try{renderTasksV2()}catch(e){}}
 }
 (function initV2Handlers(){
+  $('v2HistoryMore').onclick=()=>{v2HistoryLimit+=30;renderTasksV2()};
   const filters=$('v2Filters');
   if(filters)filters.onclick=function(e){
     const b=e.target.closest('.v2-chip');if(!b)return;
-    v2Filter=b.dataset.v2f||'all';
+    const next=b.dataset.v2f||'all';
+    if(v2Filter!==next)v2HistoryLimit=0;
+    v2Filter=next;
     renderTasksV2();
   };
   const bell=$('v2Bell');
@@ -5799,7 +5805,7 @@ function v2GoTab(next,filter){
     const row=e.target.closest('.v2-task');
     if(!row||!row.dataset.v2id)return;
     // ① 点左边圆圈 → 完成 / 取消完成（带完成特效），不进编辑
-    if(e.target.closest('.ring')){
+    if(e.target.closest('.ring,[data-v2restore]')){
       try{toggleDone(row.dataset.v2id)}catch(err){}
       return;
     }
@@ -5827,7 +5833,7 @@ function highlightTask(id){
    原则：所有数字都从 tasks / habits / meta 实时算，绝不写死。
    分组用真实字段（重要程度 lv、习惯、终焉），不虚构"生活/工作/阅读"。
    ═══════════════════════════════════════════════════════════════════ */
-let v2Filter='all';
+let v2Filter='all',v2HistoryLimit=0;
 const V2_FOLD_KEY='qingji_task_group_folds_v1';
 const v2FoldedGroups=new Set();
 try{
@@ -5921,13 +5927,16 @@ function renderHomeV2(){
 }
 
 function v2FilterLabel(f){
-  return f==='done'?'已完成':f==='doing'?'进行中':f==='todo'?'待办':'全部';
+  return f==='done'?'已完成':f==='doing'?'进行中':f==='todo'?'待办':'未完成';
 }
 function renderTasksV2(){
   const box=$('v2Groups');if(!box)return;
   const f=v2Filter||'all';
+  if(f==='done'){renderTaskHistory(box);return}
+  $('v2HistoryRange').hidden=true;$('v2HistoryMore').hidden=true;
+  v2HistoryLimit=0;
   const all=tasks.slice().sort(function(a,b){return (a.ts||0)-(b.ts||0)});
-  const shown=all.filter(function(t){return f==='all'?true:v2TaskKind(t)===f});
+  const shown=all.filter(function(t){return f==='all'?!t.done:v2TaskKind(t)===f});
   const box2=$('v2TasksCount');
   if(box2)box2.textContent=shown.length+' 件 · '+v2FilterLabel(f);
   document.querySelectorAll('#v2Filters .v2-chip').forEach(function(c){
@@ -5943,20 +5952,7 @@ function renderTasksV2(){
   const html=groups.map(function(g){
     const arr=shown.filter(g.test);
     if(!arr.length)return '';
-    const rows=arr.map(function(t){
-      const kind=v2TaskKind(t);
-      const ring=kind==='done'?'<span class="ring on">✓</span>':(kind==='doing'?'<span class="ring doing"></span>':'<span class="ring"></span>');
-      const lvName=(LV[t.lv]||LV[1]).n;
-      const lvCls=t.lv===3?'hi':(t.lv===2?'mid':'low');
-      const when=t.special==='terminus'?('公元 '+terminusYear(t.ts)+' 年'):fullTime(t.ts);
-      const extra=kind==='doing'?'<i class="hi">已过时间</i>':'';
-      const subtasks=t.subs&&t.subs.length?'<i>子任务 '+t.subs.filter(s=>s.done).length+'/'+t.subs.length+'</i>':'';
-      const details='<i class="'+lvCls+'">'+lvName+'</i>'+familySourceTag(t)+subtasks+extra;
-      return '<div class="v2-task'+(familySourceId(t)?' family-task':'')+(t.special==='terminus'?' terminus-task':'')+'" data-v2id="'+attrEsc(t.id)+'" data-v2state="'+kind+'">'+ring+
-        '<div class="main"><div class="tt">'+esc(t.title)+'</div>'+
-        '<div class="mt task-meta">'+taskMetaRows('<i>'+esc(when)+'</i>',details)+'</div>'+
-        '</div></div>';
-    }).join('');
+    const rows=arr.map(t=>taskListRow(t,false)).join('');
     const closed=v2FoldedGroups.has(g.k);
     return '<div class="v2-group'+(closed?' closed':'')+'" data-v2group="'+g.k+'">'+
       '<button class="v2-group-h" type="button" aria-expanded="'+String(!closed)+'" data-v2fold="'+g.k+'"><span class="dot" style="background:'+g.c+'"></span>'+
@@ -5967,6 +5963,43 @@ function renderTasksV2(){
   box.innerHTML=html||'<div class="v2-empty">这里还没有任务<br>点下面 ＋ 记一件</div>';
 }
 
+function taskListRow(t,history){
+  const kind=v2TaskKind(t);
+  const ring=kind==='done'?'<span class="ring on">✓</span>':(kind==='doing'?'<span class="ring doing"></span>':'<span class="ring"></span>');
+  const lvName=(LV[t.lv]||LV[1]).n;
+  const lvCls=t.lv===3?'hi':(t.lv===2?'mid':'low');
+  const when=history&&t.completedAt?'完成于 '+timeStr(t.completedAt):t.special==='terminus'?('公元 '+terminusYear(t.ts)+' 年'):fullTime(t.ts);
+  const extra=kind==='doing'?'<i class="hi">已过时间</i>':'';
+  const subtasks=t.subs&&t.subs.length?'<i>子任务 '+t.subs.filter(s=>s.done).length+'/'+t.subs.length+'</i>':'';
+  const details='<i class="'+lvCls+'">'+lvName+'</i>'+familySourceTag(t)+subtasks+extra;
+  return '<div class="v2-task'+(familySourceId(t)?' family-task':'')+(t.special==='terminus'?' terminus-task':'')+'" data-v2id="'+attrEsc(t.id)+'" data-v2state="'+kind+'">'+ring+
+    '<div class="main"><div class="tt">'+esc(t.title)+'</div>'+
+    '<div class="mt task-meta">'+taskMetaRows('<i>'+esc(when)+'</i>',details)+'</div></div>'+
+    (history?'<button type="button" class="v2-history-restore" data-v2restore>恢复待办</button>':'')+'</div>';
+}
+function renderTaskHistory(box){
+  const search=($('upTaskSearch')?.value||'').trim().toLocaleLowerCase();
+  const cutoff=new Date();cutoff.setHours(0,0,0,0);cutoff.setDate(cutoff.getDate()-29);
+  const done=tasks.filter(t=>t.done&&(!search||t.title.toLocaleLowerCase().includes(search)))
+    .sort((a,b)=>(b.completedAt||0)-(a.completedAt||0)||b.ts-a.ts);
+  const recent=done.filter(t=>t.completedAt>=cutoff.getTime()).length;
+  const visible=search?done:done.slice(0,recent+v2HistoryLimit);
+  const groups=new Map();
+  for(const task of visible){
+    const key=task.completedAt?dayKey(task.completedAt):'';
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(task);
+  }
+  box.innerHTML=[...groups].map(([key,items])=>{
+    const label=key?dayStr(items[0].completedAt):'完成日期未记录';
+    return '<section class="v2-history-group"><h3 class="v2-group-h">'+esc(label)+' · '+items.length+' 件</h3>'+
+      items.map(t=>taskListRow(t,true)).join('')+'</section>';
+  }).join('')||'<div class="v2-empty">'+(search?'没找到匹配的完成记录':'最近 30 天没有完成记录')+'</div>';
+  const range=$('v2HistoryRange');range.hidden=false;
+  range.textContent=(search?'搜索全部完成历史':v2HistoryLimit?'完成历史':'最近 30 天')+' · '+visible.length+' 件';
+  $('v2HistoryMore').hidden=!!search||visible.length>=done.length;
+  document.querySelectorAll('#v2Filters .v2-chip').forEach(button=>button.classList.toggle('on',button.dataset.v2f==='done'));
+}
 function renderProgressV2(){
   const rate=$('v2MonthRate');if(!rate)return;
   const nowD=new Date();
@@ -6281,6 +6314,7 @@ function nextTs(t){
 function recordHistory(t,isRepeat){
   if(!Array.isArray(meta.history))meta.history=[];
   const record={title:t.title,at:Date.now(),repeat:!!isRepeat};
+  t.completedAt=record.at;
   meta.history.push(record);
   if(meta.history.length>500)meta.history=meta.history.slice(-500);
   return record;
@@ -6309,7 +6343,7 @@ function closeTaskEditors(id){
 function toggleDone(id,skipFx){
   const t=tasks.find(x=>x.id===id);if(!t)return;
   const owner=tasks;
-  const card=document.querySelector('.card[data-id="'+id+'"]')||document.querySelector('.v2-task[data-v2id="'+id+'"]');
+  const card=document.querySelector('.view.on .card[data-id="'+CSS.escape(id)+'"],.view.on .v2-task[data-v2id="'+CSS.escape(id)+'"]');
   const goingDone=!t.done;
   if(goingDone)closeTaskEditors(id);   // 一完成就收起编辑浮层
   const burst=()=>{
@@ -6324,14 +6358,14 @@ function toggleDone(id,skipFx){
       const nx=nextTs(t);
       const next=Object.assign({},t,{
         id:'t'+Date.now()+Math.random().toString(36).slice(2,5),
-        ts:nx,done:false,notified:false,escalateCount:0,lastShownAt:0,created:Date.now()
+        ts:nx,done:false,completedAt:0,notified:false,escalateCount:0,lastShownAt:0,created:Date.now()
       });
       tasks.unshift(next);
       t.done=true;t.notified=true;window.familyHub?.queue(t);
       save();render();playDoneVibe(doneVibe);
       return;
     }
-    t.done=!t.done;window.familyHub?.queue(t);
+    t.done=!t.done;if(!t.done)delete t.completedAt;window.familyHub?.queue(t);
     const record=t.done?recordHistory(t,false):null;
     save();render();
     if(record){playDoneVibe(doneVibe);window.xiaobuHomeLayout?.taskCompleted(t,record)}
@@ -9957,7 +9991,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if(!window.xiaobuTourPractice&&'serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261209-xb113').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261209-xb114').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -11213,7 +11247,7 @@ try{
     if(window.xiaobuTourPractice&&!window.xiaobuTourRefresh){
       setTimeout(function () { if(S.open) X$('xbText').focus({preventScroll:true}); }, 320);
     }else if(!X$('xb').dataset.roomMounted){
-      assistantRoomModule??=import('./assistant-room/room.js?v=xb113');
+      assistantRoomModule??=import('./assistant-room/room.js?v=xb114');
       assistantRoomModule.then(({mountAssistantRoom})=>{
         if(S.open)mountAssistantRoom(window.XiaoBu);
       }).catch(()=>{
