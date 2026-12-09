@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb111
-cache   : xiaobu-20261207-xb111
-built   : 2026-12-07
-note    : 移除快速添加卡片右侧箭头
+version : xb112
+cache   : xiaobu-20261209-xb112
+built   : 2026-12-09
+note    : 识别每天和指定星期的重复提醒

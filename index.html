@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>小步 · 说出来，就有人替你记住</title>
-<link rel="manifest" href="manifest.webmanifest?v=xb111">
-<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb111" media="(prefers-reduced-motion:no-preference)">
+<link rel="manifest" href="manifest.webmanifest?v=xb112">
+<link rel="preload" as="image" href="xiaobu-boot-walk.webp?v=xb112" media="(prefers-reduced-motion:no-preference)">
 <!-- 【Step1-B】supabase-js 2.45.4 自托管（MIT，见 vendor/LICENSE-supabase-js.txt），不再依赖 CDN -->
 <script defer src="vendor/supabase-js-2.45.4.min.js" onload="window.__sbSdkOk=1" onerror="window.__sbSdkFailed=1"></script>
 <link rel="icon" type="image/png" href="xiaobu-penguin-icon-192.png">
@@ -4121,20 +4121,20 @@ html[data-elder="on"] :is(.hub-panel,.hub-setup){background:var(--elder-panel)}
 html[data-elder="on"] :is(.hub-copy,.hub-task-meta,.hub-event small,.hub-person small){font-size:15px}
 html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </style>
-<link rel="stylesheet" href="profile-nav.css?v=xb111">
-<link rel="stylesheet" href="reminder-penguin.css?v=xb111">
-<script src="interface-language.js?v=xb111" defer></script>
-<script src="boot-walk.js?v=xb111" defer></script>
-<script src="reminder-penguin.js?v=xb111" defer></script>
-<link rel="stylesheet" href="penguin-onboarding.css?v=xb111">
-<script src="penguin-onboarding.js?v=xb111" defer></script>
-<link rel="stylesheet" href="registration.css?v=xb111">
-<script src="registration.js?v=xb111" defer></script>
-<link rel="stylesheet" href="assistant-room/room.css?v=xb111">
-<link rel="stylesheet" href="home-upgrade/layout.css?v=xb111">
-<script src="home-upgrade/layout.js?v=xb111" defer></script>
-<link rel="stylesheet" href="home-upgrade/task-editor.css?v=xb111">
-<script src="home-upgrade/task-editor.js?v=xb111" defer></script>
+<link rel="stylesheet" href="profile-nav.css?v=xb112">
+<link rel="stylesheet" href="reminder-penguin.css?v=xb112">
+<script src="interface-language.js?v=xb112" defer></script>
+<script src="boot-walk.js?v=xb112" defer></script>
+<script src="reminder-penguin.js?v=xb112" defer></script>
+<link rel="stylesheet" href="penguin-onboarding.css?v=xb112">
+<script src="penguin-onboarding.js?v=xb112" defer></script>
+<link rel="stylesheet" href="registration.css?v=xb112">
+<script src="registration.js?v=xb112" defer></script>
+<link rel="stylesheet" href="assistant-room/room.css?v=xb112">
+<link rel="stylesheet" href="home-upgrade/layout.css?v=xb112">
+<script src="home-upgrade/layout.js?v=xb112" defer></script>
+<link rel="stylesheet" href="home-upgrade/task-editor.css?v=xb112">
+<script src="home-upgrade/task-editor.js?v=xb112" defer></script>
 </head>
 <body>
 <div class="phone">
@@ -4185,7 +4185,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
     <div class="boot-stack">
       <div class="boot-mark">
         <img class="boot-mark__glyph" src="xiaobu-penguin.png" alt="">
-        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb111" aria-hidden="true" hidden></canvas>
+        <canvas class="boot-walk" data-sprites="xiaobu-boot-walk.webp?v=xb112" aria-hidden="true" hidden></canvas>
       </div>
       <div class="boot-word">小步</div>
       <div class="boot-slogan">说出来，就有人替你记住</div>
@@ -4421,7 +4421,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
             </details>
             <div class="set-row" style="display:block">
               <div class="lbl">版本</div>
-              <div class="sub">缓存 <span id="appVer">20261207-xb111</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
+              <div class="sub">缓存 <span id="appVer">20261209-xb112</span> · <button class="wcfg" id="forceUpdate" style="padding:0;min-height:0">检查更新</button></div>
             </div>
             <div class="data-btns">
               <button class="data-btn" id="exportBtn">导出备份</button>
@@ -4898,7 +4898,7 @@ html[data-elder="on"] .hub-tabs button{font-size:14px;min-height:48px}
 </div>
 </div>
 
-<script src="family-groups.js?v=xb111"></script>
+<script src="family-groups.js?v=xb112"></script>
 <script>
 const KEY='qingji_tasks_v1';const ACC_KEY='qingji_accounts_v1';const CUR_KEY='qingji_current_user_v1';
 const LV={
@@ -4906,7 +4906,7 @@ const LV={
   2:{n:'普通',c:'lv2',heading:'普通提醒',max:2,gap:600000,vibration:[90,70,90],preview:'居中弹出，若未处理，10 分钟后再提醒一次。'},
   3:{n:'重要',c:'lv3',heading:'重要 · 请优先处理',max:4,gap:300000,vibration:[180,90,180,90,220],preview:'重点弹窗，若未处理，每隔 5 分钟提醒一次，总计最多 4 次。'}
 };
-let tasks=[],meta={firstUse:0,lastOpen:0,streak:0,dnd:{on:false,from:22,to:8},history:[]},pendingTime=0,pendingSpecial='',pendingLv=1,pendingRepeat='none',pendingWeekMask=0,sheetTimePicked=false;
+let tasks=[],meta={firstUse:0,lastOpen:0,streak:0,dnd:{on:false,from:22,to:8},history:[]},pendingTime=0,pendingSpecial='',pendingLv=1,pendingRepeat='none',pendingWeekMask=0,sheetTimePicked=false,sheetRepeatPicked=false;
 let modalId=null,lastDeleted=null,toastTimer=null,editingId=null,lastQuickId=null,batchMode=false,selected=new Set(),undoAction=null,lastPostponeCustom=0,lateId=null;
 let accounts=[],currentUser=null,calYear=0,calMonth=0,calSelected=null,authMode='register';
 let SpeechRec=window.SpeechRecognition||window.webkitSpeechRecognition,recog=null,voiceActive=false,voiceFinal='',voiceInterim='';
@@ -5271,12 +5271,14 @@ function renderParsePreview(val,target,editable){
   const el=$(target);if(!el)return;
   const v=String(val||'').trim();
   const inSheet=target==='parsePreviewSheet';
-  if(inSheet)updateSheetSummary();
+  const schedule=inSheet?updateSheetSummary():null;
   if(!v){el.classList.remove('on');el.innerHTML='';return}
-  const ts=parseWhen(v);
+  const parsed=schedule?schedule.parsed:parseWhen(v);
+  const ts=schedule?schedule.ts:parsed;
+  const frequency=schedule?repeatLabel(schedule):'';
   const picked=inSheet&&sheetTimePicked;
-  let html='<span>'+(picked?'使用所选时间 · '+fullTime(pendingTime):ts?('已识别 · '+fullTime(ts)):'未识别时间 · 默认今天 18:00')+'</span>';
-  if(editable&&!picked&&hasAmbiguousTime(v)){
+  let html='<span>'+(picked?'使用所选时间 · '+fullTime(ts):parsed||frequency?'已识别 · '+fullTime(ts):'未识别时间 · 默认今天 18:00')+(frequency?' · '+frequency:'')+'</span>';
+  if(editable&&!picked&&hasAmbiguousTime(schedule?.text??v)){
     const d=new Date(ts||Date.now());
     const am=new Date(d);am.setHours(9,0,0,0);
     const pm=new Date(d);pm.setHours(21,0,0,0);
@@ -5427,6 +5429,34 @@ function parseWhen(text){
   const yr=d.getFullYear();
   if(yr<1970||yr>now.getFullYear()+200)return null;
   return ts;
+}
+function parseTaskRecurrence(text){
+  const prefix=text.match(/^\s*(?:(?:(?:请|帮我|麻烦你?)?\s*(?:提醒我|提示我|记一下|记得|别忘了)|(?:重要|紧急)[：:])\s*[，、：:]?\s*)*/u)[0];
+  const rest=text.slice(prefix.length);
+  const daily=rest.match(/^(?:每天|每日|天天)/u);
+  if(daily)return {text:prefix+rest.slice(daily[0].length).replace(/^[\s，、：:]+/u,''),repeat:'daily',weekMask:0};
+  const weekly=rest.match(/^每(?:个)?(?:星期|礼拜|周)/u);
+  if(!weekly)return {text,repeat:'none',weekMask:0};
+  const tail=rest.slice(weekly[0].length);
+  const dayList=tail.match(/^\s*([一二三四五六日天](?![点时十])(?:\s*(?:[、，,和及与]\s*)?(?:每(?:个)?\s*)?(?:(?:星期|礼拜|周)\s*)?[一二三四五六日天](?![点时十]))*)/u);
+  let weekMask=0;
+  for(const day of dayList?.[1].match(/[一二三四五六日天]/gu)||[]){
+    weekMask|=1<<'一二三四五六日'.indexOf(day==='天'?'日':day);
+  }
+  return {text:prefix+tail.slice(dayList?.[0].length||0).replace(/^[\s，、：:]+/u,''),repeat:weekMask?'custom':'weekly',weekMask};
+}
+function firstRecurringTime(ts,weekMask=0){
+  if(!Number.isFinite(ts))return ts;
+  weekMask&=127;
+  const now=Date.now();
+  const next=new Date(ts);
+  if(ts<=now){
+    const today=new Date(now);
+    next.setFullYear(today.getFullYear(),today.getMonth(),today.getDate());
+    if(next.getTime()<=now)next.setDate(next.getDate()+1);
+  }
+  while(weekMask&&!(weekMask&(1<<((next.getDay()+6)%7))))next.setDate(next.getDate()+1);
+  return next.getTime();
 }
 function taskTitleFromPhrase(raw, parsedTime){
   const text=raw.trim();
@@ -6057,17 +6087,29 @@ function buildTimeChips(){
 }
 function sheetTaskTime(title){
   const terminus=pendingSpecial==='terminus'||/终焉时刻|一万年后|一万年之后/.test(title);
-  const parsed=!terminus&&!sheetTimePicked?parseWhen(title):null;
-  return {terminus,parsed,ts:terminus?terminusTs():(parsed||pendingTime)};
+  const recognized=parseTaskRecurrence(title);
+  const text=recognized.text;
+  const parsed=terminus?null:parseWhen(text);
+  const repeat=sheetRepeatPicked?pendingRepeat:(terminus?'none':recognized.repeat);
+  const weekMask=repeat==='custom'?(sheetRepeatPicked?pendingWeekMask:recognized.weekMask):0;
+  const initialTime=terminus?terminusTs():((!sheetTimePicked&&parsed)||pendingTime);
+  const ts=!terminus&&!editingId&&repeat!=='none'?firstRecurringTime(initialTime,weekMask):initialTime;
+  return {terminus,parsed,ts,text,repeat,weekMask,recognizedRepeat:recognized.repeat};
 }
 function updateSheetSummary(){
   const el=$('sheetSummary');if(!el)return;
   const lv=(LV[pendingLv]||LV[1]).n;
-  const rep=pendingRepeat==='daily'?'每天':pendingRepeat==='weekly'?'每周':pendingRepeat==='custom'?('每周 '+weekMaskText(pendingWeekMask)):'不重复';
-  const {terminus,parsed,ts}=sheetTaskTime($('titleInput').value.trim());
+  const schedule=sheetTaskTime($('titleInput').value.trim());
+  const {terminus,parsed,ts,repeat,weekMask}=schedule;
+  const rep=repeatLabel(schedule)||'不重复';
+  if(!sheetRepeatPicked){
+    pendingRepeat=repeat;pendingWeekMask=weekMask;
+    document.querySelectorAll('#repeatChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.repeat===repeat));
+    $('weekPicker').classList.toggle('on',repeat==='custom');syncWeekPicker();
+  }
   const chips=$('timeChips');
   chips.querySelector('[data-parsed-time]')?.remove();
-  if(parsed){
+  if(!sheetTimePicked&&(parsed||repeat!=='none')){
     chips.querySelectorAll('.chip').forEach(chip=>chip.classList.remove('on'));
     const choice=document.createElement('span');
     choice.className='chip on';choice.dataset.parsedTime='';
@@ -6079,6 +6121,7 @@ function updateSheetSummary(){
     ? ('✦ 终焉时刻 · 公元 '+terminusYear(ts)+' 年（距今 10000 年）')
     : fullTime(ts))+' · '+lv+' · '+rep;
   el.textContent=text;
+  return schedule;
 }
 
 /* ── 子任务：面板里编辑，卡片上勾选 ─────────────────── */
@@ -6115,7 +6158,7 @@ function resetSheet(){
   editingId=null;setSheetMode(false);
   $('titleInput').value='';$('noteInput').value='';$('noteBox').classList.remove('on');$('noteToggle').textContent='＋ 添加备注';
   editingSubs=[];if($('subInput'))$('subInput').value='';renderSubEditor();
-  pendingLv=1;pendingRepeat='none';pendingWeekMask=0;
+  pendingLv=1;pendingRepeat='none';pendingWeekMask=0;sheetRepeatPicked=false;
   document.querySelectorAll('#lvChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.lv==='1'));
   document.querySelectorAll('#repeatChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.repeat==='none'));
   $('weekPicker').classList.remove('on');syncWeekPicker();
@@ -6130,7 +6173,7 @@ function fillSheet(t){
   if($('subInput'))$('subInput').value='';
   renderSubEditor();
   if(t.note){$('noteBox').classList.add('on');$('noteToggle').textContent='－ 收起备注'}
-  pendingTime=t.ts;pendingLv=t.lv||1;pendingRepeat=t.repeat||'none';pendingWeekMask=t.weekMask||0;sheetTimePicked=true;
+  pendingTime=t.ts;pendingLv=t.lv||1;pendingRepeat=t.repeat||'none';pendingWeekMask=t.weekMask||0;sheetTimePicked=true;sheetRepeatPicked=true;
   document.querySelectorAll('#lvChips .chip').forEach(c=>c.classList.toggle('on',+c.dataset.lv===pendingLv));
   document.querySelectorAll('#repeatChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.repeat===pendingRepeat));
   $('weekPicker').classList.toggle('on',pendingRepeat==='custom');syncWeekPicker();
@@ -6193,19 +6236,20 @@ function startEditNote(id){
 function openEdit(id){
   if(!doneGuard(id,'编辑'))return;
   const t=tasks.find(x=>x.id===id);if(!t)return;
-  fillSheet(t);editingId=id;setSheetMode(true);openSheet();
+  fillSheet(t);editingId=id;setSheetMode(true);updateSheetSummary();openSheet();
 }
 function addTask(){
   if($('saveBtn').disabled)return;
   const title=$('titleInput').value.trim();
   if(!title){$('titleInput').focus();toast('先说出来要做什么');return}
-  const {terminus:isTerminus,ts}=sheetTaskTime(title);
+  const {terminus:isTerminus,ts,text,parsed,repeat,weekMask,recognizedRepeat}=sheetTaskTime(title);
+  if(repeat==='custom'&&!weekMask){toast('请至少选一个重复提醒的星期');return}
   if(editingId){
     const t=tasks.find(x=>x.id===editingId);
     if(t){
       const draft=Object.assign({},t,{title:title,ts:ts,lv:pendingLv,note:$('noteInput').value.trim(),
         subs:editingSubs.map(function(s){return {id:s.id,text:s.text,done:!!s.done}}),
-        repeat:pendingRepeat,weekMask:pendingRepeat==='custom'?pendingWeekMask:0,notified:false,escalateCount:0});
+        repeat,weekMask,notified:false,escalateCount:0});
       const clean=sanitizeTask(draft);
       if(!clean){toast('这条内容没通过校验，没有保存','warn');return}
       Object.assign(t,clean);
@@ -6213,8 +6257,10 @@ function addTask(){
     save();render();closeSheet();resetSheet();toast('已修改 · '+fullTime(ts));return;
   }
   const id='t'+Date.now()+Math.random().toString(36).slice(2,5);
-  const name=isTerminus||window.xiaobuTourPractice?title:(taskTitleFromPhrase(title,parseWhen(title))||title);
-  const draft={subs:editingSubs.map(function(s){return {id:s.id,text:s.text,done:!!s.done}}),id:id,title:name,ts,lv:isTerminus?1:pendingLv,special:isTerminus?'terminus':(pendingSpecial||''),done:false,note:$('noteInput').value.trim(),repeat:pendingRepeat,weekMask:pendingRepeat==='custom'?pendingWeekMask:0,completedCount:0,escalateCount:0,notified:false,created:Date.now()};
+  const cleanTitle=taskTitleFromPhrase(text,parsed);
+  if(!isTerminus&&recognizedRepeat!=='none'&&!cleanTitle){$('titleInput').focus();toast('还缺一个要做的事项');return}
+  const name=isTerminus||window.xiaobuTourPractice?title:(cleanTitle||title);
+  const draft={subs:editingSubs.map(function(s){return {id:s.id,text:s.text,done:!!s.done}}),id:id,title:name,ts,lv:isTerminus?1:pendingLv,special:isTerminus?'terminus':(pendingSpecial||''),done:false,note:$('noteInput').value.trim(),repeat,weekMask,completedCount:0,escalateCount:0,notified:false,created:Date.now()};
   const clean=sanitizeTask(draft);
   if(!clean){toast('这条内容没通过校验，没有保存','warn');return}
   tasks.unshift(clean);
@@ -6225,22 +6271,12 @@ function addTask(){
   toast(toastMsgFor(clean.ts,clean.special));
 }
 function nextTs(t){
-  let ts=t.ts;const now=Date.now();
-  if(t.repeat==='daily'){ts+=86400000;while(ts<=now)ts+=86400000}
-  else if(t.repeat==='weekly'){ts+=7*86400000;while(ts<=now)ts+=7*86400000}
-  else if(t.repeat==='custom'&&t.weekMask){
-    const src=new Date(t.ts),hh=src.getHours(),mi=src.getMinutes(),d=new Date(src);
-    for(let i=0;i<15;i++){
-      d.setDate(d.getDate()+1);
-      const wd=(d.getDay()+6)%7;
-      if(t.weekMask&(1<<wd)){
-        const cand=new Date(d.getFullYear(),d.getMonth(),d.getDate(),hh,mi,0,0);
-        if(cand.getTime()>now)return cand.getTime();
-      }
-    }
-    return t.ts+86400000;
-  }
-  return ts;
+  if(t.repeat!=='daily'&&t.repeat!=='weekly'&&!(t.repeat==='custom'&&t.weekMask))return t.ts;
+  const next=new Date(t.ts);
+  const weekly=t.repeat==='weekly';
+  const mask=weekly?1<<((next.getDay()+6)%7):(t.repeat==='custom'?t.weekMask:0);
+  next.setDate(next.getDate()+(weekly?7:1));
+  return firstRecurringTime(next.getTime(),mask);
 }
 function recordHistory(t,isRepeat){
   if(!Array.isArray(meta.history))meta.history=[];
@@ -8821,7 +8857,7 @@ $('titleInput').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==22
 $('titleInput').oninput=e=>renderParsePreview(e.target.value,'parsePreviewSheet',true);
 $('parsePreviewSheet').onclick=e=>{
   const b=e.target.closest('[data-ampm]');if(!b)return;
-  const ts=parseWhen($('titleInput').value),d=new Date(ts||Date.now());
+  const {ts}=sheetTaskTime($('titleInput').value.trim()),d=new Date(ts);
   d.setHours(b.dataset.ampm==='am'?9:21,0,0,0);
   pendingTime=d.getTime();sheetTimePicked=true;pendingSpecial='';
   const ci=$('customInput');if(ci)ci.value=dayKey(pendingTime)+'T'+timeStr(pendingTime);
@@ -8876,23 +8912,23 @@ $('repeatChips').onclick=e=>{
   const b=e.target.closest('.chip');if(!b)return;
   const prev=pendingRepeat;
   document.querySelectorAll('#repeatChips .chip').forEach(c=>c.classList.toggle('on',c===b));
-  pendingRepeat=b.dataset.repeat;
+  sheetRepeatPicked=true;pendingRepeat=b.dataset.repeat;
   const custom=pendingRepeat==='custom';
   if(custom&&!pendingWeekMask)pendingWeekMask=21;
   $('weekPicker').classList.toggle('on',custom);syncWeekPicker();
   if(prev==='custom'&&!custom)toast('已切换重复方式，自定义星期不再生效');
-  updateSheetSummary();
+  renderParsePreview($('titleInput').value,'parsePreviewSheet',true);
 };
 $('weekDays').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
-  pendingWeekMask^=(1<<(+b.dataset.w));
-  syncWeekPicker();updateSheetSummary();
+  sheetRepeatPicked=true;pendingWeekMask^=(1<<(+b.dataset.w));
+  syncWeekPicker();renderParsePreview($('titleInput').value,'parsePreviewSheet',true);
 };
 $('weekPresets').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
   const m={workday:31,weekend:96,alt:21}[b.dataset.preset];
-  if(m!=null)pendingWeekMask=m;
-  syncWeekPicker();updateSheetSummary();
+  if(m!=null){sheetRepeatPicked=true;pendingWeekMask=m;}
+  syncWeekPicker();renderParsePreview($('titleInput').value,'parsePreviewSheet',true);
 };
 $('noteToggle').onclick=()=>{
   const on=$('noteBox').classList.toggle('on');
@@ -9921,7 +9957,7 @@ window.addEventListener('load',()=>{if(sbConfig&&window.supabase&&!sb){loadSbCon
 try{
   if(!window.xiaobuTourPractice&&'serviceWorker' in navigator&&location.protocol!=='file:'){
     window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js?v=20261207-xb111').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
+      navigator.serviceWorker.register('sw.js?v=20261209-xb112').then(reg=>{if(reg.update)reg.update().catch(()=>{})}).catch(()=>{});
     });
   }
 }catch(e){}
@@ -11177,7 +11213,7 @@ try{
     if(window.xiaobuTourPractice&&!window.xiaobuTourRefresh){
       setTimeout(function () { if(S.open) X$('xbText').focus({preventScroll:true}); }, 320);
     }else if(!X$('xb').dataset.roomMounted){
-      assistantRoomModule??=import('./assistant-room/room.js?v=xb111');
+      assistantRoomModule??=import('./assistant-room/room.js?v=xb112');
       assistantRoomModule.then(({mountAssistantRoom})=>{
         if(S.open)mountAssistantRoom(window.XiaoBu);
       }).catch(()=>{
