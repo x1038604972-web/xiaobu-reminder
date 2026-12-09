@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb114
-cache   : xiaobu-20261209-xb114
+version : xb115
+cache   : xiaobu-20261209-xb115
 built   : 2026-12-09
-note    : 任务页默认未完成，完成历史可分批查看和搜索
+note    : 更新任务页习惯打卡卡片
