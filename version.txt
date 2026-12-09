@@ -1,5 +1,5 @@
 小步 · 网页版
-version : xb112
-cache   : xiaobu-20261209-xb112
+version : xb113
+cache   : xiaobu-20261209-xb113
 built   : 2026-12-09
-note    : 识别每天和指定星期的重复提醒
+note    : 移除重复任务完成浮窗
